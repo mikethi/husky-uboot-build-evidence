@@ -1,0 +1,197 @@
+HUSKY U-BOOT ISOLATED FIX CANDIDATE
+UTC: 20261208T163815Z
+BASE: /home/builder/husky-uboot-build-20261208T160633Z/source
+CANDIDATE: /home/builder/husky-uboot-fix-candidate-20261208T163815Z/source
+OUTPUT: /home/builder/husky-uboot-fix-candidate-20261208T163815Z/output
+REPORT: /home/builder/husky-uboot-fix-candidate-20261208T163815Z/husky-uboot-fix-candidate-20261208T163815Z.txt
+POLICY: original source and failed snapshot will not be modified.
+POLICY: no device operations or Git operations.
+
+===== 1. VERIFY SOURCE INPUTS =====
+dfe500c20de74a9910bd02e13bb7ad49ce54cb0d998347d44bac19355ab78a55  /home/builder/husky-uboot-build-20261208T160633Z/source/board/google/husky/husky.c
+f1142058fdfa574e9fa6e554036ccbdc66370b68095a97c2528962b5650d308d  /home/builder/husky-uboot-build-20261208T160633Z/source/include/configs/husky.h
+4740badaa268e8e8f74e847cade60192abadb291e0b65153d603f935320247a8  /home/builder/husky-uboot-build-20261208T160633Z/source/configs/husky_defconfig
+4cd9b26d1349ce79bc15fb423ead6d1cdd553570f562127ff4644d3e0ec9b664  /home/builder/husky-uboot-build-20261208T160633Z/source/Makefile
+
+===== 2. CREATE INDEPENDENT CANDIDATE =====
+Candidate copy complete.
+Original snapshot remains unchanged.
+
+===== 3. APPLY NARROW, VERIFIED SOURCE FIXES =====
+PASS: replaced obsolete common.h with current headers
+PASS: removed duplicate secure-memory definitions
+PASS: removed redundant header CONFIG_BOOTCOMMAND
+
+===== 4. VERIFY PATCH SCOPE =====
+diff --git a/home/builder/husky-uboot-build-20261208T160633Z/source/board/google/husky/husky.c b/home/builder/husky-uboot-fix-candidate-20261208T163815Z/source/board/google/husky/husky.c
+index 22c99ed..5600a81 100644
+--- a/home/builder/husky-uboot-build-20261208T160633Z/source/board/google/husky/husky.c
++++ b/home/builder/husky-uboot-fix-candidate-20261208T163815Z/source/board/google/husky/husky.c
+@@ -6,8 +6,10 @@
+  * initialize the Tensor G3 LPDDR controller.
+  */
+ 
+-#include <common.h>
++#include <init.h>
+ #include <fdt_support.h>
++#include <linux/kernel.h>
++#include <linux/types.h>
+ #include <asm/global_data.h>
+ #include <configs/husky.h>
+ 
+diff --git a/home/builder/husky-uboot-build-20261208T160633Z/source/include/configs/husky.h b/home/builder/husky-uboot-fix-candidate-20261208T163815Z/source/include/configs/husky.h
+index 768ed6d..54c4b7a 100644
+--- a/home/builder/husky-uboot-build-20261208T160633Z/source/include/configs/husky.h
++++ b/home/builder/husky-uboot-fix-candidate-20261208T163815Z/source/include/configs/husky.h
+@@ -42,11 +42,6 @@
+ #define __HUSKY_STR_VALUE(x)      #x
+ #define __HUSKY_STR(x)            __HUSKY_STR_VALUE(x)
+ 
+-/* Secure DRAM -- abl.bin: "secure dram base 0x%lx, size 0x%zx" */
+-/* bl2 shows carve-outs up through 0x92800000 before usable DRAM */
+-#define SECURE_DRAM_BASE         0x88800000      /* from bl2.bin aligned constants */
+-#define SECURE_DRAM_SIZE         0x0A000000      /* 160 MiB; ends at 0x92800000 */
+-
+ /* UFS host -- from fstab.husky: /dev/block/platform/13200000.ufs */
+ #define UFS_BASE                 0x13200000
+ 
+@@ -54,11 +49,4 @@
+ #define USB_VID                  0x18D1          /* Google */
+ #define USB_PID_FASTBOOT         0x4EE7
+ 
+-/* Boot command
+- * We stringify KERNEL_LOAD_ADDR at compile time rather than using $loadaddr
+- * because $loadaddr may not be set in early U-Boot environments on this device.
+- */
+-#define CONFIG_BOOTCOMMAND \
+-    "abootimg addr " __HUSKY_STR(KERNEL_LOAD_ADDR) "; bootm " __HUSKY_STR(KERNEL_LOAD_ADDR)
+-
+ #endif /* __HUSKY_H */
+\ No newline at end of file
+
+===== 5. INITIAL STACK CONFIGURATION GATE =====
+No Husky early-stack address or internal-RAM region is defined in husky.h.
+/home/builder/husky-uboot-fix-candidate-20261208T163815Z/source/arch/arm/Kconfig:54:config INIT_SP_RELATIVE
+/home/builder/husky-uboot-fix-candidate-20261208T163815Z/source/arch/arm/Kconfig:73:	depends on INIT_SP_RELATIVE
+/home/builder/husky-uboot-fix-candidate-20261208T163815Z/source/arch/arm/Kconfig:1988:	select HAS_CUSTOM_SYS_INIT_SP_ADDR
+
+STACK SAFETY GATE:
+- No stack address will be guessed or inserted.
+- The existing 2 GiB normalized DRAM map is not proof of early-stack safety.
+- The live ABL memory map and reserved regions must be reconciled first.
+
+===== 6. CONFIGURE CANDIDATE =====
+make: Entering directory '/home/builder/husky-uboot-fix-candidate-20261208T163815Z/source'
+  HOSTCC  scripts/basic/fixdep
+  GEN     Makefile
+  HOSTCC  scripts/kconfig/conf.o
+  YACC    scripts/kconfig/zconf.tab.[ch]
+  LEX     scripts/kconfig/zconf.lex.c
+  HOSTCC  scripts/kconfig/zconf.tab.o
+  HOSTLD  scripts/kconfig/conf
+#
+# configuration written to .config
+#
+make: Leaving directory '/home/builder/husky-uboot-fix-candidate-20261208T163815Z/source'
+DEFCONFIG_EXIT_CODE=0
+
+===== 7. COMPILE HUSKY BOARD OBJECT =====
+make: Entering directory '/home/builder/husky-uboot-fix-candidate-20261208T163815Z/source'
+  GEN     Makefile
+scripts/kconfig/conf  --syncconfig Kconfig
+  UPD     include/config.h
+  CFG     u-boot.cfg
+  GEN     include/autoconf.mk.dep
+  GEN     include/autoconf.mk
+  GEN     Makefile
+  UPD     include/config/uboot.release
+  UPD     include/generated/dt.h
+  ENVC    include/generated/env.txt
+  UPD     include/generated/timestamp_autogenerated.h
+  Using /home/builder/husky-uboot-fix-candidate-20261208T163815Z/source as source for U-Boot
+  UPD     include/generated/version_autogenerated.h
+  ENVP    include/generated/env.in
+  HOSTCC  scripts/dtc/dtc.o
+  ENVT    include/generated/environment.h
+  HOSTCC  scripts/dtc/flattree.o
+  HOSTCC  scripts/dtc/fstree.o
+  HOSTCC  scripts/dtc/data.o
+  HOSTCC  scripts/dtc/livetree.o
+  HOSTCC  scripts/dtc/srcpos.o
+  HOSTCC  scripts/dtc/treesource.o
+  HOSTCC  scripts/dtc/checks.o
+  HOSTCC  scripts/dtc/util.o
+  LEX     scripts/dtc/dtc-lexer.lex.c
+  YACC    scripts/dtc/dtc-parser.tab.[ch]
+  HOSTCC  scripts/dtc/libfdt/fdt.o
+  HOSTCC  scripts/dtc/libfdt/fdt_ro.o
+  HOSTCC  scripts/dtc/libfdt/fdt_wip.o
+  HOSTCC  scripts/dtc/libfdt/fdt_sw.o
+  HOSTCC  scripts/dtc/libfdt/fdt_rw.o
+  HOSTCC  scripts/dtc/libfdt/fdt_strerror.o
+  HOSTCC  scripts/dtc/libfdt/fdt_empty_tree.o
+  HOSTCC  scripts/dtc/libfdt/fdt_addresses.o
+  HOSTCC  scripts/dtc/libfdt/fdt_overlay.o
+  HOSTCC  scripts/dtc/libfdt/fdt_check.o
+  HOSTCC  scripts/dtc/fdtoverlay.o
+  HOSTCC  scripts/dtc/dtc-lexer.lex.o
+  HOSTCC  scripts/dtc/dtc-parser.tab.o
+  HOSTLD  scripts/dtc/fdtoverlay
+  HOSTLD  scripts/dtc/dtc
+  CC      lib/asm-offsets.s
+  CC      arch/arm/lib/asm-offsets.s
+  UPD     include/generated/asm-offsets.h
+  UPD     include/generated/generic-asm-offsets.h
+  CC      board/google/husky/husky.o
+/home/builder/husky-uboot-fix-candidate-20261208T163815Z/source/board/google/husky/husky.c: In function ‘dram_init_banksize’:
+/home/builder/husky-uboot-fix-candidate-20261208T163815Z/source/board/google/husky/husky.c:35:7: error: ‘struct bd_info’ has no member named ‘bi_dram’
+   35 | gd->bd->bi_dram[0].start = HUSKY_DRAM_BANK0_BASE;
+      |       ^~
+/home/builder/husky-uboot-fix-candidate-20261208T163815Z/source/board/google/husky/husky.c:36:7: error: ‘struct bd_info’ has no member named ‘bi_dram’
+   36 | gd->bd->bi_dram[0].size = HUSKY_DRAM_BANK0_SIZE;
+      |       ^~
+/home/builder/husky-uboot-fix-candidate-20261208T163815Z/source/board/google/husky/husky.c:38:7: error: ‘struct bd_info’ has no member named ‘bi_dram’
+   38 | gd->bd->bi_dram[1].start = HUSKY_DRAM_BANK1_BASE;
+      |       ^~
+/home/builder/husky-uboot-fix-candidate-20261208T163815Z/source/board/google/husky/husky.c:39:7: error: ‘struct bd_info’ has no member named ‘bi_dram’
+   39 | gd->bd->bi_dram[1].size = HUSKY_DRAM_BANK1_SIZE;
+      |       ^~
+make[2]: *** [/home/builder/husky-uboot-fix-candidate-20261208T163815Z/source/scripts/Makefile.build:272: board/google/husky/husky.o] Error 1
+make[1]: *** [/home/builder/husky-uboot-fix-candidate-20261208T163815Z/source/Makefile:2831: board/google/husky/husky.o] Error 2
+make: *** [Makefile:179: __sub-make] Error 2
+make: Leaving directory '/home/builder/husky-uboot-fix-candidate-20261208T163815Z/source'
+BOARD_OBJECT_EXIT_CODE=2
+
+===== 8. ATTEMPT FULL BUILD =====
+make: Entering directory '/home/builder/husky-uboot-fix-candidate-20261208T163815Z/source'
+  GEN     Makefile
+  UPD     include/generated/timestamp_autogenerated.h
+  Using /home/builder/husky-uboot-fix-candidate-20261208T163815Z/source as source for U-Boot
+  LDS     u-boot.lds
+  AR      tools/built-in.a
+  HOSTCC  tools/gen_eth_addr
+  HOSTCC  tools/gen_ethaddr_crc.o
+  WRAP    tools/generated/lib/crc8.c
+  HOSTCC  tools/img2srec
+  HOSTCC  tools/mkenvimage.o
+  HOSTCC  tools/os_support.o
+  WRAP    tools/generated/lib/crc32.c
+  HOSTCC  tools/aisimage.o
+  HOSTCC  tools/amlimage.o
+FULL_BUILD_EXIT_CODE=2
+
+===== 9. ARTIFACTS AND HASHES =====
+8c07c917743fcdd580bb4592d14de6f3d927717f1c883b9b71ebd32968e3c8d3  /home/builder/husky-uboot-fix-candidate-20261208T163815Z/output/.config
+
+===== FINAL RESULT =====
+BOARD_OBJECT_EXIT_CODE=2
+FULL_BUILD_EXIT_CODE=2
+CANDIDATE_SOURCE=/home/builder/husky-uboot-fix-candidate-20261208T163815Z/source
+BUILD_OUTPUT=/home/builder/husky-uboot-fix-candidate-20261208T163815Z/output
+FULL_REPORT=/home/builder/husky-uboot-fix-candidate-20261208T163815Z/husky-uboot-fix-candidate-20261208T163815Z.txt
+ORIGINAL_SOURCE_UNCHANGED=yes
+DEVICE_TOUCHED=no
+GIT_OPERATIONS=none
+RESULT: board C object still needs investigation.
+
+SCRIPT_EXIT_CODE=0
