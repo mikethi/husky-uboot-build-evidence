@@ -1,0 +1,6 @@
+/home/builder/husky-uboot-fix-candidate-20261208T164056Z/husky-uboot-fix-candidate-20261208T164056Z.txt: No such file or directory (os error 2)
+
+[16:40:56Z] ACTION: Initialize report and verify prerequisites
+/home/builder/prepare-husky-uboot-fix-candidate.sh: line 28: /home/builder/husky-uboot-fix-candidate-20261208T164056Z/husky-uboot-fix-candidate-20261208T164056Z.txt: No such file or directory
+
+SCRIPT_EXIT_CODE=1
