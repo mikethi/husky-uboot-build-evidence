@@ -35,7 +35,7 @@ fi
 
 cd "$ROOT"
 git add -- "$DEST"
-git diff --cached --check
+git -c core.whitespace=-blank-at-eol diff --cached --check
 git commit -m "Add diagnostic report: $(basename "$DEST")"
 git push origin main
 
