@@ -1,0 +1,15 @@
+
+[16:45:39Z] ACTION: Verify previous isolated candidate
+
+[16:45:39Z] ACTION: Create new isolated candidate and report directory
+HUSKY DRAM API FIX TEST
+UTC=20261208T164539Z
+SOURCE=/home/builder/husky-uboot-dram-api-test-20261208T164539Z/source
+OUTPUT=/home/builder/husky-uboot-dram-api-test-20261208T164539Z/output
+REPORT=/home/builder/husky-uboot-dram-api-test-20261208T164539Z/dram-api-test-20261208T164539Z.txt
+POLICY=No original source edits; no device operations; no Git operations.
+
+[16:54:46Z] ACTION: Verify target U-Boot global-data API
+[16:54:47Z] RESULT: STOP: This source does not expose the expected bi_dram member
+
+SCRIPT_EXIT_CODE=1
