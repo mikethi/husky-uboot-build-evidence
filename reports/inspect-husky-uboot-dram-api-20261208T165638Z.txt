@@ -1,0 +1,693 @@
+
+[16:56:38Z] ACTION: Verify candidate source
+
+[16:56:38Z] ACTION: Locate struct bd_info declarations
+/home/builder/husky-uboot-dram-api-test-20261208T164539Z/source/include/asm-generic/u-boot.h-19- * Board information passed to Linux kernel from U-Boot
+/home/builder/husky-uboot-dram-api-test-20261208T164539Z/source/include/asm-generic/u-boot.h-20- *
+/home/builder/husky-uboot-dram-api-test-20261208T164539Z/source/include/asm-generic/u-boot.h-21- * include/asm-ppc/u-boot.h
+/home/builder/husky-uboot-dram-api-test-20261208T164539Z/source/include/asm-generic/u-boot.h-22- */
+/home/builder/husky-uboot-dram-api-test-20261208T164539Z/source/include/asm-generic/u-boot.h-23-
+/home/builder/husky-uboot-dram-api-test-20261208T164539Z/source/include/asm-generic/u-boot.h-24-#ifndef __ASSEMBLY__
+/home/builder/husky-uboot-dram-api-test-20261208T164539Z/source/include/asm-generic/u-boot.h-25-
+/home/builder/husky-uboot-dram-api-test-20261208T164539Z/source/include/asm-generic/u-boot.h-26-#include <asm/types.h>
+/home/builder/husky-uboot-dram-api-test-20261208T164539Z/source/include/asm-generic/u-boot.h-27-#include <linux/types.h>
+/home/builder/husky-uboot-dram-api-test-20261208T164539Z/source/include/asm-generic/u-boot.h-28-
+/home/builder/husky-uboot-dram-api-test-20261208T164539Z/source/include/asm-generic/u-boot.h:29:struct bd_info {
+/home/builder/husky-uboot-dram-api-test-20261208T164539Z/source/include/asm-generic/u-boot.h-30-	unsigned long	bi_flashstart;	/* start of FLASH memory */
+/home/builder/husky-uboot-dram-api-test-20261208T164539Z/source/include/asm-generic/u-boot.h-31-	unsigned long	bi_flashsize;	/* size	 of FLASH memory */
+/home/builder/husky-uboot-dram-api-test-20261208T164539Z/source/include/asm-generic/u-boot.h-32-	unsigned long	bi_flashoffset; /* reserved area for startup monitor */
+/home/builder/husky-uboot-dram-api-test-20261208T164539Z/source/include/asm-generic/u-boot.h-33-#ifdef CONFIG_ARM
+/home/builder/husky-uboot-dram-api-test-20261208T164539Z/source/include/asm-generic/u-boot.h-34-	unsigned long	bi_arm_freq; /* arm frequency */
+/home/builder/husky-uboot-dram-api-test-20261208T164539Z/source/include/asm-generic/u-boot.h-35-	unsigned long	bi_dsp_freq; /* dsp core frequency */
+/home/builder/husky-uboot-dram-api-test-20261208T164539Z/source/include/asm-generic/u-boot.h-36-	unsigned long	bi_ddr_freq; /* ddr frequency */
+/home/builder/husky-uboot-dram-api-test-20261208T164539Z/source/include/asm-generic/u-boot.h-37-#endif
+/home/builder/husky-uboot-dram-api-test-20261208T164539Z/source/include/asm-generic/u-boot.h-38-#if defined(CONFIG_MPC8xx) || defined(CONFIG_E500) || defined(CONFIG_MPC86xx)
+/home/builder/husky-uboot-dram-api-test-20261208T164539Z/source/include/asm-generic/u-boot.h-39-	unsigned long	bi_immr_base;	/* base of IMMR register */
+/home/builder/husky-uboot-dram-api-test-20261208T164539Z/source/include/asm-generic/u-boot.h-40-#endif
+/home/builder/husky-uboot-dram-api-test-20261208T164539Z/source/include/asm-generic/u-boot.h-41-#if defined(CONFIG_M68K)
+/home/builder/husky-uboot-dram-api-test-20261208T164539Z/source/include/asm-generic/u-boot.h-42-	unsigned long	bi_mbar_base;	/* base of internal registers */
+/home/builder/husky-uboot-dram-api-test-20261208T164539Z/source/include/asm-generic/u-boot.h-43-#endif
+/home/builder/husky-uboot-dram-api-test-20261208T164539Z/source/include/asm-generic/u-boot.h-44-#if defined(CONFIG_MPC83xx)
+/home/builder/husky-uboot-dram-api-test-20261208T164539Z/source/include/asm-generic/u-boot.h-45-	unsigned long	bi_immrbar;
+/home/builder/husky-uboot-dram-api-test-20261208T164539Z/source/include/asm-generic/u-boot.h-46-#endif
+/home/builder/husky-uboot-dram-api-test-20261208T164539Z/source/include/asm-generic/u-boot.h-47-	unsigned long	bi_bootflags;	/* boot / reboot flag (Unused) */
+/home/builder/husky-uboot-dram-api-test-20261208T164539Z/source/include/asm-generic/u-boot.h-48-	unsigned long	bi_ip_addr;	/* IP Address */
+/home/builder/husky-uboot-dram-api-test-20261208T164539Z/source/include/asm-generic/u-boot.h-49-	unsigned short	bi_ethspeed;	/* Ethernet speed in Mbps */
+/home/builder/husky-uboot-dram-api-test-20261208T164539Z/source/include/asm-generic/u-boot.h-50-	unsigned long	bi_intfreq;	/* Internal Freq, in MHz */
+/home/builder/husky-uboot-dram-api-test-20261208T164539Z/source/include/asm-generic/u-boot.h-51-	unsigned long	bi_busfreq;	/* Bus Freq, in MHz */
+/home/builder/husky-uboot-dram-api-test-20261208T164539Z/source/include/asm-generic/u-boot.h-52-#if defined(CONFIG_M68K)
+/home/builder/husky-uboot-dram-api-test-20261208T164539Z/source/include/asm-generic/u-boot.h-53-	unsigned long	bi_pcifreq;	/* PCI Bus Freq, in MHz */
+/home/builder/husky-uboot-dram-api-test-20261208T164539Z/source/include/asm-generic/u-boot.h-54-#endif
+/home/builder/husky-uboot-dram-api-test-20261208T164539Z/source/include/asm-generic/u-boot.h-55-#if defined(CONFIG_EXTRA_CLOCK)
+/home/builder/husky-uboot-dram-api-test-20261208T164539Z/source/include/asm-generic/u-boot.h-56-	unsigned long bi_inpfreq;	/* input Freq in MHz */
+/home/builder/husky-uboot-dram-api-test-20261208T164539Z/source/include/asm-generic/u-boot.h-57-	unsigned long bi_vcofreq;	/* vco Freq in MHz */
+/home/builder/husky-uboot-dram-api-test-20261208T164539Z/source/include/asm-generic/u-boot.h-58-	unsigned long bi_flbfreq;	/* Flexbus Freq in MHz */
+/home/builder/husky-uboot-dram-api-test-20261208T164539Z/source/include/asm-generic/u-boot.h-59-#endif
+/home/builder/husky-uboot-dram-api-test-20261208T164539Z/source/include/asm-generic/u-boot.h-60-	ulong	        bi_arch_number;	/* unique id for this board */
+/home/builder/husky-uboot-dram-api-test-20261208T164539Z/source/include/asm-generic/u-boot.h-61-	ulong	        bi_boot_params;	/* where this board expects params */
+/home/builder/husky-uboot-dram-api-test-20261208T164539Z/source/include/asm-generic/u-boot.h-62-};
+/home/builder/husky-uboot-dram-api-test-20261208T164539Z/source/include/asm-generic/u-boot.h-63-
+/home/builder/husky-uboot-dram-api-test-20261208T164539Z/source/include/asm-generic/u-boot.h-64-#endif /* __ASSEMBLY__ */
+/home/builder/husky-uboot-dram-api-test-20261208T164539Z/source/include/asm-generic/u-boot.h-65-
+/home/builder/husky-uboot-dram-api-test-20261208T164539Z/source/include/asm-generic/u-boot.h-66-#endif	/* __ASM_GENERIC_U_BOOT_H__ */
+
+[16:56:39Z] ACTION: Locate struct global_data declarations
+/home/builder/husky-uboot-dram-api-test-20261208T164539Z/source/include/asm-generic/global_data.h-30-
+/home/builder/husky-uboot-dram-api-test-20261208T164539Z/source/include/asm-generic/global_data.h-31-struct acpi_ctx;
+/home/builder/husky-uboot-dram-api-test-20261208T164539Z/source/include/asm-generic/global_data.h-32-struct driver_rt;
+/home/builder/husky-uboot-dram-api-test-20261208T164539Z/source/include/asm-generic/global_data.h-33-struct upl;
+/home/builder/husky-uboot-dram-api-test-20261208T164539Z/source/include/asm-generic/global_data.h-34-
+/home/builder/husky-uboot-dram-api-test-20261208T164539Z/source/include/asm-generic/global_data.h-35-typedef struct global_data gd_t;
+/home/builder/husky-uboot-dram-api-test-20261208T164539Z/source/include/asm-generic/global_data.h-36-
+/home/builder/husky-uboot-dram-api-test-20261208T164539Z/source/include/asm-generic/global_data.h-37-/**
+/home/builder/husky-uboot-dram-api-test-20261208T164539Z/source/include/asm-generic/global_data.h-38- * struct global_data - global data structure
+/home/builder/husky-uboot-dram-api-test-20261208T164539Z/source/include/asm-generic/global_data.h-39- */
+/home/builder/husky-uboot-dram-api-test-20261208T164539Z/source/include/asm-generic/global_data.h:40:struct global_data {
+/home/builder/husky-uboot-dram-api-test-20261208T164539Z/source/include/asm-generic/global_data.h-41-	/**
+/home/builder/husky-uboot-dram-api-test-20261208T164539Z/source/include/asm-generic/global_data.h-42-	 * @bd: board information
+/home/builder/husky-uboot-dram-api-test-20261208T164539Z/source/include/asm-generic/global_data.h-43-	 */
+/home/builder/husky-uboot-dram-api-test-20261208T164539Z/source/include/asm-generic/global_data.h-44-	struct bd_info *bd;
+/home/builder/husky-uboot-dram-api-test-20261208T164539Z/source/include/asm-generic/global_data.h-45-	/**
+/home/builder/husky-uboot-dram-api-test-20261208T164539Z/source/include/asm-generic/global_data.h-46-	 * @new_gd: pointer to relocated global data
+/home/builder/husky-uboot-dram-api-test-20261208T164539Z/source/include/asm-generic/global_data.h-47-	 */
+/home/builder/husky-uboot-dram-api-test-20261208T164539Z/source/include/asm-generic/global_data.h-48-	struct global_data *new_gd;
+/home/builder/husky-uboot-dram-api-test-20261208T164539Z/source/include/asm-generic/global_data.h-49-	/**
+/home/builder/husky-uboot-dram-api-test-20261208T164539Z/source/include/asm-generic/global_data.h-50-	 * @fdt_blob: U-Boot's own device tree, NULL if none
+/home/builder/husky-uboot-dram-api-test-20261208T164539Z/source/include/asm-generic/global_data.h-51-	 */
+/home/builder/husky-uboot-dram-api-test-20261208T164539Z/source/include/asm-generic/global_data.h-52-	const void *fdt_blob;
+/home/builder/husky-uboot-dram-api-test-20261208T164539Z/source/include/asm-generic/global_data.h-53-	/**
+/home/builder/husky-uboot-dram-api-test-20261208T164539Z/source/include/asm-generic/global_data.h-54-	 * @cur_serial_dev: current serial device
+/home/builder/husky-uboot-dram-api-test-20261208T164539Z/source/include/asm-generic/global_data.h-55-	 */
+/home/builder/husky-uboot-dram-api-test-20261208T164539Z/source/include/asm-generic/global_data.h-56-	struct udevice *cur_serial_dev;
+/home/builder/husky-uboot-dram-api-test-20261208T164539Z/source/include/asm-generic/global_data.h-57-#ifndef CONFIG_XPL_BUILD
+/home/builder/husky-uboot-dram-api-test-20261208T164539Z/source/include/asm-generic/global_data.h-58-	/**
+/home/builder/husky-uboot-dram-api-test-20261208T164539Z/source/include/asm-generic/global_data.h-59-	 * @jt: jump table
+/home/builder/husky-uboot-dram-api-test-20261208T164539Z/source/include/asm-generic/global_data.h-60-	 *
+/home/builder/husky-uboot-dram-api-test-20261208T164539Z/source/include/asm-generic/global_data.h-61-	 * The jump table contains pointers to exported functions. A pointer to
+/home/builder/husky-uboot-dram-api-test-20261208T164539Z/source/include/asm-generic/global_data.h-62-	 * the jump table is passed to standalone applications.
+/home/builder/husky-uboot-dram-api-test-20261208T164539Z/source/include/asm-generic/global_data.h-63-	 */
+/home/builder/husky-uboot-dram-api-test-20261208T164539Z/source/include/asm-generic/global_data.h-64-	struct jt_funcs *jt;
+/home/builder/husky-uboot-dram-api-test-20261208T164539Z/source/include/asm-generic/global_data.h-65-	/**
+/home/builder/husky-uboot-dram-api-test-20261208T164539Z/source/include/asm-generic/global_data.h-66-	 * @boardf: information only used before relocation
+/home/builder/husky-uboot-dram-api-test-20261208T164539Z/source/include/asm-generic/global_data.h-67-	 */
+/home/builder/husky-uboot-dram-api-test-20261208T164539Z/source/include/asm-generic/global_data.h-68-	struct board_f *boardf;
+/home/builder/husky-uboot-dram-api-test-20261208T164539Z/source/include/asm-generic/global_data.h-69-#endif
+/home/builder/husky-uboot-dram-api-test-20261208T164539Z/source/include/asm-generic/global_data.h-70-	/**
+/home/builder/husky-uboot-dram-api-test-20261208T164539Z/source/include/asm-generic/global_data.h-71-	 * @ram_size: RAM size in bytes
+/home/builder/husky-uboot-dram-api-test-20261208T164539Z/source/include/asm-generic/global_data.h-72-	 */
+/home/builder/husky-uboot-dram-api-test-20261208T164539Z/source/include/asm-generic/global_data.h-73-	phys_size_t ram_size;
+/home/builder/husky-uboot-dram-api-test-20261208T164539Z/source/include/asm-generic/global_data.h-74-	/**
+/home/builder/husky-uboot-dram-api-test-20261208T164539Z/source/include/asm-generic/global_data.h-75-	 * @ram_top: top address of RAM used by U-Boot
+/home/builder/husky-uboot-dram-api-test-20261208T164539Z/source/include/asm-generic/global_data.h-76-	 */
+/home/builder/husky-uboot-dram-api-test-20261208T164539Z/source/include/asm-generic/global_data.h-77-	phys_addr_t ram_top;
+/home/builder/husky-uboot-dram-api-test-20261208T164539Z/source/include/asm-generic/global_data.h-78-	/**
+/home/builder/husky-uboot-dram-api-test-20261208T164539Z/source/include/asm-generic/global_data.h-79-	 * @flags: global data flags
+/home/builder/husky-uboot-dram-api-test-20261208T164539Z/source/include/asm-generic/global_data.h-80-	 *
+/home/builder/husky-uboot-dram-api-test-20261208T164539Z/source/include/asm-generic/global_data.h-81-	 * See &enum gd_flags
+/home/builder/husky-uboot-dram-api-test-20261208T164539Z/source/include/asm-generic/global_data.h-82-	 */
+/home/builder/husky-uboot-dram-api-test-20261208T164539Z/source/include/asm-generic/global_data.h-83-	unsigned long flags;
+/home/builder/husky-uboot-dram-api-test-20261208T164539Z/source/include/asm-generic/global_data.h-84-	/**
+/home/builder/husky-uboot-dram-api-test-20261208T164539Z/source/include/asm-generic/global_data.h-85-	 * @cpu_clk: CPU clock rate in Hz
+/home/builder/husky-uboot-dram-api-test-20261208T164539Z/source/include/asm-generic/global_data.h-86-	 */
+/home/builder/husky-uboot-dram-api-test-20261208T164539Z/source/include/asm-generic/global_data.h-87-	unsigned long cpu_clk;
+/home/builder/husky-uboot-dram-api-test-20261208T164539Z/source/include/asm-generic/global_data.h-88-#if CONFIG_IS_ENABLED(ENV_SUPPORT)
+/home/builder/husky-uboot-dram-api-test-20261208T164539Z/source/include/asm-generic/global_data.h-89-	/**
+/home/builder/husky-uboot-dram-api-test-20261208T164539Z/source/include/asm-generic/global_data.h-90-	 * @env_addr: address of environment structure
+/home/builder/husky-uboot-dram-api-test-20261208T164539Z/source/include/asm-generic/global_data.h-91-	 *
+/home/builder/husky-uboot-dram-api-test-20261208T164539Z/source/include/asm-generic/global_data.h-92-	 * @env_addr contains the address of the structure holding the
+/home/builder/husky-uboot-dram-api-test-20261208T164539Z/source/include/asm-generic/global_data.h-93-	 * environment variables.
+/home/builder/husky-uboot-dram-api-test-20261208T164539Z/source/include/asm-generic/global_data.h-94-	 */
+/home/builder/husky-uboot-dram-api-test-20261208T164539Z/source/include/asm-generic/global_data.h-95-	unsigned long env_addr;
+/home/builder/husky-uboot-dram-api-test-20261208T164539Z/source/include/asm-generic/global_data.h-96-#endif /* ENV_SUPPORT */
+/home/builder/husky-uboot-dram-api-test-20261208T164539Z/source/include/asm-generic/global_data.h-97-	/**
+/home/builder/husky-uboot-dram-api-test-20261208T164539Z/source/include/asm-generic/global_data.h-98-	 * @ram_base: base address of RAM used by U-Boot
+/home/builder/husky-uboot-dram-api-test-20261208T164539Z/source/include/asm-generic/global_data.h-99-	 */
+/home/builder/husky-uboot-dram-api-test-20261208T164539Z/source/include/asm-generic/global_data.h-100-	unsigned long ram_base;
+/home/builder/husky-uboot-dram-api-test-20261208T164539Z/source/include/asm-generic/global_data.h-101-	/**
+/home/builder/husky-uboot-dram-api-test-20261208T164539Z/source/include/asm-generic/global_data.h-102-	 * @relocaddr: start address of U-Boot in RAM
+/home/builder/husky-uboot-dram-api-test-20261208T164539Z/source/include/asm-generic/global_data.h-103-	 *
+/home/builder/husky-uboot-dram-api-test-20261208T164539Z/source/include/asm-generic/global_data.h-104-	 * After relocation this field indicates the address to which U-Boot
+/home/builder/husky-uboot-dram-api-test-20261208T164539Z/source/include/asm-generic/global_data.h-105-	 * has been relocated. It can be displayed using the bdinfo command.
+/home/builder/husky-uboot-dram-api-test-20261208T164539Z/source/include/asm-generic/global_data.h-106-	 * Its value is needed to display the source code when debugging with
+/home/builder/husky-uboot-dram-api-test-20261208T164539Z/source/include/asm-generic/global_data.h-107-	 * GDB using the 'add-symbol-file u-boot <relocaddr>' command.
+/home/builder/husky-uboot-dram-api-test-20261208T164539Z/source/include/asm-generic/global_data.h-108-	 */
+/home/builder/husky-uboot-dram-api-test-20261208T164539Z/source/include/asm-generic/global_data.h-109-	unsigned long relocaddr;
+/home/builder/husky-uboot-dram-api-test-20261208T164539Z/source/include/asm-generic/global_data.h-110-	/**
+/home/builder/husky-uboot-dram-api-test-20261208T164539Z/source/include/asm-generic/global_data.h-111-	 * @initial_relocaddr: top address of U-Boot in RAM
+/home/builder/husky-uboot-dram-api-test-20261208T164539Z/source/include/asm-generic/global_data.h-112-	 *
+/home/builder/husky-uboot-dram-api-test-20261208T164539Z/source/include/asm-generic/global_data.h-113-	 * This should be the value of relocaddr after setup_dest_addr() and
+/home/builder/husky-uboot-dram-api-test-20261208T164539Z/source/include/asm-generic/global_data.h-114-	 * before reserve_pram() or any other allocations or reservations shift
+/home/builder/husky-uboot-dram-api-test-20261208T164539Z/source/include/asm-generic/global_data.h-115-	 * it. This address will, depending on the platform, be equivalent to
+/home/builder/husky-uboot-dram-api-test-20261208T164539Z/source/include/asm-generic/global_data.h-116-	 * ram_top and should also be considered an exclusive address.
+/home/builder/husky-uboot-dram-api-test-20261208T164539Z/source/include/asm-generic/global_data.h-117-	 */
+/home/builder/husky-uboot-dram-api-test-20261208T164539Z/source/include/asm-generic/global_data.h-118-	unsigned long initial_relocaddr;
+/home/builder/husky-uboot-dram-api-test-20261208T164539Z/source/include/asm-generic/global_data.h-119-	/**
+/home/builder/husky-uboot-dram-api-test-20261208T164539Z/source/include/asm-generic/global_data.h-120-	 * @irq_sp: IRQ stack pointer
+/home/builder/husky-uboot-dram-api-test-20261208T164539Z/source/include/asm-generic/global_data.h-121-	 */
+/home/builder/husky-uboot-dram-api-test-20261208T164539Z/source/include/asm-generic/global_data.h-122-	unsigned long irq_sp;
+/home/builder/husky-uboot-dram-api-test-20261208T164539Z/source/include/asm-generic/global_data.h-123-	/**
+/home/builder/husky-uboot-dram-api-test-20261208T164539Z/source/include/asm-generic/global_data.h-124-	 * @start_addr_sp: initial stack pointer address
+/home/builder/husky-uboot-dram-api-test-20261208T164539Z/source/include/asm-generic/global_data.h-125-	 */
+/home/builder/husky-uboot-dram-api-test-20261208T164539Z/source/include/asm-generic/global_data.h-126-	unsigned long start_addr_sp;
+/home/builder/husky-uboot-dram-api-test-20261208T164539Z/source/include/asm-generic/global_data.h-127-	/**
+/home/builder/husky-uboot-dram-api-test-20261208T164539Z/source/include/asm-generic/global_data.h-128-	 * @reloc_off: relocation offset
+/home/builder/husky-uboot-dram-api-test-20261208T164539Z/source/include/asm-generic/global_data.h-129-	 */
+/home/builder/husky-uboot-dram-api-test-20261208T164539Z/source/include/asm-generic/global_data.h-130-	unsigned long reloc_off;
+/home/builder/husky-uboot-dram-api-test-20261208T164539Z/source/include/asm-generic/global_data.h-131-	/**
+/home/builder/husky-uboot-dram-api-test-20261208T164539Z/source/include/asm-generic/global_data.h-132-	 * @bus_clk: platform clock rate in Hz
+/home/builder/husky-uboot-dram-api-test-20261208T164539Z/source/include/asm-generic/global_data.h-133-	 */
+/home/builder/husky-uboot-dram-api-test-20261208T164539Z/source/include/asm-generic/global_data.h-134-	unsigned int bus_clk;
+/home/builder/husky-uboot-dram-api-test-20261208T164539Z/source/include/asm-generic/global_data.h-135-	/**
+/home/builder/husky-uboot-dram-api-test-20261208T164539Z/source/include/asm-generic/global_data.h-136-	 * @mem_clk: memory clock rate in Hz
+/home/builder/husky-uboot-dram-api-test-20261208T164539Z/source/include/asm-generic/global_data.h-137-	 */
+/home/builder/husky-uboot-dram-api-test-20261208T164539Z/source/include/asm-generic/global_data.h-138-	unsigned int mem_clk;
+/home/builder/husky-uboot-dram-api-test-20261208T164539Z/source/include/asm-generic/global_data.h-139-	/**
+/home/builder/husky-uboot-dram-api-test-20261208T164539Z/source/include/asm-generic/global_data.h-140-	 * @mon_len: monitor length in bytes
+/home/builder/husky-uboot-dram-api-test-20261208T164539Z/source/include/asm-generic/global_data.h-141-	 */
+/home/builder/husky-uboot-dram-api-test-20261208T164539Z/source/include/asm-generic/global_data.h-142-	unsigned int mon_len;
+/home/builder/husky-uboot-dram-api-test-20261208T164539Z/source/include/asm-generic/global_data.h-143-	/**
+/home/builder/husky-uboot-dram-api-test-20261208T164539Z/source/include/asm-generic/global_data.h-144-	 * @baudrate: baud rate of the serial interface
+/home/builder/husky-uboot-dram-api-test-20261208T164539Z/source/include/asm-generic/global_data.h-145-	 */
+/home/builder/husky-uboot-dram-api-test-20261208T164539Z/source/include/asm-generic/global_data.h-146-	unsigned int baudrate;
+/home/builder/husky-uboot-dram-api-test-20261208T164539Z/source/include/asm-generic/global_data.h-147-#if CONFIG_IS_ENABLED(ENV_SUPPORT)
+/home/builder/husky-uboot-dram-api-test-20261208T164539Z/source/include/asm-generic/global_data.h-148-	/**
+/home/builder/husky-uboot-dram-api-test-20261208T164539Z/source/include/asm-generic/global_data.h-149-	 * @env_has_init: bit mask indicating environment locations
+/home/builder/husky-uboot-dram-api-test-20261208T164539Z/source/include/asm-generic/global_data.h-150-	 *
+/home/builder/husky-uboot-dram-api-test-20261208T164539Z/source/include/asm-generic/global_data.h-151-	 * &enum env_location defines which bit relates to which location
+/home/builder/husky-uboot-dram-api-test-20261208T164539Z/source/include/asm-generic/global_data.h-152-	 */
+/home/builder/husky-uboot-dram-api-test-20261208T164539Z/source/include/asm-generic/global_data.h-153-	unsigned short env_has_init;
+/home/builder/husky-uboot-dram-api-test-20261208T164539Z/source/include/asm-generic/global_data.h-154-	/**
+/home/builder/husky-uboot-dram-api-test-20261208T164539Z/source/include/asm-generic/global_data.h-155-	 * @env_valid: environment is valid
+/home/builder/husky-uboot-dram-api-test-20261208T164539Z/source/include/asm-generic/global_data.h-156-	 *
+/home/builder/husky-uboot-dram-api-test-20261208T164539Z/source/include/asm-generic/global_data.h-157-	 * See &enum env_valid
+/home/builder/husky-uboot-dram-api-test-20261208T164539Z/source/include/asm-generic/global_data.h-158-	 */
+/home/builder/husky-uboot-dram-api-test-20261208T164539Z/source/include/asm-generic/global_data.h-159-	unsigned char env_valid;
+/home/builder/husky-uboot-dram-api-test-20261208T164539Z/source/include/asm-generic/global_data.h-160-	/**
+
+[16:56:39Z] ACTION: Find all bi_dram declarations and references
+/home/builder/husky-uboot-dram-api-test-20261208T164539Z/source/board/google/husky/husky.c:35:gd->bd->bi_dram[0].start = HUSKY_DRAM_BANK0_BASE;
+/home/builder/husky-uboot-dram-api-test-20261208T164539Z/source/board/google/husky/husky.c:36:gd->bd->bi_dram[0].size = HUSKY_DRAM_BANK0_SIZE;
+/home/builder/husky-uboot-dram-api-test-20261208T164539Z/source/board/google/husky/husky.c:38:gd->bd->bi_dram[1].start = HUSKY_DRAM_BANK1_BASE;
+/home/builder/husky-uboot-dram-api-test-20261208T164539Z/source/board/google/husky/husky.c:39:gd->bd->bi_dram[1].size = HUSKY_DRAM_BANK1_SIZE;
+
+[16:56:39Z] ACTION: Find DRAM bank APIs and helper declarations
+/home/builder/husky-uboot-dram-api-test-20261208T164539Z/source/include/fdtdec.h:59:struct bd_info;
+/home/builder/husky-uboot-dram-api-test-20261208T164539Z/source/include/fdtdec.h:943: * fdtdec_setup_mem_size_base() - decode and setup gd->ram_size and
+/home/builder/husky-uboot-dram-api-test-20261208T164539Z/source/include/fdtdec.h:961: * fdtdec_setup_mem_size_base_lowest() - decode and setup gd->ram_size and
+/home/builder/husky-uboot-dram-api-test-20261208T164539Z/source/include/fdtdec.h:984: * This function should be called from a boards dram_init_banksize(). This
+/home/builder/husky-uboot-dram-api-test-20261208T164539Z/source/include/fdtdec.h:1263:int fdtdec_decode_ram_size(const void *blob, const char *area, int board_id,
+/home/builder/husky-uboot-dram-api-test-20261208T164539Z/source/include/k3-ddrss.h:14:int k3_ddrss_ddr_fdt_fixup(struct udevice *dev, void *blob, struct bd_info *bd);
+/home/builder/husky-uboot-dram-api-test-20261208T164539Z/source/include/init.h:80: * dram_init_banksize() - Set up DRAM bank sizes
+/home/builder/husky-uboot-dram-api-test-20261208T164539Z/source/include/init.h:87: * single bank. It will do this if CONFIG_NR_DRAM_BANKS and
+/home/builder/husky-uboot-dram-api-test-20261208T164539Z/source/include/init.h:94:int dram_init_banksize(void);
+/home/builder/husky-uboot-dram-api-test-20261208T164539Z/source/include/init.h:96:long get_ram_size(long *base, long size);
+/home/builder/husky-uboot-dram-api-test-20261208T164539Z/source/include/init.h:97:long probe_ram_size_by_alias(const struct ram_alias_check *checks);
+/home/builder/husky-uboot-dram-api-test-20261208T164539Z/source/include/configs/ti_armv7_common.h:62: * DDR information.  If the CONFIG_NR_DRAM_BANKS is not defined,
+/home/builder/husky-uboot-dram-api-test-20261208T164539Z/source/include/configs/ti_armv7_common.h:66: * CONFIG_NR_DRAM_BANKS before including this file.
+/home/builder/husky-uboot-dram-api-test-20261208T164539Z/source/include/configs/rk3036_common.h:14:#define SDRAM_MAX_SIZE                  (CONFIG_NR_DRAM_BANKS * SDRAM_BANK_SIZE)
+/home/builder/husky-uboot-dram-api-test-20261208T164539Z/source/include/configs/P1010RDB.h:102:extern unsigned long get_sdram_size(void);
+/home/builder/husky-uboot-dram-api-test-20261208T164539Z/source/include/configs/P1010RDB.h:104:#define CFG_SYS_SDRAM_SIZE		get_sdram_size() /* DDR size */
+/home/builder/husky-uboot-dram-api-test-20261208T164539Z/source/include/configs/imx93_var_som.h:34:#define DEFAULT_SDRAM_SIZE		(512 * SZ_1M) /* 512MB Minimum DDR4, see get_dram_size */
+/home/builder/husky-uboot-dram-api-test-20261208T164539Z/source/include/configs/bcmstb.h:68: * Setting gd->relocaddr to CONFIG_TEXT_BASE in dram_init_banksize
+/home/builder/husky-uboot-dram-api-test-20261208T164539Z/source/include/configs/mx53loco.h:92:#define PHYS_SDRAM_SIZE			(gd->ram_size)
+/home/builder/husky-uboot-dram-api-test-20261208T164539Z/source/include/configs/mx53ppd.h:87:#define PHYS_SDRAM_SIZE			(gd->ram_size)
+/home/builder/husky-uboot-dram-api-test-20261208T164539Z/source/include/configs/m53menlo.h:21:#define PHYS_SDRAM_SIZE			(gd->ram_size)
+/home/builder/husky-uboot-dram-api-test-20261208T164539Z/source/include/configs/vexpress_aemv8.h:104:#elif CONFIG_NR_DRAM_BANKS == 2
+/home/builder/husky-uboot-dram-api-test-20261208T164539Z/source/include/configs/mx53cx9020.h:57:#define PHYS_SDRAM_SIZE			(gd->ram_size)
+/home/builder/husky-uboot-dram-api-test-20261208T164539Z/source/include/configs/usbarmory.h:55:#define PHYS_SDRAM_SIZE			(gd->ram_size)
+/home/builder/husky-uboot-dram-api-test-20261208T164539Z/source/include/configs/rk3066_common.h:15:#define SDRAM_MAX_SIZE			CONFIG_NR_DRAM_BANKS * SDRAM_BANK_SIZE
+/home/builder/husky-uboot-dram-api-test-20261208T164539Z/source/include/linux/ioport.h:200:extern int iomem_map_sanity_check(resource_size_t addr, unsigned long size);
+/home/builder/husky-uboot-dram-api-test-20261208T164539Z/source/include/sunxi_image.h:76:	uint32_t dram_size;		/* in MiB, since v0.3, set by SPL */
+/home/builder/husky-uboot-dram-api-test-20261208T164539Z/source/include/asm-generic/u-boot.h:29:struct bd_info {
+/home/builder/husky-uboot-dram-api-test-20261208T164539Z/source/include/asm-generic/global_data.h:44:	struct bd_info *bd;
+/home/builder/husky-uboot-dram-api-test-20261208T164539Z/source/include/asm-generic/global_data.h:71:	 * @ram_size: RAM size in bytes
+/home/builder/husky-uboot-dram-api-test-20261208T164539Z/source/include/asm-generic/global_data.h:73:	phys_size_t ram_size;
+/home/builder/husky-uboot-dram-api-test-20261208T164539Z/source/include/asm-generic/global_data.h:468:	} dram[CONFIG_NR_DRAM_BANKS];
+/home/builder/husky-uboot-dram-api-test-20261208T164539Z/source/include/handoff.h:19: * @ram_size: Value to use for gd->ram_size
+/home/builder/husky-uboot-dram-api-test-20261208T164539Z/source/include/handoff.h:23:	u64 ram_size;
+/home/builder/husky-uboot-dram-api-test-20261208T164539Z/source/include/handoff.h:27:	} ram_bank[CONFIG_NR_DRAM_BANKS];
+/home/builder/husky-uboot-dram-api-test-20261208T164539Z/source/include/handoff.h:31:void handoff_load_dram_size(struct spl_handoff *ho);
+/home/builder/husky-uboot-dram-api-test-20261208T164539Z/source/include/fm_eth.h:201:int fm_tgec_mdio_init(struct bd_info *bis, struct tgec_mdio_info *info);
+/home/builder/husky-uboot-dram-api-test-20261208T164539Z/source/include/fm_eth.h:202:int fm_memac_mdio_init(struct bd_info *bis, struct memac_mdio_info *info);
+/home/builder/husky-uboot-dram-api-test-20261208T164539Z/source/include/fsl_mdio.h:66:int fsl_pq_mdio_init(struct bd_info *bis, struct fsl_pq_mdio_info *info);
+/home/builder/husky-uboot-dram-api-test-20261208T164539Z/source/include/net-legacy.h:21:struct bd_info;
+/home/builder/husky-uboot-dram-api-test-20261208T164539Z/source/include/cavium/atf.h:16:ssize_t atf_dram_size(unsigned int node);
+/home/builder/husky-uboot-dram-api-test-20261208T164539Z/source/include/fsl_ddr_sdram.h:417:phys_size_t fsl_ddr_sdram_size(void);
+/home/builder/husky-uboot-dram-api-test-20261208T164539Z/source/include/fsl_ddr_sdram.h:468:extern void ddr_enable_ecc(unsigned int dram_size);
+/home/builder/husky-uboot-dram-api-test-20261208T164539Z/source/include/fdt_support.h:27:void ft_cpu_setup(void *blob, struct bd_info *bd);
+/home/builder/husky-uboot-dram-api-test-20261208T164539Z/source/include/fdt_support.h:29:void ft_pci_setup(void *blob, struct bd_info *bd);
+/home/builder/husky-uboot-dram-api-test-20261208T164539Z/source/include/fdt_support.h:164:void fsl_fdt_fixup_dr_usb(void *blob, struct bd_info *bd);
+/home/builder/husky-uboot-dram-api-test-20261208T164539Z/source/include/fdt_support.h:166:static inline void fsl_fdt_fixup_dr_usb(void *blob, struct bd_info *bd) {}
+/home/builder/husky-uboot-dram-api-test-20261208T164539Z/source/include/fdt_support.h:215:int ft_board_setup(void *blob, struct bd_info *bd);
+/home/builder/husky-uboot-dram-api-test-20261208T164539Z/source/include/fdt_support.h:254:void ft_board_setup_ex(void *blob, struct bd_info *bd);
+/home/builder/husky-uboot-dram-api-test-20261208T164539Z/source/include/fdt_support.h:267:int ft_system_setup(void *blob, struct bd_info *bd);
+/home/builder/husky-uboot-dram-api-test-20261208T164539Z/source/include/vsc9953.h:713:void vsc9953_init(struct bd_info *bis);
+/home/builder/husky-uboot-dram-api-test-20261208T164539Z/source/include/efi_api.h:1555:	u32 nvram_size;
+/home/builder/husky-uboot-dram-api-test-20261208T164539Z/source/include/image.h:399:	struct bd_info		*kbd;
+/home/builder/husky-uboot-dram-api-test-20261208T164539Z/source/include/image.h:948:int boot_get_kbd(struct bd_info **kbd);
+/home/builder/husky-uboot-dram-api-test-20261208T164539Z/source/include/net/pfe_eth/pfe_eth.h:100:int gemac_initialize(struct bd_info *bis, int dev_id, char *devname);
+/home/builder/husky-uboot-dram-api-test-20261208T164539Z/source/include/mmc.h:18:struct bd_info;
+/home/builder/husky-uboot-dram-api-test-20261208T164539Z/source/include/mmc.h:850:int mmc_initialize(struct bd_info *bis);
+/home/builder/husky-uboot-dram-api-test-20261208T164539Z/source/include/mmc.h:1013:int board_mmc_init(struct bd_info *bis);
+/home/builder/husky-uboot-dram-api-test-20261208T164539Z/source/include/mmc.h:1014:int cpu_mmc_init(struct bd_info *bis);
+/home/builder/husky-uboot-dram-api-test-20261208T164539Z/source/include/memtop.h:9: * @ram_size:	RAM size
+/home/builder/husky-uboot-dram-api-test-20261208T164539Z/source/include/memtop.h:21:phys_addr_t get_mem_top(phys_addr_t ram_start, phys_size_t ram_size,
+/home/builder/husky-uboot-dram-api-test-20261208T164539Z/source/include/fsl_esdhc.h:250:int fsl_esdhc_mmc_init(struct bd_info *bis);
+/home/builder/husky-uboot-dram-api-test-20261208T164539Z/source/include/fsl_esdhc.h:251:int fsl_esdhc_initialize(struct bd_info *bis, struct fsl_esdhc_cfg *cfg);
+/home/builder/husky-uboot-dram-api-test-20261208T164539Z/source/include/fsl_esdhc.h:252:void fdt_fixup_esdhc(void *blob, struct bd_info *bd);
+/home/builder/husky-uboot-dram-api-test-20261208T164539Z/source/include/fsl_esdhc.h:254:static inline int fsl_esdhc_mmc_init(struct bd_info *bis) { return -ENOSYS; }
+/home/builder/husky-uboot-dram-api-test-20261208T164539Z/source/include/fsl_esdhc.h:255:static inline void fdt_fixup_esdhc(void *blob, struct bd_info *bd) {}
+/home/builder/husky-uboot-dram-api-test-20261208T164539Z/source/include/fsl_esdhc_imx.h:264:int fsl_esdhc_mmc_init(struct bd_info *bis);
+/home/builder/husky-uboot-dram-api-test-20261208T164539Z/source/include/fsl_esdhc_imx.h:265:int fsl_esdhc_initialize(struct bd_info *bis, struct fsl_esdhc_cfg *cfg);
+/home/builder/husky-uboot-dram-api-test-20261208T164539Z/source/include/fsl_esdhc_imx.h:266:void fdt_fixup_esdhc(void *blob, struct bd_info *bd);
+/home/builder/husky-uboot-dram-api-test-20261208T164539Z/source/include/fsl_esdhc_imx.h:268:static inline int fsl_esdhc_mmc_init(struct bd_info *bis) { return -ENOSYS; }
+/home/builder/husky-uboot-dram-api-test-20261208T164539Z/source/include/fsl_esdhc_imx.h:269:static inline void fdt_fixup_esdhc(void *blob, struct bd_info *bd) {}
+/home/builder/husky-uboot-dram-api-test-20261208T164539Z/source/include/netdev.h:18:struct bd_info;
+/home/builder/husky-uboot-dram-api-test-20261208T164539Z/source/include/netdev.h:29:int board_eth_init(struct bd_info *bis);
+/home/builder/husky-uboot-dram-api-test-20261208T164539Z/source/include/netdev.h:32:int cpu_eth_init(struct bd_info *bis);
+/home/builder/husky-uboot-dram-api-test-20261208T164539Z/source/include/netdev.h:35:int ax88180_initialize(struct bd_info *bis);
+/home/builder/husky-uboot-dram-api-test-20261208T164539Z/source/include/netdev.h:36:int bcm_sf2_eth_register(struct bd_info *bis, u8 dev_num);
+/home/builder/husky-uboot-dram-api-test-20261208T164539Z/source/include/netdev.h:37:int bfin_EMAC_initialize(struct bd_info *bis);
+/home/builder/husky-uboot-dram-api-test-20261208T164539Z/source/include/netdev.h:39:int dc21x4x_initialize(struct bd_info *bis);
+/home/builder/husky-uboot-dram-api-test-20261208T164539Z/source/include/netdev.h:41:int dm9000_initialize(struct bd_info *bis);
+/home/builder/husky-uboot-dram-api-test-20261208T164539Z/source/include/netdev.h:43:int e1000_initialize(struct bd_info *bis);
+/home/builder/husky-uboot-dram-api-test-20261208T164539Z/source/include/netdev.h:44:int eepro100_initialize(struct bd_info *bis);
+/home/builder/husky-uboot-dram-api-test-20261208T164539Z/source/include/netdev.h:46:int eth_3com_initialize (struct bd_info * bis);
+/home/builder/husky-uboot-dram-api-test-20261208T164539Z/source/include/netdev.h:48:int fecmxc_initialize(struct bd_info *bis);
+/home/builder/husky-uboot-dram-api-test-20261208T164539Z/source/include/netdev.h:49:int fecmxc_initialize_multi(struct bd_info *bis, int dev_id, int phy_id,
+/home/builder/husky-uboot-dram-api-test-20261208T164539Z/source/include/netdev.h:51:int ftmac100_initialize(struct bd_info *bits);
+/home/builder/husky-uboot-dram-api-test-20261208T164539Z/source/include/netdev.h:52:int ftmac110_initialize(struct bd_info *bits);
+/home/builder/husky-uboot-dram-api-test-20261208T164539Z/source/include/netdev.h:53:void gt6426x_eth_initialize(struct bd_info *bis);
+/home/builder/husky-uboot-dram-api-test-20261208T164539Z/source/include/netdev.h:56:int lpc32xx_eth_initialize(struct bd_info *bis);
+/home/builder/husky-uboot-dram-api-test-20261208T164539Z/source/include/netdev.h:58:int mcdmafec_initialize(struct bd_info *bis);
+/home/builder/husky-uboot-dram-api-test-20261208T164539Z/source/include/netdev.h:59:int mcffec_initialize(struct bd_info *bis);
+/home/builder/husky-uboot-dram-api-test-20261208T164539Z/source/include/netdev.h:60:int mvgbe_initialize(struct bd_info *bis);
+/home/builder/husky-uboot-dram-api-test-20261208T164539Z/source/include/netdev.h:61:int mvneta_initialize(struct bd_info *bis, int base_addr, int devnum,
+/home/builder/husky-uboot-dram-api-test-20261208T164539Z/source/include/netdev.h:63:int natsemi_initialize(struct bd_info *bis);
+/home/builder/husky-uboot-dram-api-test-20261208T164539Z/source/include/netdev.h:65:int npe_initialize(struct bd_info *bis);
+/home/builder/husky-uboot-dram-api-test-20261208T164539Z/source/include/netdev.h:66:int ns8382x_initialize(struct bd_info *bis);
+/home/builder/husky-uboot-dram-api-test-20261208T164539Z/source/include/netdev.h:67:int pcnet_initialize(struct bd_info *bis);
+/home/builder/husky-uboot-dram-api-test-20261208T164539Z/source/include/netdev.h:68:int ppc_4xx_eth_initialize (struct bd_info *bis);
+/home/builder/husky-uboot-dram-api-test-20261208T164539Z/source/include/netdev.h:69:int rtl8139_initialize(struct bd_info *bis);
+/home/builder/husky-uboot-dram-api-test-20261208T164539Z/source/include/netdev.h:70:int rtl8169_initialize(struct bd_info *bis);
+/home/builder/husky-uboot-dram-api-test-20261208T164539Z/source/include/netdev.h:71:int scc_initialize(struct bd_info *bis);
+/home/builder/husky-uboot-dram-api-test-20261208T164539Z/source/include/netdev.h:72:int sh_eth_initialize(struct bd_info *bis);
+/home/builder/husky-uboot-dram-api-test-20261208T164539Z/source/include/netdev.h:73:int skge_initialize(struct bd_info *bis);
+/home/builder/husky-uboot-dram-api-test-20261208T164539Z/source/include/netdev.h:76:int uli526x_initialize(struct bd_info *bis);
+/home/builder/husky-uboot-dram-api-test-20261208T164539Z/source/include/netdev.h:82:static inline int pci_eth_init(struct bd_info *bis)
+/home/builder/husky-uboot-dram-api-test-20261208T164539Z/source/include/netdev.h:124:int fec_probe(struct bd_info *bd, int dev_id, uint32_t base_addr,
+/home/builder/husky-uboot-dram-api-test-20261208T164539Z/source/include/fsl-mc/fsl_mc.h:12:struct bd_info;
+/home/builder/husky-uboot-dram-api-test-20261208T164539Z/source/include/fsl-mc/fsl_mc.h:76:int fsl_mc_ldpaa_init(struct bd_info *bis);
+/home/builder/husky-uboot-dram-api-test-20261208T164539Z/source/include/fsl-mc/fsl_mc.h:77:int fsl_mc_ldpaa_exit(struct bd_info *bd);
+/home/builder/husky-uboot-dram-api-test-20261208T164539Z/source/arch/arm/mach-mediatek/mt8512/init.c:35:	return gd->ram_base + gd->ram_size - 6 * SZ_1M;
+/home/builder/husky-uboot-dram-api-test-20261208T164539Z/source/arch/arm/mach-mediatek/mt7981/init.c:24:	gd->ram_size = get_ram_size((void *)gd->ram_base, SZ_1G);
+/home/builder/husky-uboot-dram-api-test-20261208T164539Z/source/arch/arm/mach-mediatek/mt7987/init.c:25:	gd->ram_size = get_ram_size((void *)gd->ram_base, SZ_4G);
+/home/builder/husky-uboot-dram-api-test-20261208T164539Z/source/arch/arm/mach-mediatek/armv8-mem-map.c:5:static struct mm_region mediatek_mem_map[] = {
+/home/builder/husky-uboot-dram-api-test-20261208T164539Z/source/arch/arm/mach-mediatek/armv8-mem-map.c:24:struct mm_region *mem_map = mediatek_mem_map;
+/home/builder/husky-uboot-dram-api-test-20261208T164539Z/source/arch/arm/mach-mediatek/mt7629/init.c:117:	gd->ram_size = ram.size;
+/home/builder/husky-uboot-dram-api-test-20261208T164539Z/source/arch/arm/mach-mediatek/mt7986/init.c:24:	gd->ram_size = get_ram_size((void *)gd->ram_base, SZ_2G);
+/home/builder/husky-uboot-dram-api-test-20261208T164539Z/source/arch/arm/mach-mediatek/mt7622/init.c:30:	gd->ram_size = get_ram_size((void *)gd->ram_base, SZ_1G);
+/home/builder/husky-uboot-dram-api-test-20261208T164539Z/source/arch/arm/mach-mediatek/tzcfg.c:210:__weak int mtk_ft_system_setup(void *blob, struct bd_info *bd)
+/home/builder/husky-uboot-dram-api-test-20261208T164539Z/source/arch/arm/mach-mediatek/tzcfg.c:215:int ft_system_setup(void *blob, struct bd_info *bd)
+/home/builder/husky-uboot-dram-api-test-20261208T164539Z/source/arch/arm/mach-mediatek/mt7623/init.c:28:		gd->ram_size = 0;
+/home/builder/husky-uboot-dram-api-test-20261208T164539Z/source/arch/arm/mach-mediatek/mt7623/init.c:31:			gd->ram_size += preloader_param->dram_rank_size[i];
+/home/builder/husky-uboot-dram-api-test-20261208T164539Z/source/arch/arm/mach-mediatek/mt7623/init.c:33:		gd->ram_size = get_ram_size((long *)CFG_SYS_SDRAM_BASE,
+/home/builder/husky-uboot-dram-api-test-20261208T164539Z/source/arch/arm/mach-mediatek/mt7988/init.c:25:	gd->ram_size = get_ram_size((void *)gd->ram_base, SZ_8G);
+/home/builder/husky-uboot-dram-api-test-20261208T164539Z/source/arch/arm/mach-histb/sysmap-histb.c:10:static struct mm_region histb_mem_map[] = {
+/home/builder/husky-uboot-dram-api-test-20261208T164539Z/source/arch/arm/mach-histb/sysmap-histb.c:30:struct mm_region *mem_map = histb_mem_map;
+/home/builder/husky-uboot-dram-api-test-20261208T164539Z/source/arch/arm/mach-histb/board_common.c:17:int __weak dram_init_banksize(void)
+/home/builder/husky-uboot-dram-api-test-20261208T164539Z/source/arch/arm/include/asm/arch-mxs/sys_proto.h:14:int mxsmmc_initialize(struct bd_info *bis, int id, int (*wp)(int),
+/home/builder/husky-uboot-dram-api-test-20261208T164539Z/source/arch/arm/include/asm/arch-mxs/sys_proto.h:92:	uint32_t	mem_dram_size;
+/home/builder/husky-uboot-dram-api-test-20261208T164539Z/source/arch/arm/include/asm/arch-fsl-layerscape/soc.h:62:phys_size_t tfa_get_dram_size(void);
+/home/builder/husky-uboot-dram-api-test-20261208T164539Z/source/arch/arm/include/asm/u-boot.h:22:/* Use the generic board which requires a unified bd_info */
+/home/builder/husky-uboot-dram-api-test-20261208T164539Z/source/arch/arm/include/asm/arch-mx6/litesom.h:9:int litesom_mmc_init(struct bd_info *bis);
+/home/builder/husky-uboot-dram-api-test-20261208T164539Z/source/arch/arm/include/asm/arch-octeontx/board.h:114:void mem_map_fill(void);
+/home/builder/husky-uboot-dram-api-test-20261208T164539Z/source/arch/arm/include/asm/arch-octeontx/smc.h:18:ssize_t smc_dram_size(unsigned int node);
+/home/builder/husky-uboot-dram-api-test-20261208T164539Z/source/arch/arm/include/asm/arch-omap5/sys_proto.h:64:u32 omap_sdram_size(void);
+/home/builder/husky-uboot-dram-api-test-20261208T164539Z/source/arch/arm/include/asm/omap_common.h:18:struct bd_info;
+/home/builder/husky-uboot-dram-api-test-20261208T164539Z/source/arch/arm/include/asm/omap_common.h:699:int ft_hs_disable_rng(void *fdt, struct bd_info *bd);
+/home/builder/husky-uboot-dram-api-test-20261208T164539Z/source/arch/arm/include/asm/omap_common.h:700:int ft_hs_fixup_dram(void *fdt, struct bd_info *bd);
+/home/builder/husky-uboot-dram-api-test-20261208T164539Z/source/arch/arm/include/asm/omap_common.h:701:int ft_hs_add_tee(void *fdt, struct bd_info *bd);
+/home/builder/husky-uboot-dram-api-test-20261208T164539Z/source/arch/arm/include/asm/arch-omap4/sys_proto.h:60:u32 omap_sdram_size(void);
+/home/builder/husky-uboot-dram-api-test-20261208T164539Z/source/arch/arm/include/asm/ti-common/keystone_nav.h:33:	u32	link_ram_size0;
+/home/builder/husky-uboot-dram-api-test-20261208T164539Z/source/arch/arm/include/asm/ti-common/keystone_nav.h:35:	u32	link_ram_size1;
+/home/builder/husky-uboot-dram-api-test-20261208T164539Z/source/arch/arm/include/asm/armv8/mmu.h:205:extern struct mm_region *mem_map;
+/home/builder/husky-uboot-dram-api-test-20261208T164539Z/source/arch/arm/include/asm/armv8/mmu.h:209: * mem_map_from_dram_banks() - Populate mem_map with entries corresponding to
+/home/builder/husky-uboot-dram-api-test-20261208T164539Z/source/arch/arm/include/asm/armv8/mmu.h:212: * @index: The entry in mem_map to start the over-write
+/home/builder/husky-uboot-dram-api-test-20261208T164539Z/source/arch/arm/include/asm/armv8/mmu.h:213: * @len: The size of mem_map
+/home/builder/husky-uboot-dram-api-test-20261208T164539Z/source/arch/arm/include/asm/armv8/mmu.h:215:int mem_map_from_dram_banks(unsigned int index, unsigned int len, u64 attrs);
+/home/builder/husky-uboot-dram-api-test-20261208T164539Z/source/arch/arm/include/asm/armv8/mmu.h:229: * mmu_setup() - Sets up the mmu page tables as per mem_map
+/home/builder/husky-uboot-dram-api-test-20261208T164539Z/source/arch/arm/include/asm/mach-imx/sys_proto.h:16:struct bd_info;
+/home/builder/husky-uboot-dram-api-test-20261208T164539Z/source/arch/arm/include/asm/mach-imx/sys_proto.h:342:int fecmxc_initialize(struct bd_info *bis);
+/home/builder/husky-uboot-dram-api-test-20261208T164539Z/source/arch/arm/include/asm/arch-rockchip/sdram_rk3036.h:337:size_t sdram_size(void);
+/home/builder/husky-uboot-dram-api-test-20261208T164539Z/source/arch/arm/include/asm/arch-rockchip/sdram.h:94:size_t rockchip_sdram_size(phys_addr_t reg);
+/home/builder/husky-uboot-dram-api-test-20261208T164539Z/source/arch/arm/include/asm/arch-octeontx2/board.h:118:void mem_map_fill(void);
+/home/builder/husky-uboot-dram-api-test-20261208T164539Z/source/arch/arm/include/asm/arch-octeontx2/smc.h:14:ssize_t smc_dram_size(unsigned int node);
+/home/builder/husky-uboot-dram-api-test-20261208T164539Z/source/arch/arm/include/asm/arch-sunxi/dram_dw_helpers.h:18:void mctl_auto_detect_dram_size(const struct dram_para *para,
+/home/builder/husky-uboot-dram-api-test-20261208T164539Z/source/arch/arm/include/asm/memory.h:25: * of RAM in the mem_map as well.
+/home/builder/husky-uboot-dram-api-test-20261208T164539Z/source/arch/arm/include/asm/memory.h:71:#define page_to_pfn(page)	(((page) - mem_map) + PHYS_PFN_OFFSET)
+/home/builder/husky-uboot-dram-api-test-20261208T164539Z/source/arch/arm/include/asm/memory.h:72:#define pfn_to_page(pfn)	((mem_map + (pfn)) - PHYS_PFN_OFFSET)
+/home/builder/husky-uboot-dram-api-test-20261208T164539Z/source/arch/arm/include/asm/memory.h:80:#define VALID_PAGE(page)	((page - mem_map) < max_mapnr)
+/home/builder/husky-uboot-dram-api-test-20261208T164539Z/source/arch/arm/include/asm/memory.h:85: * This is more complex.  We have a set of mem_map arrays spread
+/home/builder/husky-uboot-dram-api-test-20261208T164539Z/source/arch/arm/include/asm/memory.h:89:	(((page) - page_zone(page)->zone_mem_map)		\
+/home/builder/husky-uboot-dram-api-test-20261208T164539Z/source/arch/arm/include/asm/memory.h:118: * This assumes all node's mem_maps are stored within the node they
+/home/builder/husky-uboot-dram-api-test-20261208T164539Z/source/arch/arm/include/asm/arch-tegra/cboot.h:20:int cboot_dram_init_banksize(void);
+/home/builder/husky-uboot-dram-api-test-20261208T164539Z/source/arch/arm/include/asm/arch-tegra/cboot.h:34:static inline int cboot_dram_init_banksize(void)
+/home/builder/husky-uboot-dram-api-test-20261208T164539Z/source/arch/arm/mach-socfpga/board.c:62:int dram_init_banksize(void)
+/home/builder/husky-uboot-dram-api-test-20261208T164539Z/source/arch/arm/mach-socfpga/board.c:206:	for (i = 0; i < CONFIG_NR_DRAM_BANKS; i++) {
+/home/builder/husky-uboot-dram-api-test-20261208T164539Z/source/arch/arm/mach-socfpga/mmu-arm64_s10.c:10:static struct mm_region socfpga_agilex5_mem_map[] = {
+/home/builder/husky-uboot-dram-api-test-20261208T164539Z/source/arch/arm/mach-socfpga/mmu-arm64_s10.c:76:struct mm_region *mem_map = socfpga_agilex5_mem_map;
+/home/builder/husky-uboot-dram-api-test-20261208T164539Z/source/arch/arm/mach-socfpga/mmu-arm64_s10.c:79:static struct mm_region socfpga_stratix10_mem_map[] = {
+/home/builder/husky-uboot-dram-api-test-20261208T164539Z/source/arch/arm/mach-socfpga/mmu-arm64_s10.c:138:struct mm_region *mem_map = socfpga_stratix10_mem_map;
+/home/builder/husky-uboot-dram-api-test-20261208T164539Z/source/arch/arm/mach-socfpga/misc.c:63:	gd->ram_size = ho->ram_bank[0].size;
+/home/builder/husky-uboot-dram-api-test-20261208T164539Z/source/arch/arm/mach-socfpga/spl_gen5.c:33:static struct bd_info bdata __attribute__ ((section(".data")));
+/home/builder/husky-uboot-dram-api-test-20261208T164539Z/source/arch/arm/mach-k3/k3-ddr.c:18:__weak int dram_init_banksize(void)
+/home/builder/husky-uboot-dram-api-test-20261208T164539Z/source/arch/arm/mach-k3/k3-ddr.c:29:	dram_init_banksize();
+/home/builder/husky-uboot-dram-api-test-20261208T164539Z/source/arch/arm/mach-k3/k3-ddr.c:53:	u64 start[CONFIG_NR_DRAM_BANKS];
+/home/builder/husky-uboot-dram-api-test-20261208T164539Z/source/arch/arm/mach-k3/k3-ddr.c:54:	u64 size[CONFIG_NR_DRAM_BANKS];
+/home/builder/husky-uboot-dram-api-test-20261208T164539Z/source/arch/arm/mach-k3/k3-ddr.c:59:	dram_init_banksize();
+/home/builder/husky-uboot-dram-api-test-20261208T164539Z/source/arch/arm/mach-k3/k3-ddr.c:61:	for (bank = 0; bank < CONFIG_NR_DRAM_BANKS; bank++) {
+/home/builder/husky-uboot-dram-api-test-20261208T164539Z/source/arch/arm/mach-k3/k3-ddr.c:67:				     CONFIG_NR_DRAM_BANKS);
+/home/builder/husky-uboot-dram-api-test-20261208T164539Z/source/arch/arm/mach-k3/include/mach/k3-ddr.h:17:#define K3_MEM_MAP_LEN			((CONFIG_NR_DRAM_BANKS) + 4)
+/home/builder/husky-uboot-dram-api-test-20261208T164539Z/source/arch/arm/mach-k3/include/mach/k3-ddr.h:21:int dram_init_banksize(void);
+/home/builder/husky-uboot-dram-api-test-20261208T164539Z/source/arch/arm/mach-k3/am62px/am62p5_fdt.c:77:int ft_system_setup(void *blob, struct bd_info *bd)
+/home/builder/husky-uboot-dram-api-test-20261208T164539Z/source/arch/arm/mach-k3/am62ax/am62a7_fdt.c:32:int ft_system_setup(void *blob, struct bd_info *bd)
+/home/builder/husky-uboot-dram-api-test-20261208T164539Z/source/arch/arm/mach-k3/j721e/j721e_fdt.c:9:int ft_system_setup(void *blob, struct bd_info *bd)
+/home/builder/husky-uboot-dram-api-test-20261208T164539Z/source/arch/arm/mach-k3/am64x/am642_fdt.c:32:int ft_system_setup(void *blob, struct bd_info *bd)
+/home/builder/husky-uboot-dram-api-test-20261208T164539Z/source/arch/arm/mach-k3/am65x/am654_fdt.c:9:int ft_system_setup(void *blob, struct bd_info *bd)
+/home/builder/husky-uboot-dram-api-test-20261208T164539Z/source/arch/arm/mach-k3/am62x/am625_fdt.c:76:int ft_system_setup(void *blob, struct bd_info *bd)
+/home/builder/husky-uboot-dram-api-test-20261208T164539Z/source/arch/arm/mach-k3/arm64/arm64-mmu.c:17:struct mm_region k3_mem_map[K3_MEM_MAP_LEN] = {
+/home/builder/husky-uboot-dram-api-test-20261208T164539Z/source/arch/arm/mach-k3/arm64/arm64-mmu.c:59:struct mm_region *mem_map = k3_mem_map;
+/home/builder/husky-uboot-dram-api-test-20261208T164539Z/source/arch/arm/mach-k3/j721s2/j721s2_fdt.c:9:int ft_system_setup(void *blob, struct bd_info *bd)
+/home/builder/husky-uboot-dram-api-test-20261208T164539Z/source/arch/arm/mach-k3/common.c:307:	ret = mem_map_from_dram_banks(K3_MEM_MAP_FIRST_BANK_IDX, K3_MEM_MAP_LEN,
+/home/builder/husky-uboot-dram-api-test-20261208T164539Z/source/arch/arm/mach-k3/common.c:460:	dram_init_banksize();
+/home/builder/husky-uboot-dram-api-test-20261208T164539Z/source/arch/arm/mach-k3/j784s4/j784s4_fdt.c:12:int ft_system_setup(void *blob, struct bd_info *bd)
+/home/builder/husky-uboot-dram-api-test-20261208T164539Z/source/arch/arm/mach-k3/j722s/j722s_fdt.c:10:int ft_system_setup(void *blob, struct bd_info *bd)
+/home/builder/husky-uboot-dram-api-test-20261208T164539Z/source/arch/arm/mach-bcm283x/init.c:23:static struct mm_region bcm283x_mem_map[MEM_MAP_MAX_ENTRIES] = {
+/home/builder/husky-uboot-dram-api-test-20261208T164539Z/source/arch/arm/mach-bcm283x/init.c:43:static struct mm_region bcm2711_mem_map[MEM_MAP_MAX_ENTRIES] = {
+/home/builder/husky-uboot-dram-api-test-20261208T164539Z/source/arch/arm/mach-bcm283x/init.c:70:static struct mm_region bcm2712_mem_map[MEM_MAP_MAX_ENTRIES] = {
+/home/builder/husky-uboot-dram-api-test-20261208T164539Z/source/arch/arm/mach-bcm283x/init.c:108:struct mm_region *mem_map = bcm283x_mem_map;
+/home/builder/husky-uboot-dram-api-test-20261208T164539Z/source/arch/arm/mach-bcm283x/init.c:115:	{ .compatible = "brcm,bcm2837", .data = (ulong)&bcm283x_mem_map},
+/home/builder/husky-uboot-dram-api-test-20261208T164539Z/source/arch/arm/mach-bcm283x/init.c:116:	{ .compatible = "brcm,bcm2838", .data = (ulong)&bcm2711_mem_map},
+/home/builder/husky-uboot-dram-api-test-20261208T164539Z/source/arch/arm/mach-bcm283x/init.c:117:	{ .compatible = "brcm,bcm2711", .data = (ulong)&bcm2711_mem_map},
+/home/builder/husky-uboot-dram-api-test-20261208T164539Z/source/arch/arm/mach-bcm283x/init.c:118:	{ .compatible = "brcm,bcm2712", .data = (ulong)&bcm2712_mem_map},
+/home/builder/husky-uboot-dram-api-test-20261208T164539Z/source/arch/arm/mach-bcm283x/init.c:122:static void _rpi_update_mem_map(struct mm_region *pd)
+/home/builder/husky-uboot-dram-api-test-20261208T164539Z/source/arch/arm/mach-bcm283x/init.c:127:		mem_map[i].virt = pd[i].virt;
+/home/builder/husky-uboot-dram-api-test-20261208T164539Z/source/arch/arm/mach-bcm283x/init.c:128:		mem_map[i].phys = pd[i].phys;
+/home/builder/husky-uboot-dram-api-test-20261208T164539Z/source/arch/arm/mach-bcm283x/init.c:129:		mem_map[i].size = pd[i].size;
+/home/builder/husky-uboot-dram-api-test-20261208T164539Z/source/arch/arm/mach-bcm283x/init.c:130:		mem_map[i].attrs = pd[i].attrs;
+/home/builder/husky-uboot-dram-api-test-20261208T164539Z/source/arch/arm/mach-bcm283x/init.c:134:static void rpi_update_mem_map(void)
+/home/builder/husky-uboot-dram-api-test-20261208T164539Z/source/arch/arm/mach-bcm283x/init.c:145:			_rpi_update_mem_map(mm);
+/home/builder/husky-uboot-dram-api-test-20261208T164539Z/source/arch/arm/mach-bcm283x/init.c:153:static void rpi_update_mem_map(void) {}
+/home/builder/husky-uboot-dram-api-test-20261208T164539Z/source/arch/arm/mach-bcm283x/init.c:174:	rpi_update_mem_map();
+/home/builder/husky-uboot-dram-api-test-20261208T164539Z/source/arch/arm/mach-npcm/npcm8xx/cpu.c:74:static struct mm_region npcm_mem_map[] = {
+/home/builder/husky-uboot-dram-api-test-20261208T164539Z/source/arch/arm/mach-npcm/npcm8xx/cpu.c:104:struct mm_region *mem_map = npcm_mem_map;
+/home/builder/husky-uboot-dram-api-test-20261208T164539Z/source/arch/arm/mach-davinci/include/mach/sdmmc_defs.h:162:int davinci_mmc_init(struct bd_info *bis, struct davinci_mmc *host);
+/home/builder/husky-uboot-dram-api-test-20261208T164539Z/source/arch/arm/mach-davinci/misc.c:27:	/* dram_init must store complete ramsize in gd->ram_size */
+/home/builder/husky-uboot-dram-api-test-20261208T164539Z/source/arch/arm/mach-davinci/misc.c:28:	gd->ram_size = get_ram_size(
+/home/builder/husky-uboot-dram-api-test-20261208T164539Z/source/arch/arm/mach-davinci/misc.c:34:int dram_init_banksize(void)
+/home/builder/husky-uboot-dram-api-test-20261208T164539Z/source/arch/arm/mach-davinci/misc.c:37:	gd->dram[0].size = gd->ram_size;
+/home/builder/husky-uboot-dram-api-test-20261208T164539Z/source/arch/arm/lib/save_prev_bl_data.c:31:	struct mm_region *mem = mem_map;
+/home/builder/husky-uboot-dram-api-test-20261208T164539Z/source/arch/arm/lib/bootm.c:45:static void setup_start_tag (struct bd_info *bd)
+/home/builder/husky-uboot-dram-api-test-20261208T164539Z/source/arch/arm/lib/bootm.c:59:static void setup_memory_tags(struct bd_info *bd)
+/home/builder/husky-uboot-dram-api-test-20261208T164539Z/source/arch/arm/lib/bootm.c:63:	for (i = 0; i < CONFIG_NR_DRAM_BANKS; i++) {
+/home/builder/husky-uboot-dram-api-test-20261208T164539Z/source/arch/arm/lib/bootm.c:74:static void setup_commandline_tag(struct bd_info *bd, char *commandline)
+/home/builder/husky-uboot-dram-api-test-20261208T164539Z/source/arch/arm/lib/bootm.c:99:static void setup_initrd_tag(struct bd_info *bd, ulong initrd_start,
+/home/builder/husky-uboot-dram-api-test-20261208T164539Z/source/arch/arm/lib/bootm.c:139:static void setup_end_tag(struct bd_info *bd)
+/home/builder/husky-uboot-dram-api-test-20261208T164539Z/source/arch/arm/lib/bdinfo.c:19:	struct bd_info *bd = gd->bd;
+/home/builder/husky-uboot-dram-api-test-20261208T164539Z/source/arch/arm/lib/bdinfo.c:29:	struct bd_info *bd = gd->bd;
+/home/builder/husky-uboot-dram-api-test-20261208T164539Z/source/arch/arm/lib/cache-cp15.c:122:	for (i = 0; i < CONFIG_NR_DRAM_BANKS; i++) {
+/home/builder/husky-uboot-dram-api-test-20261208T164539Z/source/arch/arm/lib/bootm-fdt.c:39:	u64 start[CONFIG_NR_DRAM_BANKS];
+/home/builder/husky-uboot-dram-api-test-20261208T164539Z/source/arch/arm/lib/bootm-fdt.c:40:	u64 size[CONFIG_NR_DRAM_BANKS];
+/home/builder/husky-uboot-dram-api-test-20261208T164539Z/source/arch/arm/lib/bootm-fdt.c:42:	for (bank = 0; bank < CONFIG_NR_DRAM_BANKS; bank++) {
+/home/builder/husky-uboot-dram-api-test-20261208T164539Z/source/arch/arm/lib/bootm-fdt.c:53:	ret = fdt_fixup_memory_banks(blob, start, size, CONFIG_NR_DRAM_BANKS);
+/home/builder/husky-uboot-dram-api-test-20261208T164539Z/source/arch/arm/mach-tegra/cboot.c:42:extern struct mm_region tegra_mem_map[];
+/home/builder/husky-uboot-dram-api-test-20261208T164539Z/source/arch/arm/mach-tegra/cboot.c:103:	if (len > CONFIG_NR_DRAM_BANKS)
+/home/builder/husky-uboot-dram-api-test-20261208T164539Z/source/arch/arm/mach-tegra/cboot.c:104:		len = CONFIG_NR_DRAM_BANKS;
+/home/builder/husky-uboot-dram-api-test-20261208T164539Z/source/arch/arm/mach-tegra/cboot.c:107:	gd->ram_size = 0;
+/home/builder/husky-uboot-dram-api-test-20261208T164539Z/source/arch/arm/mach-tegra/cboot.c:117:		gd->ram_size += bank_size;
+/home/builder/husky-uboot-dram-api-test-20261208T164539Z/source/arch/arm/mach-tegra/cboot.c:140:		tegra_mem_map[ram_bank_count].virt = bank_start;
+/home/builder/husky-uboot-dram-api-test-20261208T164539Z/source/arch/arm/mach-tegra/cboot.c:141:		tegra_mem_map[ram_bank_count].phys = bank_start;
+/home/builder/husky-uboot-dram-api-test-20261208T164539Z/source/arch/arm/mach-tegra/cboot.c:142:		tegra_mem_map[ram_bank_count].size = bank_size;
+/home/builder/husky-uboot-dram-api-test-20261208T164539Z/source/arch/arm/mach-tegra/cboot.c:143:		tegra_mem_map[ram_bank_count].attrs =
+/home/builder/husky-uboot-dram-api-test-20261208T164539Z/source/arch/arm/mach-tegra/cboot.c:161:	tegra_mem_map[ram_bank_count + 1].virt = 0;
+/home/builder/husky-uboot-dram-api-test-20261208T164539Z/source/arch/arm/mach-tegra/cboot.c:162:	tegra_mem_map[ram_bank_count + 1].phys = 0;
+/home/builder/husky-uboot-dram-api-test-20261208T164539Z/source/arch/arm/mach-tegra/cboot.c:163:	tegra_mem_map[ram_bank_count + 1].size = 0;
+/home/builder/husky-uboot-dram-api-test-20261208T164539Z/source/arch/arm/mach-tegra/cboot.c:164:	tegra_mem_map[ram_bank_count + 1].attrs = 0;
+/home/builder/husky-uboot-dram-api-test-20261208T164539Z/source/arch/arm/mach-tegra/cboot.c:175:int cboot_dram_init_banksize(void)
+/home/builder/husky-uboot-dram-api-test-20261208T164539Z/source/arch/arm/mach-tegra/cboot.c:188:		gd->dram[i].start = tegra_mem_map[1 + i].virt;
+/home/builder/husky-uboot-dram-api-test-20261208T164539Z/source/arch/arm/mach-tegra/cboot.c:189:		gd->dram[i].size = tegra_mem_map[1 + i].size;
+/home/builder/husky-uboot-dram-api-test-20261208T164539Z/source/arch/arm/mach-tegra/cboot.c:203: * allocations, some writable list of RAM banks must be used. tegra_mem_map[]
+/home/builder/husky-uboot-dram-api-test-20261208T164539Z/source/arch/arm/mach-tegra/cboot.c:205: * banks. This is safe because tegra_mem_map[] is only used once during very
+/home/builder/husky-uboot-dram-api-test-20261208T164539Z/source/arch/arm/mach-tegra/cboot.c:227:	u64 bank_start = tegra_mem_map[bank].virt;
+/home/builder/husky-uboot-dram-api-test-20261208T164539Z/source/arch/arm/mach-tegra/cboot.c:228:	u64 bank_size = tegra_mem_map[bank].size;
+/home/builder/husky-uboot-dram-api-test-20261208T164539Z/source/arch/arm/mach-tegra/cboot.c:235:		 * There are CONFIG_NR_DRAM_BANKS DRAM entries in the array,
+/home/builder/husky-uboot-dram-api-test-20261208T164539Z/source/arch/arm/mach-tegra/cboot.c:239:		 * "CONFIG_NR_DRAM_BANKS - bank". We want to duplicate the
+/home/builder/husky-uboot-dram-api-test-20261208T164539Z/source/arch/arm/mach-tegra/cboot.c:244:		memmove(&tegra_mem_map[bank + 1], &tegra_mem_map[bank],
+/home/builder/husky-uboot-dram-api-test-20261208T164539Z/source/arch/arm/mach-tegra/cboot.c:245:			CONFIG_NR_DRAM_BANKS - bank - 1);
+/home/builder/husky-uboot-dram-api-test-20261208T164539Z/source/arch/arm/mach-tegra/cboot.c:246:		tegra_mem_map[bank].size = allocated_start - bank_start;
+/home/builder/husky-uboot-dram-api-test-20261208T164539Z/source/arch/arm/mach-tegra/cboot.c:248:		tegra_mem_map[bank].virt = allocated_end;
+/home/builder/husky-uboot-dram-api-test-20261208T164539Z/source/arch/arm/mach-tegra/cboot.c:249:		tegra_mem_map[bank].phys = allocated_end;
+/home/builder/husky-uboot-dram-api-test-20261208T164539Z/source/arch/arm/mach-tegra/cboot.c:250:		tegra_mem_map[bank].size = bank_end - allocated_end;
+/home/builder/husky-uboot-dram-api-test-20261208T164539Z/source/arch/arm/mach-tegra/cboot.c:252:		tegra_mem_map[bank].size = allocated_start - bank_start;
+/home/builder/husky-uboot-dram-api-test-20261208T164539Z/source/arch/arm/mach-tegra/cboot.c:254:		tegra_mem_map[bank].virt = allocated_end;
+/home/builder/husky-uboot-dram-api-test-20261208T164539Z/source/arch/arm/mach-tegra/cboot.c:255:		tegra_mem_map[bank].phys = allocated_end;
+/home/builder/husky-uboot-dram-api-test-20261208T164539Z/source/arch/arm/mach-tegra/cboot.c:256:		tegra_mem_map[bank].size = bank_end - allocated_end;
+/home/builder/husky-uboot-dram-api-test-20261208T164539Z/source/arch/arm/mach-tegra/cboot.c:263:		tegra_mem_map[bank].size = 0;
+/home/builder/husky-uboot-dram-api-test-20261208T164539Z/source/arch/arm/mach-tegra/cboot.c:272:	for (bank = 1; bank <= CONFIG_NR_DRAM_BANKS; bank++) {
+/home/builder/husky-uboot-dram-api-test-20261208T164539Z/source/arch/arm/mach-tegra/cboot.c:273:		u64 bank_start = tegra_mem_map[bank].virt;
+/home/builder/husky-uboot-dram-api-test-20261208T164539Z/source/arch/arm/mach-tegra/cboot.c:274:		u64 bank_size = tegra_mem_map[bank].size;
+/home/builder/husky-uboot-dram-api-test-20261208T164539Z/source/arch/arm/mach-tegra/cboot.c:288:	for (bank = 1; bank <= CONFIG_NR_DRAM_BANKS; bank++) {
+/home/builder/husky-uboot-dram-api-test-20261208T164539Z/source/arch/arm/mach-tegra/cboot.c:289:		u64 bank_start = tegra_mem_map[bank].virt;
+/home/builder/husky-uboot-dram-api-test-20261208T164539Z/source/arch/arm/mach-tegra/cboot.c:290:		u64 bank_size = tegra_mem_map[bank].size;
+/home/builder/husky-uboot-dram-api-test-20261208T164539Z/source/arch/arm/mach-tegra/cboot.c:399:	for (bank = 1; bank <= CONFIG_NR_DRAM_BANKS; bank++) {
+/home/builder/husky-uboot-dram-api-test-20261208T164539Z/source/arch/arm/mach-tegra/cboot.c:400:		u64 bank_start = tegra_mem_map[bank].virt;
+/home/builder/husky-uboot-dram-api-test-20261208T164539Z/source/arch/arm/mach-tegra/cboot.c:401:		u64 bank_size = tegra_mem_map[bank].size;
+/home/builder/husky-uboot-dram-api-test-20261208T164539Z/source/arch/arm/mach-tegra/board.c:96:static phys_size_t query_sdram_size(void)
+/home/builder/husky-uboot-dram-api-test-20261208T164539Z/source/arch/arm/mach-tegra/board.c:105:	size_bytes = get_ram_size((void *)PHYS_SDRAM_1, emem_cfg * 1024);
+/home/builder/husky-uboot-dram-api-test-20261208T164539Z/source/arch/arm/mach-tegra/board.c:125:		 * all the RAM, and get_ram_size() would get confused, so
+/home/builder/husky-uboot-dram-api-test-20261208T164539Z/source/arch/arm/mach-tegra/board.c:130:			size_bytes = get_ram_size((void *)PHYS_SDRAM_1,
+/home/builder/husky-uboot-dram-api-test-20261208T164539Z/source/arch/arm/mach-tegra/board.c:157:	gd->ram_size = query_sdram_size();
+/home/builder/husky-uboot-dram-api-test-20261208T164539Z/source/arch/arm/mach-tegra/arm64-mmu.c:14:struct mm_region tegra_mem_map[1 + CONFIG_NR_DRAM_BANKS + 1] = {
+/home/builder/husky-uboot-dram-api-test-20261208T164539Z/source/arch/arm/mach-tegra/arm64-mmu.c:34:struct mm_region *mem_map = tegra_mem_map;
+/home/builder/husky-uboot-dram-api-test-20261208T164539Z/source/arch/arm/mach-tegra/tegra20/warmboot.c:249:		seg_address + seg_length >= NV_PA_SDRAM_BASE + gd->ram_size) {
+/home/builder/husky-uboot-dram-api-test-20261208T164539Z/source/arch/arm/mach-tegra/board2.c:336:static ulong usable_ram_size_below_4g(void)
+/home/builder/husky-uboot-dram-api-test-20261208T164539Z/source/arch/arm/mach-tegra/board2.c:346:	if (gd->ram_size < SZ_2G)
+/home/builder/husky-uboot-dram-api-test-20261208T164539Z/source/arch/arm/mach-tegra/board2.c:347:		total_size_below_4g = gd->ram_size;
+/home/builder/husky-uboot-dram-api-test-20261208T164539Z/source/arch/arm/mach-tegra/board2.c:385:int dram_init_banksize(void)
+/home/builder/husky-uboot-dram-api-test-20261208T164539Z/source/arch/arm/mach-tegra/board2.c:390:	err = cboot_dram_init_banksize();
+/home/builder/husky-uboot-dram-api-test-20261208T164539Z/source/arch/arm/mach-tegra/board2.c:397:	gd->dram[0].size = usable_ram_size_below_4g();
+/home/builder/husky-uboot-dram-api-test-20261208T164539Z/source/arch/arm/mach-tegra/board2.c:400:	if (gd->ram_size > SZ_2G) {
+/home/builder/husky-uboot-dram-api-test-20261208T164539Z/source/arch/arm/mach-tegra/board2.c:402:		gd->dram[1].size = gd->ram_size - SZ_2G;
+/home/builder/husky-uboot-dram-api-test-20261208T164539Z/source/arch/arm/mach-tegra/board2.c:420: * This function is called before dram_init_banksize(), so we can't simply
+/home/builder/husky-uboot-dram-api-test-20261208T164539Z/source/arch/arm/mach-tegra/board2.c:434:	return CFG_SYS_SDRAM_BASE + usable_ram_size_below_4g();
+/home/builder/husky-uboot-dram-api-test-20261208T164539Z/source/arch/arm/mach-tegra/dt-setup.c:17:int ft_system_setup(void *blob, struct bd_info *bd)
+/home/builder/husky-uboot-dram-api-test-20261208T164539Z/source/arch/arm/mach-sunxi/board.c:48:static struct mm_region sunxi_mem_map[] = {
+/home/builder/husky-uboot-dram-api-test-20261208T164539Z/source/arch/arm/mach-sunxi/board.c:68:struct mm_region *mem_map = sunxi_mem_map;
+/home/builder/husky-uboot-dram-api-test-20261208T164539Z/source/arch/arm/mach-sunxi/dram_dw_helpers.c:87:void mctl_auto_detect_dram_size(const struct dram_para *para,
+/home/builder/husky-uboot-dram-api-test-20261208T164539Z/source/arch/arm/mach-sunxi/dram_sun50i_h616.c:1353:	mctl_auto_detect_dram_size(&para, &config);
+/home/builder/husky-uboot-dram-api-test-20261208T164539Z/source/arch/arm/mach-sunxi/dram_sunxi_dw.c:653:static void mctl_auto_detect_dram_size_rank(uint16_t socid, struct dram_para *para, ulong base, struct rank_para *rank)
+/home/builder/husky-uboot-dram-api-test-20261208T164539Z/source/arch/arm/mach-sunxi/dram_sunxi_dw.c:729:static void mctl_auto_detect_dram_size(uint16_t socid, struct dram_para *para)
+/home/builder/husky-uboot-dram-api-test-20261208T164539Z/source/arch/arm/mach-sunxi/dram_sunxi_dw.c:731:	mctl_auto_detect_dram_size_rank(socid, para, (ulong)CFG_SYS_SDRAM_BASE, &para->ranks[0]);
+/home/builder/husky-uboot-dram-api-test-20261208T164539Z/source/arch/arm/mach-sunxi/dram_sunxi_dw.c:734:		mctl_auto_detect_dram_size_rank(socid, para, (ulong)CFG_SYS_SDRAM_BASE + mctl_calc_rank_size(&para->ranks[0]), &para->ranks[1]);
+/home/builder/husky-uboot-dram-api-test-20261208T164539Z/source/arch/arm/mach-sunxi/dram_sunxi_dw.c:920:	mctl_auto_detect_dram_size(socid, &para);
+/home/builder/husky-uboot-dram-api-test-20261208T164539Z/source/arch/arm/mach-sunxi/dram_sun4i.c:690:	return get_ram_size((long *)PHYS_SDRAM_0, PHYS_SDRAM_0_SIZE);
+/home/builder/husky-uboot-dram-api-test-20261208T164539Z/source/arch/arm/mach-sunxi/dram_sun4i.c:695:	unsigned long dram_size, actual_density;
+/home/builder/husky-uboot-dram-api-test-20261208T164539Z/source/arch/arm/mach-sunxi/dram_sun4i.c:716:	dram_size = dramc_init_helper(para);
+/home/builder/husky-uboot-dram-api-test-20261208T164539Z/source/arch/arm/mach-sunxi/dram_sun4i.c:717:	if (!dram_size) {
+/home/builder/husky-uboot-dram-api-test-20261208T164539Z/source/arch/arm/mach-sunxi/dram_sun4i.c:720:		dram_size = dramc_init_helper(para);
+/home/builder/husky-uboot-dram-api-test-20261208T164539Z/source/arch/arm/mach-sunxi/dram_sun4i.c:721:		if (!dram_size) {
+/home/builder/husky-uboot-dram-api-test-20261208T164539Z/source/arch/arm/mach-sunxi/dram_sun4i.c:723:			return dram_size;
+/home/builder/husky-uboot-dram-api-test-20261208T164539Z/source/arch/arm/mach-sunxi/dram_sun4i.c:728:	actual_density = (dram_size >> 17) * para->io_width / para->bus_width;
+/home/builder/husky-uboot-dram-api-test-20261208T164539Z/source/arch/arm/mach-sunxi/dram_sun4i.c:733:		dram_size = dramc_init_helper(para);
+/home/builder/husky-uboot-dram-api-test-20261208T164539Z/source/arch/arm/mach-sunxi/dram_sun4i.c:736:	return dram_size;
+/home/builder/husky-uboot-dram-api-test-20261208T164539Z/source/arch/arm/mach-sunxi/dram_sun50i_a133.c:1083:static void mctl_auto_detect_dram_size(const struct dram_para *para,
+/home/builder/husky-uboot-dram-api-test-20261208T164539Z/source/arch/arm/mach-sunxi/dram_sun50i_a133.c:1164:static unsigned long calculate_dram_size(const struct dram_config *config)
+/home/builder/husky-uboot-dram-api-test-20261208T164539Z/source/arch/arm/mach-sunxi/dram_sun50i_a133.c:1214:	mctl_auto_detect_dram_size(&para, &config);
+/home/builder/husky-uboot-dram-api-test-20261208T164539Z/source/arch/arm/mach-sunxi/dram_sun50i_a133.c:1224:	return calculate_dram_size(&config);
+/home/builder/husky-uboot-dram-api-test-20261208T164539Z/source/arch/arm/mach-sunxi/dram_sun8i_a83t.c:46:static void auto_detect_dram_size(struct dram_para *para)
+/home/builder/husky-uboot-dram-api-test-20261208T164539Z/source/arch/arm/mach-sunxi/dram_sun8i_a83t.c:458:	auto_detect_dram_size(&para);
+/home/builder/husky-uboot-dram-api-test-20261208T164539Z/source/arch/arm/mach-sunxi/dram_sun8i_a33.c:47:static void auto_detect_dram_size(struct dram_para *para)
+/home/builder/husky-uboot-dram-api-test-20261208T164539Z/source/arch/arm/mach-sunxi/dram_sun8i_a33.c:349:	auto_detect_dram_size(&para);
+/home/builder/husky-uboot-dram-api-test-20261208T164539Z/source/arch/arm/mach-sunxi/dram_sun55i_a523.c:1498:	mctl_auto_detect_dram_size(&para, &config);
+/home/builder/husky-uboot-dram-api-test-20261208T164539Z/source/arch/arm/mach-sunxi/dram_sun9i.c:823:signed int DRAMC_get_dram_size(void)
+/home/builder/husky-uboot-dram-api-test-20261208T164539Z/source/arch/arm/mach-sunxi/dram_sun9i.c:829:	unsigned int dram_size;
+/home/builder/husky-uboot-dram-api-test-20261208T164539Z/source/arch/arm/mach-sunxi/dram_sun9i.c:835:	dram_size = (temp - 6);		/* (1 << dram_size) * 512Bytes */
+/home/builder/husky-uboot-dram-api-test-20261208T164539Z/source/arch/arm/mach-sunxi/dram_sun9i.c:838:	dram_size += (temp + 1);	/* (1 << dram_size) * 512Bytes */
+/home/builder/husky-uboot-dram-api-test-20261208T164539Z/source/arch/arm/mach-sunxi/dram_sun9i.c:841:	dram_size += (temp + 2);	/* (1 << dram_size) * 512Bytes */
+/home/builder/husky-uboot-dram-api-test-20261208T164539Z/source/arch/arm/mach-sunxi/dram_sun9i.c:844:	dram_size += temp;		/* (1 << dram_size) * 512Bytes */
+/home/builder/husky-uboot-dram-api-test-20261208T164539Z/source/arch/arm/mach-sunxi/dram_sun9i.c:847:	dram_size += temp;		/* (1 << dram_size) * 512Bytes */
+/home/builder/husky-uboot-dram-api-test-20261208T164539Z/source/arch/arm/mach-sunxi/dram_sun9i.c:849:	dram_size = dram_size - 11;	/* (1 << dram_size) MBytes */
+/home/builder/husky-uboot-dram-api-test-20261208T164539Z/source/arch/arm/mach-sunxi/dram_sun9i.c:851:	return 1 << dram_size;
+/home/builder/husky-uboot-dram-api-test-20261208T164539Z/source/arch/arm/mach-sunxi/dram_sun9i.c:957:	return DRAMC_get_dram_size() << 20;
+/home/builder/husky-uboot-dram-api-test-20261208T164539Z/source/arch/arm/mach-sunxi/dram_sun50i_h6.c:611:	mctl_auto_detect_dram_size(&para, &config);
+/home/builder/husky-uboot-dram-api-test-20261208T164539Z/source/arch/arm/mach-sunxi/dram_suniv.c:256:static u32 dram_get_dram_size(struct dram_para *para)
+/home/builder/husky-uboot-dram-api-test-20261208T164539Z/source/arch/arm/mach-sunxi/dram_suniv.c:411:	dram_get_dram_size(para);
+/home/builder/husky-uboot-dram-api-test-20261208T164539Z/source/arch/arm/mach-bcmbca/bcm6858/mmu_table.c:8:static struct mm_region bcm96858_mem_map[] = {
+/home/builder/husky-uboot-dram-api-test-20261208T164539Z/source/arch/arm/mach-bcmbca/bcm6858/mmu_table.c:31:struct mm_region *mem_map = bcm96858_mem_map;
+/home/builder/husky-uboot-dram-api-test-20261208T164539Z/source/arch/arm/mach-bcmbca/bcm4912/mmu_table.c:8:static struct mm_region bcm94912_mem_map[] = {
+/home/builder/husky-uboot-dram-api-test-20261208T164539Z/source/arch/arm/mach-bcmbca/bcm4912/mmu_table.c:31:struct mm_region *mem_map = bcm94912_mem_map;
+/home/builder/husky-uboot-dram-api-test-20261208T164539Z/source/arch/arm/mach-bcmbca/bcm63158/mmu_table.c:8:static struct mm_region bcm963158_mem_map[] = {
+/home/builder/husky-uboot-dram-api-test-20261208T164539Z/source/arch/arm/mach-bcmbca/bcm63158/mmu_table.c:31:struct mm_region *mem_map = bcm963158_mem_map;
+/home/builder/husky-uboot-dram-api-test-20261208T164539Z/source/arch/arm/mach-bcmbca/bcm6856/mmu_table.c:8:static struct mm_region bcm96856_mem_map[] = {
+/home/builder/husky-uboot-dram-api-test-20261208T164539Z/source/arch/arm/mach-bcmbca/bcm6856/mmu_table.c:31:struct mm_region *mem_map = bcm96856_mem_map;
+/home/builder/husky-uboot-dram-api-test-20261208T164539Z/source/arch/arm/mach-bcmbca/bcm6813/mmu_table.c:8:static struct mm_region bcm96813_mem_map[] = {
+/home/builder/husky-uboot-dram-api-test-20261208T164539Z/source/arch/arm/mach-bcmbca/bcm6813/mmu_table.c:31:struct mm_region *mem_map = bcm96813_mem_map;
+/home/builder/husky-uboot-dram-api-test-20261208T164539Z/source/arch/arm/mach-bcmbca/bcm63146/mmu_table.c:8:static struct mm_region bcm963146_mem_map[] = {
+/home/builder/husky-uboot-dram-api-test-20261208T164539Z/source/arch/arm/mach-bcmbca/bcm63146/mmu_table.c:31:struct mm_region *mem_map = bcm963146_mem_map;
+/home/builder/husky-uboot-dram-api-test-20261208T164539Z/source/arch/arm/mach-bcmbca/bcm4908/mmu_table.c:8:static struct mm_region bcm94908_mem_map[] = {
+/home/builder/husky-uboot-dram-api-test-20261208T164539Z/source/arch/arm/mach-bcmbca/bcm4908/mmu_table.c:31:struct mm_region *mem_map = bcm94908_mem_map;
+/home/builder/husky-uboot-dram-api-test-20261208T164539Z/source/arch/arm/mach-octeontx/cpu.c:18:#define OTX_MEM_MAP_MAX (OTX_MEM_MAP_USED + 1 + CONFIG_NR_DRAM_BANKS + 1)
+/home/builder/husky-uboot-dram-api-test-20261208T164539Z/source/arch/arm/mach-octeontx/cpu.c:20:static struct mm_region otx_mem_map[OTX_MEM_MAP_MAX] = {
+/home/builder/husky-uboot-dram-api-test-20261208T164539Z/source/arch/arm/mach-octeontx/cpu.c:43:struct mm_region *mem_map = otx_mem_map;
+/home/builder/husky-uboot-dram-api-test-20261208T164539Z/source/arch/arm/mach-octeontx/cpu.c:45:void mem_map_fill(void)
+/home/builder/husky-uboot-dram-api-test-20261208T164539Z/source/arch/arm/mach-octeontx/cpu.c:51:		otx_mem_map[banks].virt = 0x8c0000000000UL;
+/home/builder/husky-uboot-dram-api-test-20261208T164539Z/source/arch/arm/mach-octeontx/cpu.c:52:		otx_mem_map[banks].phys = 0x8c0000000000UL;
+/home/builder/husky-uboot-dram-api-test-20261208T164539Z/source/arch/arm/mach-octeontx/cpu.c:53:		otx_mem_map[banks].size = 0x40000000000UL;
+/home/builder/husky-uboot-dram-api-test-20261208T164539Z/source/arch/arm/mach-octeontx/cpu.c:54:		otx_mem_map[banks].attrs = PTE_BLOCK_MEMTYPE(MT_DEVICE_NGNRNE) |
+/home/builder/husky-uboot-dram-api-test-20261208T164539Z/source/arch/arm/mach-octeontx/cpu.c:59:	for (int i = 0; i < CONFIG_NR_DRAM_BANKS; i++) {
+/home/builder/husky-uboot-dram-api-test-20261208T164539Z/source/arch/arm/mach-octeontx/cpu.c:60:		otx_mem_map[banks].virt = dram_start;
+/home/builder/husky-uboot-dram-api-test-20261208T164539Z/source/arch/arm/mach-octeontx/cpu.c:61:		otx_mem_map[banks].phys = dram_start;
+/home/builder/husky-uboot-dram-api-test-20261208T164539Z/source/arch/arm/mach-octeontx/cpu.c:62:		otx_mem_map[banks].size = gd->ram_size;
+/home/builder/husky-uboot-dram-api-test-20261208T164539Z/source/arch/arm/mach-octeontx/cpu.c:63:		otx_mem_map[banks].attrs = PTE_BLOCK_MEMTYPE(MT_NORMAL) |
+/home/builder/husky-uboot-dram-api-test-20261208T164539Z/source/arch/arm/mach-omap2/hwinit-common.c:240:	gd->ram_size = omap_sdram_size();
+/home/builder/husky-uboot-dram-api-test-20261208T164539Z/source/arch/arm/mach-omap2/hwinit-common.c:277:u32 omap_sdram_size(void)
+/home/builder/husky-uboot-dram-api-test-20261208T164539Z/source/arch/arm/mach-omap2/hwinit-common.c:324:	gd->ram_size = omap_sdram_size();
+/home/builder/husky-uboot-dram-api-test-20261208T164539Z/source/arch/arm/mach-omap2/omap3/emac.c:18:int cpu_eth_init(struct bd_info *bis)
+/home/builder/husky-uboot-dram-api-test-20261208T164539Z/source/arch/arm/mach-omap2/omap3/sdrc.c:213:	gd->ram_size = size0 + size1;
+/home/builder/husky-uboot-dram-api-test-20261208T164539Z/source/arch/arm/mach-omap2/omap3/sdrc.c:218:int dram_init_banksize(void)
+/home/builder/husky-uboot-dram-api-test-20261208T164539Z/source/arch/arm/mach-omap2/omap3/emif4.c:142:	gd->ram_size = size0 + size1;
+/home/builder/husky-uboot-dram-api-test-20261208T164539Z/source/arch/arm/mach-omap2/omap3/emif4.c:146:int dram_init_banksize(void)
+/home/builder/husky-uboot-dram-api-test-20261208T164539Z/source/arch/arm/mach-omap2/fdt-common.c:24:int ft_hs_disable_rng(void *fdt, struct bd_info *bd)
+/home/builder/husky-uboot-dram-api-test-20261208T164539Z/source/arch/arm/mach-omap2/fdt-common.c:72:int ft_hs_fixup_dram(void *fdt, struct bd_info *bd)
+/home/builder/husky-uboot-dram-api-test-20261208T164539Z/source/arch/arm/mach-omap2/fdt-common.c:125:int ft_hs_fixup_dram(void *fdt, struct bd_info *bd) { return 0; }
+/home/builder/husky-uboot-dram-api-test-20261208T164539Z/source/arch/arm/mach-omap2/fdt-common.c:128:int ft_hs_add_tee(void *fdt, struct bd_info *bd)
+/home/builder/husky-uboot-dram-api-test-20261208T164539Z/source/arch/arm/mach-omap2/am33xx/board.c:74:	/* dram_init must store complete ramsize in gd->ram_size */
+/home/builder/husky-uboot-dram-api-test-20261208T164539Z/source/arch/arm/mach-omap2/am33xx/board.c:75:	gd->ram_size = get_ram_size(
+/home/builder/husky-uboot-dram-api-test-20261208T164539Z/source/arch/arm/mach-omap2/am33xx/board.c:81:int dram_init_banksize(void)
+/home/builder/husky-uboot-dram-api-test-20261208T164539Z/source/arch/arm/mach-omap2/am33xx/board.c:84:	gd->dram[0].size = gd->ram_size;
+/home/builder/husky-uboot-dram-api-test-20261208T164539Z/source/arch/arm/mach-omap2/am33xx/board.c:188:int cpu_mmc_init(struct bd_info *bis)
+/home/builder/husky-uboot-dram-api-test-20261208T164539Z/source/arch/arm/mach-omap2/am33xx/board.c:516:	/* dram_init must store complete ramsize in gd->ram_size */
+/home/builder/husky-uboot-dram-api-test-20261208T164539Z/source/arch/arm/mach-omap2/am33xx/board.c:517:	gd->ram_size = get_ram_size(
+/home/builder/husky-uboot-dram-api-test-20261208T164539Z/source/arch/arm/mach-omap2/am33xx/fdt.c:16:static void ft_hs_fixups(void *fdt, struct bd_info *bd)
+/home/builder/husky-uboot-dram-api-test-20261208T164539Z/source/arch/arm/mach-omap2/am33xx/fdt.c:31:static void ft_hs_fixups(void *fdt, struct bd_info *bd) { }
+/home/builder/husky-uboot-dram-api-test-20261208T164539Z/source/arch/arm/mach-omap2/am33xx/fdt.c:39:void ft_cpu_setup(void *fdt, struct bd_info *bd)
+/home/builder/husky-uboot-dram-api-test-20261208T164539Z/source/arch/arm/mach-omap2/emif-common.c:1563:		size_prog = omap_sdram_size();
+/home/builder/husky-uboot-dram-api-test-20261208T164539Z/source/arch/arm/mach-omap2/emif-common.c:1567:		size_detect = get_ram_size((long *)CFG_SYS_SDRAM_BASE,
+/home/builder/husky-uboot-dram-api-test-20261208T164539Z/source/arch/arm/mach-omap2/emif-common.c:1576:			debug("get_ram_size() successful");
+/home/builder/husky-uboot-dram-api-test-20261208T164539Z/source/arch/arm/mach-omap2/omap5/fdt.c:32:static int ft_hs_fixup_crossbar(void *fdt, struct bd_info *bd)
+/home/builder/husky-uboot-dram-api-test-20261208T164539Z/source/arch/arm/mach-omap2/omap5/fdt.c:96:static int ft_hs_fixup_sram(void *fdt, struct bd_info *bd)
+/home/builder/husky-uboot-dram-api-test-20261208T164539Z/source/arch/arm/mach-omap2/omap5/fdt.c:131:static int ft_hs_fixup_sram(void *fdt, struct bd_info *bd) { return 0; }
+/home/builder/husky-uboot-dram-api-test-20261208T164539Z/source/arch/arm/mach-omap2/omap5/fdt.c:134:static void ft_hs_fixups(void *fdt, struct bd_info *bd)
+/home/builder/husky-uboot-dram-api-test-20261208T164539Z/source/arch/arm/mach-omap2/omap5/fdt.c:151:static void ft_hs_fixups(void *fdt, struct bd_info *bd)
+/home/builder/husky-uboot-dram-api-test-20261208T164539Z/source/arch/arm/mach-omap2/omap5/fdt.c:287:static void ft_opp_clock_fixups(void *fdt, struct bd_info *bd)
+/home/builder/husky-uboot-dram-api-test-20261208T164539Z/source/arch/arm/mach-omap2/omap5/fdt.c:331:static void ft_opp_clock_fixups(void *fdt, struct bd_info *bd) { }
+/home/builder/husky-uboot-dram-api-test-20261208T164539Z/source/arch/arm/mach-omap2/omap5/fdt.c:339:void ft_cpu_setup(void *fdt, struct bd_info *bd)
+/home/builder/husky-uboot-dram-api-test-20261208T164539Z/source/arch/arm/mach-omap2/sec-common.c:203:			omap_sdram_size()
+/home/builder/husky-uboot-dram-api-test-20261208T164539Z/source/arch/arm/mach-omap2/sec-common.c:205:			get_ram_size((void *)CFG_SYS_SDRAM_BASE,
+/home/builder/husky-uboot-dram-api-test-20261208T164539Z/source/arch/arm/mach-aspeed/ast2500/board_common.c:57:	gd->ram_size = ram.size;
+/home/builder/husky-uboot-dram-api-test-20261208T164539Z/source/arch/arm/mach-aspeed/ast2700/arm64-mmu.c:9:static struct mm_region aspeed2700_mem_map[] = {
+/home/builder/husky-uboot-dram-api-test-20261208T164539Z/source/arch/arm/mach-aspeed/ast2700/arm64-mmu.c:38:struct mm_region *mem_map = aspeed2700_mem_map;
+/home/builder/husky-uboot-dram-api-test-20261208T164539Z/source/arch/arm/mach-aspeed/ast2700/board_common.c:43:	gd->ram_size = ram.size;
+/home/builder/husky-uboot-dram-api-test-20261208T164539Z/source/arch/arm/mach-aspeed/ast2600/board_common.c:47:	gd->ram_size = ram.size;
+/home/builder/husky-uboot-dram-api-test-20261208T164539Z/source/arch/arm/mach-sc5xx/sc59x_64.c:26:static struct mm_region sc598_mem_map[] = {
+
+[16:56:39Z] ACTION: Inspect current Husky board implementation
+// SPDX-License-Identifier: GPL-2.0+
+/*
+ * Google Pixel 8 Pro (Husky) board memory-map integration.
+ *
+ * This code describes already-initialized DRAM. It does not train or
+ * initialize the Tensor G3 LPDDR controller.
+ */
+
+#include <init.h>
+#include <fdt_support.h>
+#include <linux/kernel.h>
+#include <linux/types.h>
+#include <asm/global_data.h>
+#include <configs/husky.h>
+
+DECLARE_GLOBAL_DATA_PTR;
+
+#if CONFIG_NR_DRAM_BANKS != 2
+#error "Husky memory map requires CONFIG_NR_DRAM_BANKS=2"
+#endif
+
+int dram_init(void)
+{
+/*
+ * Total usable RAM excludes [SECURE_DRAM_BASE, SECURE_DRAM_END).
+ * The two physical banks are populated separately below.
+ */
+gd->ram_size = HUSKY_DRAM_USABLE_SIZE;
+
+return 0;
+}
+
+int dram_init_banksize(void)
+{
+gd->bd->bi_dram[0].start = HUSKY_DRAM_BANK0_BASE;
+gd->bd->bi_dram[0].size = HUSKY_DRAM_BANK0_SIZE;
+
+gd->bd->bi_dram[1].start = HUSKY_DRAM_BANK1_BASE;
+gd->bd->bi_dram[1].size = HUSKY_DRAM_BANK1_SIZE;
+
+return 0;
+}
+
+#if defined(CONFIG_OF_BOARD_SETUP)
+int ft_board_setup(void *blob, struct bd_info *bd)
+{
+u64 start[2] = {
+HUSKY_DRAM_BANK0_BASE,
+HUSKY_DRAM_BANK1_BASE,
+};
+u64 size[2] = {
+HUSKY_DRAM_BANK0_SIZE,
+HUSKY_DRAM_BANK1_SIZE,
+};
+
+(void)bd;
+
+/*
+ * Keep the kernel's /memory reg property consistent with U-Boot's
+ * bank map. This prevents Linux from treating the secure interval
+ * as ordinary System RAM.
+ */
+return fdt_fixup_memory_banks(blob, start, size, ARRAY_SIZE(start));
+}
+#endif
+
+[16:56:39Z] ACTION: Inspect global-data header include chain
+/home/builder/husky-uboot-dram-api-test-20261208T164539Z/source/arch/arm/include/asm/global_data.h:18:struct arch_global_data {
+/home/builder/husky-uboot-dram-api-test-20261208T164539Z/source/arch/arm/include/asm/global_data.h:113:#include <asm-generic/global_data.h>
+/home/builder/husky-uboot-dram-api-test-20261208T164539Z/source/arch/arm/include/asm/global_data.h:117:#define DECLARE_GLOBAL_DATA_PTR
+/home/builder/husky-uboot-dram-api-test-20261208T164539Z/source/arch/arm/include/asm/global_data.h:136:#define DECLARE_GLOBAL_DATA_PTR		register gd_t *gd asm ("x18")
+/home/builder/husky-uboot-dram-api-test-20261208T164539Z/source/arch/arm/include/asm/global_data.h:138:#define DECLARE_GLOBAL_DATA_PTR		register gd_t *gd asm ("r9")
+/home/builder/husky-uboot-dram-api-test-20261208T164539Z/source/include/asm-generic/global_data.h:35:typedef struct global_data gd_t;
+/home/builder/husky-uboot-dram-api-test-20261208T164539Z/source/include/asm-generic/global_data.h:38: * struct global_data - global data structure
+/home/builder/husky-uboot-dram-api-test-20261208T164539Z/source/include/asm-generic/global_data.h:40:struct global_data {
+/home/builder/husky-uboot-dram-api-test-20261208T164539Z/source/include/asm-generic/global_data.h:44:	struct bd_info *bd;
+/home/builder/husky-uboot-dram-api-test-20261208T164539Z/source/include/asm-generic/global_data.h:48:	struct global_data *new_gd;
+/home/builder/husky-uboot-dram-api-test-20261208T164539Z/source/include/asm-generic/global_data.h:176:	struct arch_global_data arch;
+/home/builder/husky-uboot-dram-api-test-20261208T164539Z/source/include/asm-generic/global_data.h:471:static_assert(sizeof(struct global_data) == GD_SIZE);
+/home/builder/husky-uboot-dram-api-test-20261208T164539Z/source/include/asm-generic/global_data.h:605: * See field flags of &struct global_data.
+/home/builder/husky-uboot-dram-api-test-20261208T164539Z/source/include/asm-generic/u-boot.h:29:struct bd_info {
+/home/builder/husky-uboot-dram-api-test-20261208T164539Z/source/include/init.h:30:#include <asm/global_data.h>
+/home/builder/husky-uboot-dram-api-test-20261208T164539Z/source/include/init.h:271:struct global_data;
+/home/builder/husky-uboot-dram-api-test-20261208T164539Z/source/include/init.h:274: * arch_setup_gd() - Set up the global_data pointer
+/home/builder/husky-uboot-dram-api-test-20261208T164539Z/source/include/init.h:284:void arch_setup_gd(struct global_data *gd_ptr);
+/home/builder/husky-uboot-dram-api-test-20261208T164539Z/source/include/init.h:287:void board_init_r(struct global_data *id, ulong dest_addr)
+/home/builder/husky-uboot-dram-api-test-20261208T164539Z/source/include/init.h:380:void relocate_code(ulong start_addr_sp, struct global_data *new_gd,
+
+[16:56:39Z] ACTION: Record source identity
+HEAD
+
+[16:56:39Z] ACTION: Finish read-only API inspection
+SOURCE=/home/builder/husky-uboot-dram-api-test-20261208T164539Z/source
+NO_SOURCE_FILES_CHANGED=yes
+NO_BUILD_STARTED=yes
+NO_DEVICE_OPERATIONS=yes
+
+SCRIPT_EXIT_CODE=0
