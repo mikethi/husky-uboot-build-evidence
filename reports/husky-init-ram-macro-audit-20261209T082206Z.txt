@@ -1,0 +1,634 @@
+===== HUSKY INIT RAM MACRO AUDIT =====
+UTC=2026-12-09T08:22:06Z
+SOURCE=/home/builder/husky-uboot-targeted-build-20261209T070546Z/source
+OUTPUT=/home/builder/husky-uboot-build-20261209T081041Z
+MODE=READ_ONLY
+BUILD=NOT_RUN
+SOURCE_EDITS=PROHIBITED
+DEVICE_ACCESS=NONE
+
+===== HUSKY BOARD HEADER =====
+     1	#ifndef __HUSKY_H
+     2	#define __HUSKY_H
+     3
+     4	/*
+     5	 * Source of truth: uboothusky.cfg in the pmos-husky repository.
+     6	 * Copy this file to include/configs/husky.h in a U-Boot source tree.
+     7	 * Copy configs/husky_defconfig to configs/husky_defconfig in that tree.
+     8	 * See USAGE.md for full build instructions.
+     9	 */
+    10
+    11	/* Canonical normalized DRAM map: bare-metal-zuma.dts, 2 GiB total. */
+    12	#define HUSKY_DRAM_BASE          0x80000000ULL
+    13	#define HUSKY_DRAM_SIZE          0x80000000ULL
+    14	#define HUSKY_DRAM_END           (HUSKY_DRAM_BASE + HUSKY_DRAM_SIZE)
+    15
+    16	/*
+    17	 * Secure/firmware carve-out:
+    18	 * base from BL2 aligned constants; endpoint from the observed 0x92800000
+    19	 * carve-out boundary. Runtime ABL size confirmation remains outstanding.
+    20	 */
+    21	#define SECURE_DRAM_BASE         0x88800000ULL
+    22	#define SECURE_DRAM_SIZE         0x0A000000ULL
+    23	#define SECURE_DRAM_END          (SECURE_DRAM_BASE + SECURE_DRAM_SIZE)
+    24
+    25	/* Usable DRAM banks: the secure interval is excluded from both banks. */
+    26	#define HUSKY_DRAM_BANK0_BASE    HUSKY_DRAM_BASE
+    27	#define HUSKY_DRAM_BANK0_SIZE    (SECURE_DRAM_BASE - HUSKY_DRAM_BASE)
+    28	#define HUSKY_DRAM_BANK1_BASE    SECURE_DRAM_END
+    29	#define HUSKY_DRAM_BANK1_SIZE    (HUSKY_DRAM_END - HUSKY_DRAM_BANK1_BASE)
+    30	#define HUSKY_DRAM_USABLE_SIZE   (HUSKY_DRAM_BANK0_SIZE + HUSKY_DRAM_BANK1_SIZE)
+    31
+    32	/* Modern U-Boot generic fallback base; board code supplies both banks. */
+    33	#define CFG_SYS_SDRAM_BASE       HUSKY_DRAM_BASE
+    34
+    35	/* U-Boot link address is configured by CONFIG_TEXT_BASE. */
+    36
+    37	/* Kernel / DTB / ramdisk staging -- same arm64 convention */
+    38	#define KERNEL_LOAD_ADDR         0x80080000      /* text_offset from abl format str */
+    39	#define DTB_LOAD_ADDR            0x81000000
+    40	#define INITRD_LOAD_ADDR         0x84000000
+    41
+    42	#define __HUSKY_STR_VALUE(x)      #x
+    43	#define __HUSKY_STR(x)            __HUSKY_STR_VALUE(x)
+    44
+    45	/* UFS host -- from fstab.husky: /dev/block/platform/13200000.ufs */
+    46	#define UFS_BASE                 0x13200000
+    47
+    48	/* USB -- VID/PID confirmed in abl.bin binary */
+    49	#define USB_VID                  0x18D1          /* Google */
+    50	#define USB_PID_FASTBOOT         0x4EE7
+    51
+    52	#endif /* __HUSKY_H */
+
+===== ACTIVE GENERATED CONFIGURATION =====
+--- /home/builder/husky-uboot-build-20261209T081041Z/.config
+141:CONFIG_TARGET_HUSKY=y
+188:CONFIG_NR_DRAM_BANKS=2
+--- /home/builder/husky-uboot-build-20261209T081041Z/include/config.h
+--- /home/builder/husky-uboot-build-20261209T081041Z/include/generated/autoconf.h
+37:#define CONFIG_NR_DRAM_BANKS 2
+172:#define CONFIG_TARGET_HUSKY 1
+--- /home/builder/husky-uboot-build-20261209T081041Z/include/generated/asm-offsets.h
+
+===== HUSKY AND ZUMA MACRO DEFINITIONS =====
+/home/builder/husky-uboot-targeted-build-20261209T070546Z/source/include/configs/imx8mp_evk.h:22:#define CFG_SYS_INIT_RAM_ADDR	0x40000000
+/home/builder/husky-uboot-targeted-build-20261209T070546Z/source/include/configs/imx8mp_evk.h:23:#define CFG_SYS_INIT_RAM_SIZE	0x80000
+/home/builder/husky-uboot-targeted-build-20261209T070546Z/source/include/configs/eb_cpu5282.h:57:#define CFG_SYS_INIT_RAM_ADDR	0x20000000
+/home/builder/husky-uboot-targeted-build-20261209T070546Z/source/include/configs/eb_cpu5282.h:58:#define CFG_SYS_INIT_RAM_SIZE	0x10000
+/home/builder/husky-uboot-targeted-build-20261209T070546Z/source/include/configs/librem5-devkit.h:25:#define CFG_SYS_INIT_RAM_ADDR		0x40000000
+/home/builder/husky-uboot-targeted-build-20261209T070546Z/source/include/configs/librem5-devkit.h:26:#define CFG_SYS_INIT_RAM_SIZE		0x80000
+/home/builder/husky-uboot-targeted-build-20261209T070546Z/source/include/configs/imx8mq_reform2.h:54:#define CFG_SYS_INIT_RAM_ADDR		0x40000000
+/home/builder/husky-uboot-targeted-build-20261209T070546Z/source/include/configs/imx8mq_reform2.h:55:#define CFG_SYS_INIT_RAM_SIZE		0x80000
+/home/builder/husky-uboot-targeted-build-20261209T070546Z/source/include/configs/nitrogen6x.h:81:#define CFG_SYS_INIT_RAM_ADDR       IRAM_BASE_ADDR
+/home/builder/husky-uboot-targeted-build-20261209T070546Z/source/include/configs/nitrogen6x.h:82:#define CFG_SYS_INIT_RAM_SIZE       IRAM_SIZE
+/home/builder/husky-uboot-targeted-build-20261209T070546Z/source/include/configs/zynq_cse.h:17:#undef CFG_SYS_INIT_RAM_ADDR
+/home/builder/husky-uboot-targeted-build-20261209T070546Z/source/include/configs/zynq_cse.h:18:#undef CFG_SYS_INIT_RAM_SIZE
+/home/builder/husky-uboot-targeted-build-20261209T070546Z/source/include/configs/zynq_cse.h:19:#define CFG_SYS_INIT_RAM_ADDR	0xFFFDE000
+/home/builder/husky-uboot-targeted-build-20261209T070546Z/source/include/configs/zynq_cse.h:20:#define CFG_SYS_INIT_RAM_SIZE	0x1000
+/home/builder/husky-uboot-targeted-build-20261209T070546Z/source/include/configs/bk4r1.h:200:#define CFG_SYS_INIT_RAM_ADDR	IRAM_BASE_ADDR
+/home/builder/husky-uboot-targeted-build-20261209T070546Z/source/include/configs/bk4r1.h:201:#define CFG_SYS_INIT_RAM_SIZE	IRAM_SIZE
+/home/builder/husky-uboot-targeted-build-20261209T070546Z/source/include/configs/msc_sm2s_imx8mp.h:48:#define CFG_SYS_INIT_RAM_ADDR	0x40000000
+/home/builder/husky-uboot-targeted-build-20261209T070546Z/source/include/configs/msc_sm2s_imx8mp.h:49:#define CFG_SYS_INIT_RAM_SIZE	0x80000
+/home/builder/husky-uboot-targeted-build-20261209T070546Z/source/include/configs/mcr3000.h:15:#define CFG_SYS_INIT_RAM_ADDR	(CONFIG_SYS_IMMR + 0x2800)
+/home/builder/husky-uboot-targeted-build-20261209T070546Z/source/include/configs/mcr3000.h:16:#define	CFG_SYS_INIT_RAM_SIZE	(0x2e00 - 0x2800)
+/home/builder/husky-uboot-targeted-build-20261209T070546Z/source/include/configs/brzynq.h:18:#define CFG_SYS_INIT_RAM_ADDR	0xFFFF0000
+/home/builder/husky-uboot-targeted-build-20261209T070546Z/source/include/configs/brzynq.h:19:#define CFG_SYS_INIT_RAM_SIZE	0x2000
+/home/builder/husky-uboot-targeted-build-20261209T070546Z/source/include/configs/toradex-smarc-imx95.h:17:#define CFG_SYS_INIT_RAM_ADDR	PHYS_SDRAM
+/home/builder/husky-uboot-targeted-build-20261209T070546Z/source/include/configs/toradex-smarc-imx95.h:18:#define CFG_SYS_INIT_RAM_SIZE	SZ_2M
+/home/builder/husky-uboot-targeted-build-20261209T070546Z/source/include/configs/cobra5272.h:113:#define CFG_SYS_INIT_RAM_ADDR	0x20000000
+/home/builder/husky-uboot-targeted-build-20261209T070546Z/source/include/configs/cobra5272.h:114:#define CFG_SYS_INIT_RAM_SIZE	0x1000	/* Size of used area in internal SRAM	*/
+/home/builder/husky-uboot-targeted-build-20261209T070546Z/source/include/configs/aristainetos2.h:407:#define CFG_SYS_INIT_RAM_ADDR	IRAM_BASE_ADDR
+/home/builder/husky-uboot-targeted-build-20261209T070546Z/source/include/configs/aristainetos2.h:408:#define CFG_SYS_INIT_RAM_SIZE	IRAM_SIZE
+/home/builder/husky-uboot-targeted-build-20261209T070546Z/source/include/configs/vexpress_common.h:138:#define CFG_SYS_INIT_RAM_SIZE		0x1000
+/home/builder/husky-uboot-targeted-build-20261209T070546Z/source/include/configs/imx8mp_venice.h:26:#define CFG_SYS_INIT_RAM_ADDR        0x40000000
+/home/builder/husky-uboot-targeted-build-20261209T070546Z/source/include/configs/imx8mp_venice.h:27:#define CFG_SYS_INIT_RAM_SIZE        SZ_2M
+/home/builder/husky-uboot-targeted-build-20261209T070546Z/source/include/configs/MPC837XERDB.h:121:#define CFG_SYS_INIT_RAM_ADDR	0xE6000000 /* Initial RAM address */
+/home/builder/husky-uboot-targeted-build-20261209T070546Z/source/include/configs/MPC837XERDB.h:122:#define CFG_SYS_INIT_RAM_SIZE	0x1000 /* Size of used area in RAM */
+/home/builder/husky-uboot-targeted-build-20261209T070546Z/source/include/configs/P1010RDB.h:285:#define CFG_SYS_INIT_RAM_ADDR	0xffd00000 /* stack in RAM */
+/home/builder/husky-uboot-targeted-build-20261209T070546Z/source/include/configs/P1010RDB.h:286:#define CFG_SYS_INIT_RAM_SIZE	0x00004000 /* End of used area in RAM */
+/home/builder/husky-uboot-targeted-build-20261209T070546Z/source/include/configs/M5249EVB.h:43:#define CFG_SYS_INIT_RAM_ADDR	0x20000000
+/home/builder/husky-uboot-targeted-build-20261209T070546Z/source/include/configs/M5249EVB.h:44:#define CFG_SYS_INIT_RAM_SIZE	0x1000	/* Size of used area in internal SRAM	*/
+/home/builder/husky-uboot-targeted-build-20261209T070546Z/source/include/configs/imx8mn_evk.h:18:#define CFG_SYS_INIT_RAM_ADDR        0x40000000
+/home/builder/husky-uboot-targeted-build-20261209T070546Z/source/include/configs/imx8mn_evk.h:19:#define CFG_SYS_INIT_RAM_SIZE        0x200000
+/home/builder/husky-uboot-targeted-build-20261209T070546Z/source/include/configs/T208xQDS.h:240:#define CFG_SYS_INIT_RAM_ADDR	0xfdd00000 /* Initial L1 address */
+/home/builder/husky-uboot-targeted-build-20261209T070546Z/source/include/configs/T208xQDS.h:247:#define CFG_SYS_INIT_RAM_SIZE	0x00004000
+/home/builder/husky-uboot-targeted-build-20261209T070546Z/source/include/configs/pico-imx8mq.h:64:#define CFG_SYS_INIT_RAM_ADDR	0x40000000
+/home/builder/husky-uboot-targeted-build-20261209T070546Z/source/include/configs/pico-imx8mq.h:65:#define CFG_SYS_INIT_RAM_SIZE	0x80000
+/home/builder/husky-uboot-targeted-build-20261209T070546Z/source/include/configs/pcl063.h:38:#define CFG_SYS_INIT_RAM_ADDR	IRAM_BASE_ADDR
+/home/builder/husky-uboot-targeted-build-20261209T070546Z/source/include/configs/pcl063.h:39:#define CFG_SYS_INIT_RAM_SIZE	IRAM_SIZE
+/home/builder/husky-uboot-targeted-build-20261209T070546Z/source/include/configs/kp_imx53.h:69:#define CFG_SYS_INIT_RAM_ADDR	(IRAM_BASE_ADDR)
+/home/builder/husky-uboot-targeted-build-20261209T070546Z/source/include/configs/kp_imx53.h:70:#define CFG_SYS_INIT_RAM_SIZE	(IRAM_SIZE)
+/home/builder/husky-uboot-targeted-build-20261209T070546Z/source/include/configs/mx6sxsabresd.h:109:#define CFG_SYS_INIT_RAM_ADDR	IRAM_BASE_ADDR
+/home/builder/husky-uboot-targeted-build-20261209T070546Z/source/include/configs/mx6sxsabresd.h:110:#define CFG_SYS_INIT_RAM_SIZE	IRAM_SIZE
+/home/builder/husky-uboot-targeted-build-20261209T070546Z/source/include/configs/gazerbeam.h:31:#define CFG_SYS_INIT_RAM_ADDR	0xE6000000 /* Initial RAM address */
+/home/builder/husky-uboot-targeted-build-20261209T070546Z/source/include/configs/gazerbeam.h:32:#define CFG_SYS_INIT_RAM_SIZE	0x1000 /* Size of used area in RAM */
+/home/builder/husky-uboot-targeted-build-20261209T070546Z/source/include/configs/ls1021atsn.h:9:#define CFG_SYS_INIT_RAM_ADDR	OCRAM_BASE_ADDR
+/home/builder/husky-uboot-targeted-build-20261209T070546Z/source/include/configs/ls1021atsn.h:10:#define CFG_SYS_INIT_RAM_SIZE	OCRAM_SIZE
+/home/builder/husky-uboot-targeted-build-20261209T070546Z/source/include/configs/somlabs_visionsom_6ull.h:57:#define CFG_SYS_INIT_RAM_ADDR	IRAM_BASE_ADDR
+/home/builder/husky-uboot-targeted-build-20261209T070546Z/source/include/configs/somlabs_visionsom_6ull.h:58:#define CFG_SYS_INIT_RAM_SIZE	IRAM_SIZE
+/home/builder/husky-uboot-targeted-build-20261209T070546Z/source/include/configs/mx6slevk.h:85:#define CFG_SYS_INIT_RAM_ADDR	IRAM_BASE_ADDR
+/home/builder/husky-uboot-targeted-build-20261209T070546Z/source/include/configs/mx6slevk.h:86:#define CFG_SYS_INIT_RAM_SIZE	IRAM_SIZE
+/home/builder/husky-uboot-targeted-build-20261209T070546Z/source/include/configs/tplink_wdr4300.h:11:#define CFG_SYS_INIT_RAM_ADDR	0xbd000000
+/home/builder/husky-uboot-targeted-build-20261209T070546Z/source/include/configs/tplink_wdr4300.h:12:#define CFG_SYS_INIT_RAM_SIZE	0x8000
+/home/builder/husky-uboot-targeted-build-20261209T070546Z/source/include/configs/o4-imx6ull-nano.h:11:#define CFG_SYS_INIT_RAM_ADDR	IRAM_BASE_ADDR
+/home/builder/husky-uboot-targeted-build-20261209T070546Z/source/include/configs/o4-imx6ull-nano.h:12:#define CFG_SYS_INIT_RAM_SIZE	IRAM_SIZE
+/home/builder/husky-uboot-targeted-build-20261209T070546Z/source/include/configs/usb_a9263.h:31:#define CFG_SYS_INIT_RAM_SIZE	(16 * 1024)
+/home/builder/husky-uboot-targeted-build-20261209T070546Z/source/include/configs/usb_a9263.h:32:#define CFG_SYS_INIT_RAM_ADDR	ATMEL_BASE_SRAM1
+/home/builder/husky-uboot-targeted-build-20261209T070546Z/source/include/configs/phycore_imx91_93.h:18:#define CFG_SYS_INIT_RAM_ADDR        0x80000000
+/home/builder/husky-uboot-targeted-build-20261209T070546Z/source/include/configs/phycore_imx91_93.h:19:#define CFG_SYS_INIT_RAM_SIZE        0x200000
+/home/builder/husky-uboot-targeted-build-20261209T070546Z/source/include/configs/kmcent2.h:299:#define CFG_SYS_INIT_RAM_ADDR	0xfdd00000	/* Initial L1 address */
+/home/builder/husky-uboot-targeted-build-20261209T070546Z/source/include/configs/kmcent2.h:306:#define CFG_SYS_INIT_RAM_SIZE		0x00004000
+/home/builder/husky-uboot-targeted-build-20261209T070546Z/source/include/configs/imx6-engicam.h:111:#define CFG_SYS_INIT_RAM_ADDR	IRAM_BASE_ADDR
+/home/builder/husky-uboot-targeted-build-20261209T070546Z/source/include/configs/imx6-engicam.h:112:#define CFG_SYS_INIT_RAM_SIZE	IRAM_SIZE
+/home/builder/husky-uboot-targeted-build-20261209T070546Z/source/include/configs/kontron_pitx_imx8m.h:58:#define CFG_SYS_INIT_RAM_ADDR        0x40000000
+/home/builder/husky-uboot-targeted-build-20261209T070546Z/source/include/configs/kontron_pitx_imx8m.h:59:#define CFG_SYS_INIT_RAM_SIZE        0x80000
+/home/builder/husky-uboot-targeted-build-20261209T070546Z/source/include/configs/wandboard.h:84:#define CFG_SYS_INIT_RAM_ADDR	IRAM_BASE_ADDR
+/home/builder/husky-uboot-targeted-build-20261209T070546Z/source/include/configs/wandboard.h:85:#define CFG_SYS_INIT_RAM_SIZE	IRAM_SIZE
+/home/builder/husky-uboot-targeted-build-20261209T070546Z/source/include/configs/mx6memcal.h:31:#define CFG_SYS_INIT_RAM_ADDR       IRAM_BASE_ADDR
+/home/builder/husky-uboot-targeted-build-20261209T070546Z/source/include/configs/mx6memcal.h:32:#define CFG_SYS_INIT_RAM_SIZE       IRAM_SIZE
+/home/builder/husky-uboot-targeted-build-20261209T070546Z/source/include/configs/pcm052.h:121:#define CFG_SYS_INIT_RAM_ADDR	IRAM_BASE_ADDR
+/home/builder/husky-uboot-targeted-build-20261209T070546Z/source/include/configs/pcm052.h:122:#define CFG_SYS_INIT_RAM_SIZE	IRAM_SIZE
+/home/builder/husky-uboot-targeted-build-20261209T070546Z/source/include/configs/embestmx6boards.h:27:#define CFG_SYS_INIT_RAM_ADDR       IRAM_BASE_ADDR
+/home/builder/husky-uboot-targeted-build-20261209T070546Z/source/include/configs/embestmx6boards.h:28:#define CFG_SYS_INIT_RAM_SIZE       IRAM_SIZE
+/home/builder/husky-uboot-targeted-build-20261209T070546Z/source/include/configs/ls1021atwr.h:10:#define CFG_SYS_INIT_RAM_ADDR	OCRAM_BASE_ADDR
+/home/builder/husky-uboot-targeted-build-20261209T070546Z/source/include/configs/ls1021atwr.h:11:#define CFG_SYS_INIT_RAM_SIZE	OCRAM_SIZE
+/home/builder/husky-uboot-targeted-build-20261209T070546Z/source/include/configs/M5373EVB.h:56:#define CFG_SYS_INIT_RAM_ADDR	0x80000000
+/home/builder/husky-uboot-targeted-build-20261209T070546Z/source/include/configs/M5373EVB.h:57:#define CFG_SYS_INIT_RAM_SIZE	0x8000	/* Size of used area in internal SRAM */
+/home/builder/husky-uboot-targeted-build-20261209T070546Z/source/include/configs/M5272C3.h:56:#define CFG_SYS_INIT_RAM_ADDR	0x20000000
+/home/builder/husky-uboot-targeted-build-20261209T070546Z/source/include/configs/M5272C3.h:57:#define CFG_SYS_INIT_RAM_SIZE	0x1000	/* Size of used area in internal SRAM    */
+/home/builder/husky-uboot-targeted-build-20261209T070546Z/source/include/configs/M5253DEMO.h:63:#define CFG_SYS_INIT_RAM_ADDR	0x20000000
+/home/builder/husky-uboot-targeted-build-20261209T070546Z/source/include/configs/M5253DEMO.h:64:#define CFG_SYS_INIT_RAM_SIZE	0x10000	/* Size of used area in internal SRAM */
+/home/builder/husky-uboot-targeted-build-20261209T070546Z/source/include/configs/imx93_var_som.h:27:#define CFG_SYS_INIT_RAM_ADDR        0x80000000
+/home/builder/husky-uboot-targeted-build-20261209T070546Z/source/include/configs/imx93_var_som.h:28:#define CFG_SYS_INIT_RAM_SIZE        0x200000
+/home/builder/husky-uboot-targeted-build-20261209T070546Z/source/include/configs/sunxi-common.h:57:#define CFG_SYS_INIT_RAM_ADDR	CONFIG_SUNXI_SRAM_ADDRESS
+/home/builder/husky-uboot-targeted-build-20261209T070546Z/source/include/configs/sunxi-common.h:59:#define CFG_SYS_INIT_RAM_SIZE	0x8000 /* 32 KiB */
+/home/builder/husky-uboot-targeted-build-20261209T070546Z/source/include/configs/bcmstb.h:85:#define CFG_SYS_INIT_RAM_SIZE	0x100000
+/home/builder/husky-uboot-targeted-build-20261209T070546Z/source/include/configs/imx952_evk.h:13:#define CFG_SYS_INIT_RAM_ADDR		0x90000000
+/home/builder/husky-uboot-targeted-build-20261209T070546Z/source/include/configs/imx952_evk.h:14:#define CFG_SYS_INIT_RAM_SIZE		0x200000
+/home/builder/husky-uboot-targeted-build-20261209T070546Z/source/include/configs/MPC8548CDS.h:215:#define CFG_SYS_INIT_RAM_ADDR	0xe4010000	/* Initial RAM address */
+/home/builder/husky-uboot-targeted-build-20261209T070546Z/source/include/configs/MPC8548CDS.h:216:#define CFG_SYS_INIT_RAM_SIZE	0x4000		/* Size of used area in RAM */
+/home/builder/husky-uboot-targeted-build-20261209T070546Z/source/include/configs/ls1021aqds.h:10:#define CFG_SYS_INIT_RAM_ADDR	OCRAM_BASE_ADDR
+/home/builder/husky-uboot-targeted-build-20261209T070546Z/source/include/configs/ls1021aqds.h:11:#define CFG_SYS_INIT_RAM_SIZE	OCRAM_SIZE
+/home/builder/husky-uboot-targeted-build-20261209T070546Z/source/include/configs/at91sam9rlek.h:23:#define CFG_SYS_INIT_RAM_SIZE	(16 * 1024)
+/home/builder/husky-uboot-targeted-build-20261209T070546Z/source/include/configs/at91sam9rlek.h:24:#define CFG_SYS_INIT_RAM_ADDR	ATMEL_BASE_SRAM
+/home/builder/husky-uboot-targeted-build-20261209T070546Z/source/include/configs/en7523.h:15:#define CFG_SYS_INIT_RAM_ADDR           CONFIG_TEXT_BASE
+/home/builder/husky-uboot-targeted-build-20261209T070546Z/source/include/configs/en7523.h:16:#define CFG_SYS_INIT_RAM_SIZE           SZ_2M
+/home/builder/husky-uboot-targeted-build-20261209T070546Z/source/include/configs/colibri_imx6.h:80:#define CFG_SYS_INIT_RAM_ADDR	IRAM_BASE_ADDR
+/home/builder/husky-uboot-targeted-build-20261209T070546Z/source/include/configs/colibri_imx6.h:81:#define CFG_SYS_INIT_RAM_SIZE	IRAM_SIZE
+/home/builder/husky-uboot-targeted-build-20261209T070546Z/source/include/configs/qemu-sbsa.h:86:#define CFG_SYS_INIT_RAM_ADDR		SBSA_MEM_BASE_ADDR
+/home/builder/husky-uboot-targeted-build-20261209T070546Z/source/include/configs/qemu-sbsa.h:87:#define CFG_SYS_INIT_RAM_SIZE		0x1000000
+/home/builder/husky-uboot-targeted-build-20261209T070546Z/source/include/configs/mx6ul_14x14_evk.h:111:#define CFG_SYS_INIT_RAM_ADDR	IRAM_BASE_ADDR
+/home/builder/husky-uboot-targeted-build-20261209T070546Z/source/include/configs/mx6ul_14x14_evk.h:112:#define CFG_SYS_INIT_RAM_SIZE	IRAM_SIZE
+/home/builder/husky-uboot-targeted-build-20261209T070546Z/source/include/configs/xilinx_zynqmp_r5.h:18:#define CFG_SYS_INIT_RAM_ADDR	0xFFFF0000
+/home/builder/husky-uboot-targeted-build-20261209T070546Z/source/include/configs/xilinx_zynqmp_r5.h:19:#define CFG_SYS_INIT_RAM_SIZE	0x1000
+/home/builder/husky-uboot-targeted-build-20261209T070546Z/source/include/configs/imx95_navq.h:13:#define CFG_SYS_INIT_RAM_ADDR		0x90000000
+/home/builder/husky-uboot-targeted-build-20261209T070546Z/source/include/configs/imx95_navq.h:14:#define CFG_SYS_INIT_RAM_SIZE		0x200000
+/home/builder/husky-uboot-targeted-build-20261209T070546Z/source/include/configs/imx8mp_debix_model_a.h:44:#define CFG_SYS_INIT_RAM_ADDR	0x40000000
+/home/builder/husky-uboot-targeted-build-20261209T070546Z/source/include/configs/imx8mp_debix_model_a.h:45:#define CFG_SYS_INIT_RAM_SIZE	0x80000
+/home/builder/husky-uboot-targeted-build-20261209T070546Z/source/include/configs/M5235EVB.h:57:#define CFG_SYS_INIT_RAM_ADDR	0x20000000
+/home/builder/husky-uboot-targeted-build-20261209T070546Z/source/include/configs/M5235EVB.h:58:#define CFG_SYS_INIT_RAM_SIZE	0x10000	/* Size of used area in internal SRAM */
+/home/builder/husky-uboot-targeted-build-20261209T070546Z/source/include/configs/verdin-imx8mp.h:53:#define CFG_SYS_INIT_RAM_ADDR	0x40000000
+/home/builder/husky-uboot-targeted-build-20261209T070546Z/source/include/configs/verdin-imx8mp.h:54:#define CFG_SYS_INIT_RAM_SIZE	SZ_512K
+/home/builder/husky-uboot-targeted-build-20261209T070546Z/source/include/configs/ls1021aiot.h:10:#define CFG_SYS_INIT_RAM_ADDR	OCRAM_BASE_ADDR
+/home/builder/husky-uboot-targeted-build-20261209T070546Z/source/include/configs/ls1021aiot.h:11:#define CFG_SYS_INIT_RAM_SIZE	OCRAM_SIZE
+/home/builder/husky-uboot-targeted-build-20261209T070546Z/source/include/configs/an7583.h:13:#define CFG_SYS_INIT_RAM_ADDR           CONFIG_TEXT_BASE
+/home/builder/husky-uboot-targeted-build-20261209T070546Z/source/include/configs/an7583.h:14:#define CFG_SYS_INIT_RAM_SIZE           SZ_2M
+/home/builder/husky-uboot-targeted-build-20261209T070546Z/source/include/configs/mx6sabre_common.h:20:#define CFG_SYS_INIT_RAM_ADDR       IRAM_BASE_ADDR
+/home/builder/husky-uboot-targeted-build-20261209T070546Z/source/include/configs/mx6sabre_common.h:21:#define CFG_SYS_INIT_RAM_SIZE       IRAM_SIZE
+/home/builder/husky-uboot-targeted-build-20261209T070546Z/source/include/configs/imx8ulp_evk.h:26:#define CFG_SYS_INIT_RAM_ADDR	0x80000000
+/home/builder/husky-uboot-targeted-build-20261209T070546Z/source/include/configs/imx8ulp_evk.h:27:#define CFG_SYS_INIT_RAM_SIZE	0x80000
+/home/builder/husky-uboot-targeted-build-20261209T070546Z/source/include/configs/snapper9g45.h:26:#define CFG_SYS_INIT_RAM_SIZE	0x1000
+/home/builder/husky-uboot-targeted-build-20261209T070546Z/source/include/configs/snapper9g45.h:27:#define CFG_SYS_INIT_RAM_ADDR	ATMEL_BASE_SRAM
+/home/builder/husky-uboot-targeted-build-20261209T070546Z/source/include/configs/npi_imx6ull.h:25:#define CFG_SYS_INIT_RAM_ADDR	IRAM_BASE_ADDR
+/home/builder/husky-uboot-targeted-build-20261209T070546Z/source/include/configs/npi_imx6ull.h:26:#define CFG_SYS_INIT_RAM_SIZE	IRAM_SIZE
+/home/builder/husky-uboot-targeted-build-20261209T070546Z/source/include/configs/imx91_frdm.h:16:#define CFG_SYS_INIT_RAM_ADDR	0x80000000
+/home/builder/husky-uboot-targeted-build-20261209T070546Z/source/include/configs/imx91_frdm.h:17:#define CFG_SYS_INIT_RAM_SIZE	0x200000
+/home/builder/husky-uboot-targeted-build-20261209T070546Z/source/include/configs/pic32mzdask.h:21:#define CFG_SYS_INIT_RAM_SIZE	0x10000
+/home/builder/husky-uboot-targeted-build-20261209T070546Z/source/include/configs/pic32mzdask.h:25:#define CFG_SYS_INIT_RAM_ADDR	\
+/home/builder/husky-uboot-targeted-build-20261209T070546Z/source/include/configs/cmpcpro.h:71:#define CFG_SYS_INIT_RAM_ADDR	(CONFIG_SYS_IMMR + 0x110000)
+/home/builder/husky-uboot-targeted-build-20261209T070546Z/source/include/configs/cmpcpro.h:72:#define CFG_SYS_INIT_RAM_SIZE	0x4000
+/home/builder/husky-uboot-targeted-build-20261209T070546Z/source/include/configs/pico-imx6ul.h:87:#define CFG_SYS_INIT_RAM_ADDR	IRAM_BASE_ADDR
+/home/builder/husky-uboot-targeted-build-20261209T070546Z/source/include/configs/pico-imx6ul.h:88:#define CFG_SYS_INIT_RAM_SIZE	IRAM_SIZE
+/home/builder/husky-uboot-targeted-build-20261209T070546Z/source/include/configs/aspeed-common.h:20:#define CFG_SYS_INIT_RAM_ADDR	(ASPEED_SRAM_BASE + CONFIG_PRE_CON_BUF_SZ)
+/home/builder/husky-uboot-targeted-build-20261209T070546Z/source/include/configs/aspeed-common.h:21:#define CFG_SYS_INIT_RAM_SIZE	(ASPEED_SRAM_SIZE - CONFIG_PRE_CON_BUF_SZ)
+/home/builder/husky-uboot-targeted-build-20261209T070546Z/source/include/configs/aspeed-common.h:23:#define CFG_SYS_INIT_RAM_ADDR	(ASPEED_SRAM_BASE)
+/home/builder/husky-uboot-targeted-build-20261209T070546Z/source/include/configs/aspeed-common.h:24:#define CFG_SYS_INIT_RAM_SIZE	(ASPEED_SRAM_SIZE)
+/home/builder/husky-uboot-targeted-build-20261209T070546Z/source/include/configs/colibri_vf.h:81:#define CFG_SYS_INIT_RAM_ADDR	IRAM_BASE_ADDR
+/home/builder/husky-uboot-targeted-build-20261209T070546Z/source/include/configs/colibri_vf.h:82:#define CFG_SYS_INIT_RAM_SIZE	IRAM_SIZE
+/home/builder/husky-uboot-targeted-build-20261209T070546Z/source/include/configs/pico-imx7d.h:98:#define CFG_SYS_INIT_RAM_ADDR	IRAM_BASE_ADDR
+/home/builder/husky-uboot-targeted-build-20261209T070546Z/source/include/configs/pico-imx7d.h:99:#define CFG_SYS_INIT_RAM_SIZE	IRAM_SIZE
+/home/builder/husky-uboot-targeted-build-20261209T070546Z/source/include/configs/aquila-imx95.h:20:#define CFG_SYS_INIT_RAM_ADDR	PHYS_SDRAM
+/home/builder/husky-uboot-targeted-build-20261209T070546Z/source/include/configs/aquila-imx95.h:21:#define CFG_SYS_INIT_RAM_SIZE	SZ_2M
+/home/builder/husky-uboot-targeted-build-20261209T070546Z/source/include/configs/bcm7445.h:13:#define CFG_SYS_INIT_RAM_ADDR	0x80200000
+/home/builder/husky-uboot-targeted-build-20261209T070546Z/source/include/configs/M5282EVB.h:59:#define CFG_SYS_INIT_RAM_ADDR	0x20000000
+/home/builder/husky-uboot-targeted-build-20261209T070546Z/source/include/configs/M5282EVB.h:60:#define CFG_SYS_INIT_RAM_SIZE	0x10000	/* Size of used area in internal SRAM    */
+/home/builder/husky-uboot-targeted-build-20261209T070546Z/source/include/configs/colibri_imx7.h:154:#define CFG_SYS_INIT_RAM_ADDR	IRAM_BASE_ADDR
+/home/builder/husky-uboot-targeted-build-20261209T070546Z/source/include/configs/colibri_imx7.h:155:#define CFG_SYS_INIT_RAM_SIZE	IRAM_SIZE
+/home/builder/husky-uboot-targeted-build-20261209T070546Z/source/include/configs/imx6dl-mamoj.h:54:#define CFG_SYS_INIT_RAM_ADDR	IRAM_BASE_ADDR
+/home/builder/husky-uboot-targeted-build-20261209T070546Z/source/include/configs/imx6dl-mamoj.h:55:#define CFG_SYS_INIT_RAM_SIZE	IRAM_SIZE
+/home/builder/husky-uboot-targeted-build-20261209T070546Z/source/include/configs/imx8mp_rsb3720.h:126:#define CFG_SYS_INIT_RAM_ADDR	0x40000000
+/home/builder/husky-uboot-targeted-build-20261209T070546Z/source/include/configs/imx8mp_rsb3720.h:127:#define CFG_SYS_INIT_RAM_SIZE	0x80000
+/home/builder/husky-uboot-targeted-build-20261209T070546Z/source/include/configs/novena.h:33:#define CFG_SYS_INIT_RAM_ADDR	IRAM_BASE_ADDR
+/home/builder/husky-uboot-targeted-build-20261209T070546Z/source/include/configs/novena.h:34:#define CFG_SYS_INIT_RAM_SIZE	IRAM_SIZE
+/home/builder/husky-uboot-targeted-build-20261209T070546Z/source/include/configs/lxr2.h:17:#define CFG_SYS_INIT_RAM_ADDR		IRAM_BASE_ADDR
+/home/builder/husky-uboot-targeted-build-20261209T070546Z/source/include/configs/lxr2.h:18:#define CFG_SYS_INIT_RAM_SIZE		IRAM_SIZE
+/home/builder/husky-uboot-targeted-build-20261209T070546Z/source/include/configs/opos6uldev.h:17:#define CFG_SYS_INIT_RAM_ADDR	IRAM_BASE_ADDR
+/home/builder/husky-uboot-targeted-build-20261209T070546Z/source/include/configs/opos6uldev.h:18:#define CFG_SYS_INIT_RAM_SIZE	IRAM_SIZE
+/home/builder/husky-uboot-targeted-build-20261209T070546Z/source/include/configs/display5.h:275:#define CFG_SYS_INIT_RAM_ADDR	IRAM_BASE_ADDR
+/home/builder/husky-uboot-targeted-build-20261209T070546Z/source/include/configs/display5.h:276:#define CFG_SYS_INIT_RAM_SIZE	IRAM_SIZE
+/home/builder/husky-uboot-targeted-build-20261209T070546Z/source/include/configs/cm_fx6.h:25:#define CFG_SYS_INIT_RAM_ADDR	IRAM_BASE_ADDR
+/home/builder/husky-uboot-targeted-build-20261209T070546Z/source/include/configs/cm_fx6.h:26:#define CFG_SYS_INIT_RAM_SIZE	IRAM_SIZE
+/home/builder/husky-uboot-targeted-build-20261209T070546Z/source/include/configs/imx93_frdm.h:16:#define CFG_SYS_INIT_RAM_ADDR		0x80000000
+/home/builder/husky-uboot-targeted-build-20261209T070546Z/source/include/configs/imx93_frdm.h:17:#define CFG_SYS_INIT_RAM_SIZE		0x200000
+/home/builder/husky-uboot-targeted-build-20261209T070546Z/source/include/configs/imx95_frdm.h:13:#define CFG_SYS_INIT_RAM_ADDR	0x90000000
+/home/builder/husky-uboot-targeted-build-20261209T070546Z/source/include/configs/imx95_frdm.h:14:#define CFG_SYS_INIT_RAM_SIZE	0x200000
+/home/builder/husky-uboot-targeted-build-20261209T070546Z/source/include/configs/imx6dl-sielaff.h:17:#define CFG_SYS_INIT_RAM_ADDR		IRAM_BASE_ADDR
+/home/builder/husky-uboot-targeted-build-20261209T070546Z/source/include/configs/imx6dl-sielaff.h:18:#define CFG_SYS_INIT_RAM_SIZE		IRAM_SIZE
+/home/builder/husky-uboot-targeted-build-20261209T070546Z/source/include/configs/at91sam9263ek.h:29:#define CFG_SYS_INIT_RAM_SIZE	(16 * 1024)
+/home/builder/husky-uboot-targeted-build-20261209T070546Z/source/include/configs/at91sam9263ek.h:30:#define CFG_SYS_INIT_RAM_ADDR	ATMEL_BASE_SRAM1
+/home/builder/husky-uboot-targeted-build-20261209T070546Z/source/include/configs/pxa1908.h:11:#define CFG_SYS_INIT_RAM_ADDR	0x10000000
+/home/builder/husky-uboot-targeted-build-20261209T070546Z/source/include/configs/pxa1908.h:12:#define CFG_SYS_INIT_RAM_SIZE	0x4000
+/home/builder/husky-uboot-targeted-build-20261209T070546Z/source/include/configs/imx8mm_evk.h:34:#define CFG_SYS_INIT_RAM_ADDR			0x40000000
+/home/builder/husky-uboot-targeted-build-20261209T070546Z/source/include/configs/imx8mm_evk.h:35:#define CFG_SYS_INIT_RAM_SIZE			0x200000
+/home/builder/husky-uboot-targeted-build-20261209T070546Z/source/include/configs/pcl063_ull.h:40:#define CFG_SYS_INIT_RAM_ADDR	IRAM_BASE_ADDR
+/home/builder/husky-uboot-targeted-build-20261209T070546Z/source/include/configs/pcl063_ull.h:41:#define CFG_SYS_INIT_RAM_SIZE	IRAM_SIZE
+/home/builder/husky-uboot-targeted-build-20261209T070546Z/source/include/configs/vf610twr.h:127:#define CFG_SYS_INIT_RAM_ADDR	IRAM_BASE_ADDR
+/home/builder/husky-uboot-targeted-build-20261209T070546Z/source/include/configs/vf610twr.h:128:#define CFG_SYS_INIT_RAM_SIZE	IRAM_SIZE
+/home/builder/husky-uboot-targeted-build-20261209T070546Z/source/include/configs/imx6q-bosch-acc.h:76:#define CFG_SYS_INIT_RAM_ADDR        IRAM_BASE_ADDR
+/home/builder/husky-uboot-targeted-build-20261209T070546Z/source/include/configs/imx6q-bosch-acc.h:77:#define CFG_SYS_INIT_RAM_SIZE        IRAM_SIZE
+/home/builder/husky-uboot-targeted-build-20261209T070546Z/source/include/configs/imx8mp-libra-fpsc.h:17:#define CFG_SYS_INIT_RAM_ADDR	0x40000000
+/home/builder/husky-uboot-targeted-build-20261209T070546Z/source/include/configs/imx8mp-libra-fpsc.h:18:#define CFG_SYS_INIT_RAM_SIZE	SZ_512K
+/home/builder/husky-uboot-targeted-build-20261209T070546Z/source/include/configs/udoo_neo.h:58:#define CFG_SYS_INIT_RAM_ADDR	IRAM_BASE_ADDR
+/home/builder/husky-uboot-targeted-build-20261209T070546Z/source/include/configs/udoo_neo.h:59:#define CFG_SYS_INIT_RAM_SIZE	IRAM_SIZE
+/home/builder/husky-uboot-targeted-build-20261209T070546Z/source/include/configs/cl-som-imx7.h:83:#define CFG_SYS_INIT_RAM_ADDR	IRAM_BASE_ADDR
+/home/builder/husky-uboot-targeted-build-20261209T070546Z/source/include/configs/cl-som-imx7.h:84:#define CFG_SYS_INIT_RAM_SIZE	IRAM_SIZE
+/home/builder/husky-uboot-targeted-build-20261209T070546Z/source/include/configs/mx53loco.h:95:#define CFG_SYS_INIT_RAM_ADDR	(IRAM_BASE_ADDR)
+/home/builder/husky-uboot-targeted-build-20261209T070546Z/source/include/configs/mx53loco.h:96:#define CFG_SYS_INIT_RAM_SIZE	(IRAM_SIZE)
+/home/builder/husky-uboot-targeted-build-20261209T070546Z/source/include/configs/kontron-osm-s-mx8mp.h:20:#define CFG_SYS_INIT_RAM_ADDR	0x40000000
+/home/builder/husky-uboot-targeted-build-20261209T070546Z/source/include/configs/kontron-osm-s-mx8mp.h:21:#define CFG_SYS_INIT_RAM_SIZE	SZ_512K
+/home/builder/husky-uboot-targeted-build-20261209T070546Z/source/include/configs/mx53ppd.h:90:#define CFG_SYS_INIT_RAM_ADDR	(IRAM_BASE_ADDR)
+/home/builder/husky-uboot-targeted-build-20261209T070546Z/source/include/configs/mx53ppd.h:91:#define CFG_SYS_INIT_RAM_SIZE	(IRAM_SIZE)
+/home/builder/husky-uboot-targeted-build-20261209T070546Z/source/include/configs/imx8mp_dhcom_pdk2.h:14:#define CFG_SYS_INIT_RAM_ADDR	0x40000000
+/home/builder/husky-uboot-targeted-build-20261209T070546Z/source/include/configs/imx8mp_dhcom_pdk2.h:15:#define CFG_SYS_INIT_RAM_SIZE	0x200000
+/home/builder/husky-uboot-targeted-build-20261209T070546Z/source/include/configs/imx8mm_venice.h:32:#define CFG_SYS_INIT_RAM_ADDR        0x40000000
+/home/builder/husky-uboot-targeted-build-20261209T070546Z/source/include/configs/imx8mm_venice.h:33:#define CFG_SYS_INIT_RAM_SIZE        SZ_2M
+/home/builder/husky-uboot-targeted-build-20261209T070546Z/source/include/configs/mx7ulp_evk.h:27:#define CFG_SYS_INIT_RAM_ADDR	IRAM_BASE_ADDR
+/home/builder/husky-uboot-targeted-build-20261209T070546Z/source/include/configs/mx7ulp_evk.h:28:#define CFG_SYS_INIT_RAM_SIZE	SZ_256K
+/home/builder/husky-uboot-targeted-build-20261209T070546Z/source/include/configs/gw_ventana.h:24:#define CFG_SYS_INIT_RAM_ADDR       IRAM_BASE_ADDR
+/home/builder/husky-uboot-targeted-build-20261209T070546Z/source/include/configs/gw_ventana.h:25:#define CFG_SYS_INIT_RAM_SIZE       IRAM_SIZE
+/home/builder/husky-uboot-targeted-build-20261209T070546Z/source/include/configs/brppt2.h:77:#define CFG_SYS_INIT_RAM_ADDR	IRAM_BASE_ADDR
+/home/builder/husky-uboot-targeted-build-20261209T070546Z/source/include/configs/brppt2.h:78:#define CFG_SYS_INIT_RAM_SIZE	IRAM_SIZE
+/home/builder/husky-uboot-targeted-build-20261209T070546Z/source/include/configs/meerkat96.h:21:#define CFG_SYS_INIT_RAM_ADDR	IRAM_BASE_ADDR
+/home/builder/husky-uboot-targeted-build-20261209T070546Z/source/include/configs/meerkat96.h:22:#define CFG_SYS_INIT_RAM_SIZE	IRAM_SIZE
+/home/builder/husky-uboot-targeted-build-20261209T070546Z/source/include/configs/bcm7260.h:13:#define CFG_SYS_INIT_RAM_ADDR	0x10200000
+/home/builder/husky-uboot-targeted-build-20261209T070546Z/source/include/configs/zynq-common.h:189:#define CFG_SYS_INIT_RAM_ADDR	0xFFFF0000
+/home/builder/husky-uboot-targeted-build-20261209T070546Z/source/include/configs/zynq-common.h:190:#define CFG_SYS_INIT_RAM_SIZE	0x2000
+/home/builder/husky-uboot-targeted-build-20261209T070546Z/source/include/configs/arbel.h:11:#define CFG_SYS_INIT_RAM_ADDR	CFG_SYS_SDRAM_BASE
+/home/builder/husky-uboot-targeted-build-20261209T070546Z/source/include/configs/arbel.h:12:#define CFG_SYS_INIT_RAM_SIZE	0x8000
+/home/builder/husky-uboot-targeted-build-20261209T070546Z/source/include/configs/an7581.h:13:#define CFG_SYS_INIT_RAM_ADDR           CONFIG_TEXT_BASE
+/home/builder/husky-uboot-targeted-build-20261209T070546Z/source/include/configs/an7581.h:14:#define CFG_SYS_INIT_RAM_SIZE           SZ_2M
+/home/builder/husky-uboot-targeted-build-20261209T070546Z/source/include/configs/tqma7.h:53:#define CFG_SYS_INIT_RAM_ADDR	IRAM_BASE_ADDR
+/home/builder/husky-uboot-targeted-build-20261209T070546Z/source/include/configs/tqma7.h:54:#define CFG_SYS_INIT_RAM_SIZE	IRAM_SIZE
+/home/builder/husky-uboot-targeted-build-20261209T070546Z/source/include/configs/at91sam9260ek.h:37:#define CFG_SYS_INIT_RAM_SIZE	(16 * 1024)
+/home/builder/husky-uboot-targeted-build-20261209T070546Z/source/include/configs/at91sam9260ek.h:38:#define CFG_SYS_INIT_RAM_ADDR	ATMEL_BASE_SRAM1
+/home/builder/husky-uboot-targeted-build-20261209T070546Z/source/include/configs/meesc.h:50:#define CFG_SYS_INIT_RAM_ADDR	ATMEL_BASE_SRAM0
+/home/builder/husky-uboot-targeted-build-20261209T070546Z/source/include/configs/meesc.h:51:#define CFG_SYS_INIT_RAM_SIZE	(16 * 1024)
+/home/builder/husky-uboot-targeted-build-20261209T070546Z/source/include/configs/verdin-imx95.h:17:#define CFG_SYS_INIT_RAM_ADDR	PHYS_SDRAM
+/home/builder/husky-uboot-targeted-build-20261209T070546Z/source/include/configs/verdin-imx95.h:18:#define CFG_SYS_INIT_RAM_SIZE	SZ_2M
+/home/builder/husky-uboot-targeted-build-20261209T070546Z/source/include/configs/mccmon6.h:216:#define CFG_SYS_INIT_RAM_ADDR	IRAM_BASE_ADDR
+/home/builder/husky-uboot-targeted-build-20261209T070546Z/source/include/configs/mccmon6.h:217:#define CFG_SYS_INIT_RAM_SIZE	IRAM_SIZE
+/home/builder/husky-uboot-targeted-build-20261209T070546Z/source/include/configs/hikey.h:27:#define CFG_SYS_INIT_RAM_SIZE	0x1000
+/home/builder/husky-uboot-targeted-build-20261209T070546Z/source/include/configs/qemu-ppce500.h:35:#define CFG_SYS_INIT_RAM_ADDR		0x00100000
+/home/builder/husky-uboot-targeted-build-20261209T070546Z/source/include/configs/qemu-ppce500.h:42:#define CFG_SYS_INIT_RAM_SIZE		0x00004000
+/home/builder/husky-uboot-targeted-build-20261209T070546Z/source/include/configs/socfpga_common.h:15:#define CFG_SYS_INIT_RAM_ADDR	0xFFFF0000
+/home/builder/husky-uboot-targeted-build-20261209T070546Z/source/include/configs/socfpga_common.h:16:#define CFG_SYS_INIT_RAM_SIZE	SOCFPGA_PHYS_OCRAM_SIZE
+/home/builder/husky-uboot-targeted-build-20261209T070546Z/source/include/configs/socfpga_common.h:18:#define CFG_SYS_INIT_RAM_ADDR	0xFFE00000
+/home/builder/husky-uboot-targeted-build-20261209T070546Z/source/include/configs/socfpga_common.h:20:#define CFG_SYS_INIT_RAM_SIZE	(SOCFPGA_PHYS_OCRAM_SIZE - \
+/home/builder/husky-uboot-targeted-build-20261209T070546Z/source/include/configs/M5208EVBE.h:46:#define CFG_SYS_INIT_RAM_ADDR	0x80000000
+/home/builder/husky-uboot-targeted-build-20261209T070546Z/source/include/configs/M5208EVBE.h:47:#define CFG_SYS_INIT_RAM_SIZE		0x4000	/* Size of used area in internal SRAM */
+/home/builder/husky-uboot-targeted-build-20261209T070546Z/source/include/configs/T208xRDB.h:205:#define CFG_SYS_INIT_RAM_ADDR	0xfdd00000 /* Initial L1 address */
+/home/builder/husky-uboot-targeted-build-20261209T070546Z/source/include/configs/T208xRDB.h:212:#define CFG_SYS_INIT_RAM_SIZE	0x00004000
+/home/builder/husky-uboot-targeted-build-20261209T070546Z/source/include/configs/imx8mp_data_modul_edm_sbc.h:14:#define CFG_SYS_INIT_RAM_ADDR		0x40000000
+/home/builder/husky-uboot-targeted-build-20261209T070546Z/source/include/configs/imx8mp_data_modul_edm_sbc.h:15:#define CFG_SYS_INIT_RAM_SIZE		0x200000
+/home/builder/husky-uboot-targeted-build-20261209T070546Z/source/include/configs/imx95_evk.h:13:#define CFG_SYS_INIT_RAM_ADDR	0x90000000
+/home/builder/husky-uboot-targeted-build-20261209T070546Z/source/include/configs/imx95_evk.h:14:#define CFG_SYS_INIT_RAM_SIZE	0x200000
+/home/builder/husky-uboot-targeted-build-20261209T070546Z/source/include/configs/ap143.h:11:#define CFG_SYS_INIT_RAM_ADDR        0xbd000000
+/home/builder/husky-uboot-targeted-build-20261209T070546Z/source/include/configs/ap143.h:12:#define CFG_SYS_INIT_RAM_SIZE        0x2000
+/home/builder/husky-uboot-targeted-build-20261209T070546Z/source/include/configs/at91sam9261ek.h:22:#define CFG_SYS_INIT_RAM_SIZE	(16 * 1024)
+/home/builder/husky-uboot-targeted-build-20261209T070546Z/source/include/configs/at91sam9261ek.h:23:#define CFG_SYS_INIT_RAM_ADDR	ATMEL_BASE_SRAM
+/home/builder/husky-uboot-targeted-build-20261209T070546Z/source/include/configs/M5275EVB.h:66:#define CFG_SYS_INIT_RAM_ADDR	0x20000000
+/home/builder/husky-uboot-targeted-build-20261209T070546Z/source/include/configs/M5275EVB.h:67:#define CFG_SYS_INIT_RAM_SIZE	0x10000	/* Size of used area in internal SRAM */
+/home/builder/husky-uboot-targeted-build-20261209T070546Z/source/include/configs/turris_1x.h:110:#define CFG_SYS_INIT_RAM_ADDR			0xffd00000
+/home/builder/husky-uboot-targeted-build-20261209T070546Z/source/include/configs/turris_1x.h:114:#define CFG_SYS_INIT_RAM_SIZE			SZ_16K
+/home/builder/husky-uboot-targeted-build-20261209T070546Z/source/include/configs/imx93_evk.h:22:#define CFG_SYS_INIT_RAM_ADDR        0x80000000
+/home/builder/husky-uboot-targeted-build-20261209T070546Z/source/include/configs/imx93_evk.h:23:#define CFG_SYS_INIT_RAM_SIZE        0x200000
+/home/builder/husky-uboot-targeted-build-20261209T070546Z/source/include/configs/ap152.h:11:#define CFG_SYS_INIT_RAM_ADDR        0xbd000000
+/home/builder/husky-uboot-targeted-build-20261209T070546Z/source/include/configs/ap152.h:12:#define CFG_SYS_INIT_RAM_SIZE        0x2000
+/home/builder/husky-uboot-targeted-build-20261209T070546Z/source/include/configs/P2041RDB.h:130:#define CFG_SYS_INIT_RAM_ADDR	0xffd00000	/* Initial L1 address */
+/home/builder/husky-uboot-targeted-build-20261209T070546Z/source/include/configs/P2041RDB.h:143:#define CFG_SYS_INIT_RAM_SIZE	0x00004000
+/home/builder/husky-uboot-targeted-build-20261209T070546Z/source/include/configs/imx8mm-cl-iot-gate.h:126:#define CFG_SYS_INIT_RAM_ADDR	0x40000000
+/home/builder/husky-uboot-targeted-build-20261209T070546Z/source/include/configs/imx8mm-cl-iot-gate.h:127:#define CFG_SYS_INIT_RAM_SIZE	0x80000
+/home/builder/husky-uboot-targeted-build-20261209T070546Z/source/include/configs/imx8mn_var_som.h:46:#define CFG_SYS_INIT_RAM_ADDR	0x40000000
+/home/builder/husky-uboot-targeted-build-20261209T070546Z/source/include/configs/imx8mn_var_som.h:47:#define CFG_SYS_INIT_RAM_SIZE	SZ_512K
+/home/builder/husky-uboot-targeted-build-20261209T070546Z/source/include/configs/imx8mp_navqp.h:27:#define CFG_SYS_INIT_RAM_ADDR	0x40000000
+/home/builder/husky-uboot-targeted-build-20261209T070546Z/source/include/configs/imx8mp_navqp.h:28:#define CFG_SYS_INIT_RAM_SIZE	0x80000
+/home/builder/husky-uboot-targeted-build-20261209T070546Z/source/include/configs/rzn1-snarc.h:10:#define CFG_SYS_INIT_RAM_ADDR	0x20000000
+/home/builder/husky-uboot-targeted-build-20261209T070546Z/source/include/configs/rzn1-snarc.h:11:#define CFG_SYS_INIT_RAM_SIZE	(1 * 1024 * 1024)
+/home/builder/husky-uboot-targeted-build-20261209T070546Z/source/include/configs/phycore_imx8mp.h:18:#define CFG_SYS_INIT_RAM_ADDR	0x40000000
+/home/builder/husky-uboot-targeted-build-20261209T070546Z/source/include/configs/phycore_imx8mp.h:19:#define CFG_SYS_INIT_RAM_SIZE	SZ_512K
+/home/builder/husky-uboot-targeted-build-20261209T070546Z/source/include/configs/km/pg-wcom-ls102xa.h:9:#define CFG_SYS_INIT_RAM_ADDR	OCRAM_BASE_ADDR
+/home/builder/husky-uboot-targeted-build-20261209T070546Z/source/include/configs/km/pg-wcom-ls102xa.h:10:#define CFG_SYS_INIT_RAM_SIZE	OCRAM_SIZE
+/home/builder/husky-uboot-targeted-build-20261209T070546Z/source/include/configs/km/km-mpc83xx.h:19:#define CFG_SYS_INIT_RAM_ADDR	0xE6000000 /* Initial RAM address */
+/home/builder/husky-uboot-targeted-build-20261209T070546Z/source/include/configs/km/km-mpc83xx.h:20:#define CFG_SYS_INIT_RAM_SIZE	0x1000 /* End of used area in RAM */
+/home/builder/husky-uboot-targeted-build-20261209T070546Z/source/include/configs/kontron-osm-s-mx93.h:18:#define CFG_SYS_INIT_RAM_ADDR	0x80000000
+/home/builder/husky-uboot-targeted-build-20261209T070546Z/source/include/configs/kontron-osm-s-mx93.h:19:#define CFG_SYS_INIT_RAM_SIZE	SZ_2M
+/home/builder/husky-uboot-targeted-build-20261209T070546Z/source/include/configs/dh_imx6.h:68:#define CFG_SYS_INIT_RAM_ADDR	IRAM_BASE_ADDR
+/home/builder/husky-uboot-targeted-build-20261209T070546Z/source/include/configs/dh_imx6.h:69:#define CFG_SYS_INIT_RAM_SIZE	IRAM_SIZE
+/home/builder/husky-uboot-targeted-build-20261209T070546Z/source/include/configs/ge_bx50v3.h:89:#define CFG_SYS_INIT_RAM_ADDR       IRAM_BASE_ADDR
+/home/builder/husky-uboot-targeted-build-20261209T070546Z/source/include/configs/ge_bx50v3.h:90:#define CFG_SYS_INIT_RAM_SIZE       IRAM_SIZE
+/home/builder/husky-uboot-targeted-build-20261209T070546Z/source/include/configs/mxs.h:49:#define CFG_SYS_INIT_RAM_ADDR	0x00000000
+/home/builder/husky-uboot-targeted-build-20261209T070546Z/source/include/configs/mxs.h:51:#define CFG_SYS_INIT_RAM_SIZE	(32 * 1024)
+/home/builder/husky-uboot-targeted-build-20261209T070546Z/source/include/configs/mxs.h:53:#define CFG_SYS_INIT_RAM_SIZE	(128 * 1024)
+/home/builder/husky-uboot-targeted-build-20261209T070546Z/source/include/configs/colibri-imx6ull.h:111:#define CFG_SYS_INIT_RAM_ADDR	IRAM_BASE_ADDR
+/home/builder/husky-uboot-targeted-build-20261209T070546Z/source/include/configs/colibri-imx6ull.h:112:#define CFG_SYS_INIT_RAM_SIZE	IRAM_SIZE
+/home/builder/husky-uboot-targeted-build-20261209T070546Z/source/include/configs/mx51evk.h:111:#define CFG_SYS_INIT_RAM_ADDR	(IRAM_BASE_ADDR)
+/home/builder/husky-uboot-targeted-build-20261209T070546Z/source/include/configs/mx51evk.h:112:#define CFG_SYS_INIT_RAM_SIZE	(IRAM_SIZE)
+/home/builder/husky-uboot-targeted-build-20261209T070546Z/source/include/configs/warp7.h:87:#define CFG_SYS_INIT_RAM_ADDR	IRAM_BASE_ADDR
+/home/builder/husky-uboot-targeted-build-20261209T070546Z/source/include/configs/warp7.h:88:#define CFG_SYS_INIT_RAM_SIZE	IRAM_SIZE
+/home/builder/husky-uboot-targeted-build-20261209T070546Z/source/include/configs/librem5.h:72:#define CFG_SYS_INIT_RAM_ADDR        0x40000000
+/home/builder/husky-uboot-targeted-build-20261209T070546Z/source/include/configs/librem5.h:73:#define CFG_SYS_INIT_RAM_SIZE        0x80000
+/home/builder/husky-uboot-targeted-build-20261209T070546Z/source/include/configs/ap121.h:11:#define CFG_SYS_INIT_RAM_ADDR        0xbd000000
+/home/builder/husky-uboot-targeted-build-20261209T070546Z/source/include/configs/ap121.h:12:#define CFG_SYS_INIT_RAM_SIZE        0x8000
+/home/builder/husky-uboot-targeted-build-20261209T070546Z/source/include/configs/cmpc885.h:10:#define CFG_SYS_INIT_RAM_ADDR		(CONFIG_SYS_IMMR + 0x2800)
+/home/builder/husky-uboot-targeted-build-20261209T070546Z/source/include/configs/cmpc885.h:11:#define CFG_SYS_INIT_RAM_SIZE		(0x2e00 - 0x2800)
+/home/builder/husky-uboot-targeted-build-20261209T070546Z/source/include/configs/m53menlo.h:24:#define CFG_SYS_INIT_RAM_ADDR	(IRAM_BASE_ADDR)
+/home/builder/husky-uboot-targeted-build-20261209T070546Z/source/include/configs/m53menlo.h:25:#define CFG_SYS_INIT_RAM_SIZE	(IRAM_SIZE)
+/home/builder/husky-uboot-targeted-build-20261209T070546Z/source/include/configs/smartweb.h:86:#define CFG_SYS_INIT_RAM_SIZE	0x1000
+/home/builder/husky-uboot-targeted-build-20261209T070546Z/source/include/configs/smartweb.h:87:#define CFG_SYS_INIT_RAM_ADDR	ATMEL_BASE_SRAM1
+/home/builder/husky-uboot-targeted-build-20261209T070546Z/source/include/configs/tqma6.h:31:#define CFG_SYS_INIT_RAM_ADDR	IRAM_BASE_ADDR
+/home/builder/husky-uboot-targeted-build-20261209T070546Z/source/include/configs/tqma6.h:32:#define CFG_SYS_INIT_RAM_SIZE	IRAM_SIZE
+/home/builder/husky-uboot-targeted-build-20261209T070546Z/source/include/configs/verdin-imx8mm.h:51:#define CFG_SYS_INIT_RAM_ADDR        0x40000000
+/home/builder/husky-uboot-targeted-build-20261209T070546Z/source/include/configs/verdin-imx8mm.h:52:#define CFG_SYS_INIT_RAM_SIZE        SZ_2M
+/home/builder/husky-uboot-targeted-build-20261209T070546Z/source/include/configs/kp_imx6q_tpc.h:83:#define CFG_SYS_INIT_RAM_ADDR	IRAM_BASE_ADDR
+/home/builder/husky-uboot-targeted-build-20261209T070546Z/source/include/configs/kp_imx6q_tpc.h:84:#define CFG_SYS_INIT_RAM_SIZE	IRAM_SIZE
+/home/builder/husky-uboot-targeted-build-20261209T070546Z/source/include/configs/imx8mm_data_modul_edm_sbc.h:21:#define CFG_SYS_INIT_RAM_ADDR	0x40000000
+/home/builder/husky-uboot-targeted-build-20261209T070546Z/source/include/configs/imx8mm_data_modul_edm_sbc.h:22:#define CFG_SYS_INIT_RAM_SIZE	0x200000
+/home/builder/husky-uboot-targeted-build-20261209T070546Z/source/include/configs/dart_6ul.h:46:#define CFG_SYS_INIT_RAM_ADDR	IRAM_BASE_ADDR
+/home/builder/husky-uboot-targeted-build-20261209T070546Z/source/include/configs/dart_6ul.h:47:#define CFG_SYS_INIT_RAM_SIZE	IRAM_SIZE
+/home/builder/husky-uboot-targeted-build-20261209T070546Z/source/include/configs/mx6ullevk.h:31:#define CFG_SYS_INIT_RAM_ADDR	IRAM_BASE_ADDR
+/home/builder/husky-uboot-targeted-build-20261209T070546Z/source/include/configs/mx6ullevk.h:32:#define CFG_SYS_INIT_RAM_SIZE	IRAM_SIZE
+/home/builder/husky-uboot-targeted-build-20261209T070546Z/source/include/configs/mys_6ulx.h:26:#define CFG_SYS_INIT_RAM_ADDR	IRAM_BASE_ADDR
+/home/builder/husky-uboot-targeted-build-20261209T070546Z/source/include/configs/mys_6ulx.h:27:#define CFG_SYS_INIT_RAM_SIZE	IRAM_SIZE
+/home/builder/husky-uboot-targeted-build-20261209T070546Z/source/include/configs/mx7dsabresd.h:84:#define CFG_SYS_INIT_RAM_ADDR	IRAM_BASE_ADDR
+/home/builder/husky-uboot-targeted-build-20261209T070546Z/source/include/configs/mx7dsabresd.h:85:#define CFG_SYS_INIT_RAM_SIZE	IRAM_SIZE
+/home/builder/husky-uboot-targeted-build-20261209T070546Z/source/include/configs/mx6cuboxi.h:82:#define CFG_SYS_INIT_RAM_ADDR       IRAM_BASE_ADDR
+/home/builder/husky-uboot-targeted-build-20261209T070546Z/source/include/configs/mx6cuboxi.h:83:#define CFG_SYS_INIT_RAM_SIZE       IRAM_SIZE
+/home/builder/husky-uboot-targeted-build-20261209T070546Z/source/include/configs/amcore.h:33:#define CFG_SYS_INIT_RAM_ADDR	0x20000000
+/home/builder/husky-uboot-targeted-build-20261209T070546Z/source/include/configs/amcore.h:35:#define CFG_SYS_INIT_RAM_SIZE	0x1000
+/home/builder/husky-uboot-targeted-build-20261209T070546Z/source/include/configs/mx7ulp_com.h:47:#define CFG_SYS_INIT_RAM_ADDR	IRAM_BASE_ADDR
+/home/builder/husky-uboot-targeted-build-20261209T070546Z/source/include/configs/mx7ulp_com.h:48:#define CFG_SYS_INIT_RAM_SIZE	SZ_256K
+/home/builder/husky-uboot-targeted-build-20261209T070546Z/source/include/configs/tegra-common.h:42:#define CFG_SYS_INIT_RAM_ADDR	CFG_STACKBASE
+/home/builder/husky-uboot-targeted-build-20261209T070546Z/source/include/configs/tegra-common.h:43:#define CFG_SYS_INIT_RAM_SIZE	CONFIG_SYS_MALLOC_LEN
+/home/builder/husky-uboot-targeted-build-20261209T070546Z/source/include/configs/imx91_evk.h:12:#define CFG_SYS_INIT_RAM_ADDR	0x80000000
+/home/builder/husky-uboot-targeted-build-20261209T070546Z/source/include/configs/imx91_evk.h:13:#define CFG_SYS_INIT_RAM_SIZE	0x200000
+/home/builder/husky-uboot-targeted-build-20261209T070546Z/source/include/configs/imx6ulz_smm_m2.h:65:#define CFG_SYS_INIT_RAM_ADDR	IRAM_BASE_ADDR
+/home/builder/husky-uboot-targeted-build-20261209T070546Z/source/include/configs/imx6ulz_smm_m2.h:66:#define CFG_SYS_INIT_RAM_SIZE	IRAM_SIZE
+/home/builder/husky-uboot-targeted-build-20261209T070546Z/source/include/configs/kontron-sl-mx8mm.h:22:#define CFG_SYS_INIT_RAM_ADDR	0x40000000
+/home/builder/husky-uboot-targeted-build-20261209T070546Z/source/include/configs/kontron-sl-mx8mm.h:23:#define CFG_SYS_INIT_RAM_SIZE	0x200000
+/home/builder/husky-uboot-targeted-build-20261209T070546Z/source/include/configs/phycore_imx8mm.h:25:#define CFG_SYS_INIT_RAM_ADDR	0x40000000
+/home/builder/husky-uboot-targeted-build-20261209T070546Z/source/include/configs/phycore_imx8mm.h:26:#define CFG_SYS_INIT_RAM_SIZE	SZ_512K
+/home/builder/husky-uboot-targeted-build-20261209T070546Z/source/include/configs/imx8mq_evk.h:31:#define CFG_SYS_INIT_RAM_ADDR        0x40000000
+/home/builder/husky-uboot-targeted-build-20261209T070546Z/source/include/configs/imx8mq_evk.h:32:#define CFG_SYS_INIT_RAM_SIZE        0x80000
+/home/builder/husky-uboot-targeted-build-20261209T070546Z/source/include/configs/vining_2000.h:27:#define CFG_SYS_INIT_RAM_ADDR	IRAM_BASE_ADDR
+/home/builder/husky-uboot-targeted-build-20261209T070546Z/source/include/configs/vining_2000.h:28:#define CFG_SYS_INIT_RAM_SIZE	IRAM_SIZE
+/home/builder/husky-uboot-targeted-build-20261209T070546Z/source/include/configs/imx8mm_icore_mx8mm.h:41:#define CFG_SYS_INIT_RAM_ADDR        0x40000000
+/home/builder/husky-uboot-targeted-build-20261209T070546Z/source/include/configs/imx8mm_icore_mx8mm.h:42:#define CFG_SYS_INIT_RAM_SIZE        SZ_2M
+/home/builder/husky-uboot-targeted-build-20261209T070546Z/source/include/configs/tqma6ul.h:42:#define CFG_SYS_INIT_RAM_ADDR		IRAM_BASE_ADDR
+/home/builder/husky-uboot-targeted-build-20261209T070546Z/source/include/configs/tqma6ul.h:43:#define CFG_SYS_INIT_RAM_SIZE		IRAM_SIZE
+/home/builder/husky-uboot-targeted-build-20261209T070546Z/source/include/configs/imx8mn_bsh_smm_s2_common.h:26:#define CFG_SYS_INIT_RAM_ADDR	0x40000000
+/home/builder/husky-uboot-targeted-build-20261209T070546Z/source/include/configs/imx8mn_bsh_smm_s2_common.h:27:#define CFG_SYS_INIT_RAM_SIZE	SZ_512K
+/home/builder/husky-uboot-targeted-build-20261209T070546Z/source/include/configs/imx93_qsb.h:12:#define CFG_SYS_INIT_RAM_ADDR	0x80000000
+/home/builder/husky-uboot-targeted-build-20261209T070546Z/source/include/configs/imx93_qsb.h:13:#define CFG_SYS_INIT_RAM_SIZE	0x200000
+/home/builder/husky-uboot-targeted-build-20261209T070546Z/source/include/configs/imx8mq_cm.h:48:#define CFG_SYS_INIT_RAM_ADDR        0x40000000
+/home/builder/husky-uboot-targeted-build-20261209T070546Z/source/include/configs/imx8mq_cm.h:49:#define CFG_SYS_INIT_RAM_SIZE        0x80000
+/home/builder/husky-uboot-targeted-build-20261209T070546Z/source/include/configs/tbs2910.h:18:#define CFG_SYS_INIT_RAM_ADDR	IRAM_BASE_ADDR
+/home/builder/husky-uboot-targeted-build-20261209T070546Z/source/include/configs/tbs2910.h:19:#define CFG_SYS_INIT_RAM_SIZE	IRAM_SIZE
+/home/builder/husky-uboot-targeted-build-20261209T070546Z/source/include/configs/M53017EVB.h:60:#define CFG_SYS_INIT_RAM_ADDR	0x80000000
+/home/builder/husky-uboot-targeted-build-20261209T070546Z/source/include/configs/M53017EVB.h:61:#define CFG_SYS_INIT_RAM_SIZE		0x20000	/* Size of used area in internal SRAM */
+/home/builder/husky-uboot-targeted-build-20261209T070546Z/source/include/configs/imx94_evk.h:13:#define CFG_SYS_INIT_RAM_ADDR	0x90000000
+/home/builder/husky-uboot-targeted-build-20261209T070546Z/source/include/configs/imx94_evk.h:14:#define CFG_SYS_INIT_RAM_SIZE	0x200000
+/home/builder/husky-uboot-targeted-build-20261209T070546Z/source/include/configs/ge_b1x5v2.h:30:#define CFG_SYS_INIT_RAM_ADDR       IRAM_BASE_ADDR
+/home/builder/husky-uboot-targeted-build-20261209T070546Z/source/include/configs/ge_b1x5v2.h:31:#define CFG_SYS_INIT_RAM_SIZE       IRAM_SIZE
+/home/builder/husky-uboot-targeted-build-20261209T070546Z/source/include/configs/mx6sxsabreauto.h:81:#define CFG_SYS_INIT_RAM_ADDR	IRAM_BASE_ADDR
+/home/builder/husky-uboot-targeted-build-20261209T070546Z/source/include/configs/mx6sxsabreauto.h:82:#define CFG_SYS_INIT_RAM_SIZE	IRAM_SIZE
+/home/builder/husky-uboot-targeted-build-20261209T070546Z/source/include/configs/apalis_imx6.h:87:#define CFG_SYS_INIT_RAM_ADDR	IRAM_BASE_ADDR
+/home/builder/husky-uboot-targeted-build-20261209T070546Z/source/include/configs/apalis_imx6.h:88:#define CFG_SYS_INIT_RAM_SIZE	IRAM_SIZE
+/home/builder/husky-uboot-targeted-build-20261209T070546Z/source/include/configs/udoo.h:52:#define CFG_SYS_INIT_RAM_ADDR	IRAM_BASE_ADDR
+/home/builder/husky-uboot-targeted-build-20261209T070546Z/source/include/configs/udoo.h:53:#define CFG_SYS_INIT_RAM_SIZE	IRAM_SIZE
+/home/builder/husky-uboot-targeted-build-20261209T070546Z/source/include/configs/imx7-cm.h:73:#define CFG_SYS_INIT_RAM_ADDR	IRAM_BASE_ADDR
+/home/builder/husky-uboot-targeted-build-20261209T070546Z/source/include/configs/imx7-cm.h:74:#define CFG_SYS_INIT_RAM_SIZE	IRAM_SIZE
+/home/builder/husky-uboot-targeted-build-20261209T070546Z/source/include/configs/mx53cx9020.h:60:#define CFG_SYS_INIT_RAM_ADDR	(IRAM_BASE_ADDR)
+/home/builder/husky-uboot-targeted-build-20261209T070546Z/source/include/configs/mx53cx9020.h:61:#define CFG_SYS_INIT_RAM_SIZE	(IRAM_SIZE)
+/home/builder/husky-uboot-targeted-build-20261209T070546Z/source/include/configs/pcm058.h:19:#define CFG_SYS_INIT_RAM_ADDR       IRAM_BASE_ADDR
+/home/builder/husky-uboot-targeted-build-20261209T070546Z/source/include/configs/pcm058.h:20:#define CFG_SYS_INIT_RAM_SIZE       IRAM_SIZE
+/home/builder/husky-uboot-targeted-build-20261209T070546Z/source/include/configs/T4240RDB.h:65:#define CFG_SYS_INIT_RAM_ADDR	0xfdd00000	/* Initial L1 address */
+/home/builder/husky-uboot-targeted-build-20261209T070546Z/source/include/configs/T4240RDB.h:72:#define CFG_SYS_INIT_RAM_SIZE		0x00004000
+/home/builder/husky-uboot-targeted-build-20261209T070546Z/source/include/configs/usbarmory.h:58:#define CFG_SYS_INIT_RAM_ADDR	IRAM_BASE_ADDR
+/home/builder/husky-uboot-targeted-build-20261209T070546Z/source/include/configs/usbarmory.h:59:#define CFG_SYS_INIT_RAM_SIZE	IRAM_SIZE
+/home/builder/husky-uboot-targeted-build-20261209T070546Z/source/include/configs/smegw01.h:29:#define CFG_SYS_INIT_RAM_ADDR	IRAM_BASE_ADDR
+/home/builder/husky-uboot-targeted-build-20261209T070546Z/source/include/configs/smegw01.h:30:#define CFG_SYS_INIT_RAM_SIZE	IRAM_SIZE
+/home/builder/husky-uboot-targeted-build-20261209T070546Z/source/include/configs/pico-imx6.h:90:#define CFG_SYS_INIT_RAM_ADDR	IRAM_BASE_ADDR
+/home/builder/husky-uboot-targeted-build-20261209T070546Z/source/include/configs/pico-imx6.h:91:#define CFG_SYS_INIT_RAM_SIZE	IRAM_SIZE
+/home/builder/husky-uboot-targeted-build-20261209T070546Z/source/include/configs/imx8mm_phg.h:34:#define CFG_SYS_INIT_RAM_ADDR		0x40000000
+/home/builder/husky-uboot-targeted-build-20261209T070546Z/source/include/configs/imx8mm_phg.h:35:#define CFG_SYS_INIT_RAM_SIZE		0x200000
+/home/builder/husky-uboot-targeted-build-20261209T070546Z/source/include/configs/T102xRDB.h:268:#define CFG_SYS_INIT_RAM_ADDR	0xfdd00000	/* Initial L1 address */
+/home/builder/husky-uboot-targeted-build-20261209T070546Z/source/include/configs/T102xRDB.h:281:#define CFG_SYS_INIT_RAM_SIZE		0x00004000
+/home/builder/husky-uboot-targeted-build-20261209T070546Z/source/include/configs/imx8mn_venice.h:25:#define CFG_SYS_INIT_RAM_ADDR        0x40000000
+/home/builder/husky-uboot-targeted-build-20261209T070546Z/source/include/configs/imx8mn_venice.h:26:#define CFG_SYS_INIT_RAM_SIZE        SZ_2M
+/home/builder/husky-uboot-targeted-build-20261209T070546Z/source/include/configs/kontron-sl-mx6ul.h:19:#define CFG_SYS_INIT_RAM_ADDR	IRAM_BASE_ADDR
+/home/builder/husky-uboot-targeted-build-20261209T070546Z/source/include/configs/kontron-sl-mx6ul.h:20:#define CFG_SYS_INIT_RAM_SIZE	IRAM_SIZE
+/home/builder/husky-uboot-targeted-build-20261209T070546Z/source/include/configs/taurus.h:52:#define CFG_SYS_INIT_RAM_SIZE	0x1000
+/home/builder/husky-uboot-targeted-build-20261209T070546Z/source/include/configs/taurus.h:53:#define CFG_SYS_INIT_RAM_ADDR	ATMEL_BASE_SRAM1
+/home/builder/husky-uboot-targeted-build-20261209T070546Z/source/include/configs/imx8mq_phanbell.h:85:#define CFG_SYS_INIT_RAM_ADDR        0x40000000
+/home/builder/husky-uboot-targeted-build-20261209T070546Z/source/include/configs/imx8mq_phanbell.h:86:#define CFG_SYS_INIT_RAM_SIZE        0x80000
+/home/builder/husky-uboot-targeted-build-20261209T070546Z/source/include/configs/socrates.h:78:#define CFG_SYS_INIT_RAM_ADDR	0xe4010000	/* Initial RAM address	*/
+/home/builder/husky-uboot-targeted-build-20261209T070546Z/source/include/configs/socrates.h:79:#define CFG_SYS_INIT_RAM_SIZE	0x4000		/* Size used area in RAM*/
+/home/builder/husky-uboot-targeted-build-20261209T070546Z/source/include/configs/p1_p2_rdb_pc.h:234:#define CFG_SYS_INIT_RAM_ADDR	0xffd00000 /* stack in RAM */
+/home/builder/husky-uboot-targeted-build-20261209T070546Z/source/include/configs/p1_p2_rdb_pc.h:249:#define CFG_SYS_INIT_RAM_SIZE	0x00004000
+/home/builder/husky-uboot-targeted-build-20261209T070546Z/source/include/configs/M5329EVB.h:54:#define CFG_SYS_INIT_RAM_ADDR	0x80000000
+/home/builder/husky-uboot-targeted-build-20261209T070546Z/source/include/configs/M5329EVB.h:55:#define CFG_SYS_INIT_RAM_SIZE	0x8000	/* Size of used area in internal SRAM */
+/home/builder/husky-uboot-targeted-build-20261209T070546Z/source/include/configs/socfpga_soc64_common.h:45:#define CFG_SYS_INIT_RAM_ADDR	0x0
+/home/builder/husky-uboot-targeted-build-20261209T070546Z/source/include/configs/socfpga_soc64_common.h:46:#define CFG_SYS_INIT_RAM_SIZE	0x80000
+/home/builder/husky-uboot-targeted-build-20261209T070546Z/source/include/configs/socfpga_soc64_common.h:48:#define CFG_SYS_INIT_RAM_ADDR	0xFFE00000
+/home/builder/husky-uboot-targeted-build-20261209T070546Z/source/include/configs/socfpga_soc64_common.h:49:#define CFG_SYS_INIT_RAM_SIZE	0x40000
+/home/builder/husky-uboot-targeted-build-20261209T070546Z/source/include/configs/T104xRDB.h:226:#define CFG_SYS_INIT_RAM_ADDR	0xfdd00000	/* Initial L1 address */
+/home/builder/husky-uboot-targeted-build-20261209T070546Z/source/include/configs/T104xRDB.h:233:#define CFG_SYS_INIT_RAM_SIZE		0x00004000
+/home/builder/husky-uboot-targeted-build-20261209T070546Z/source/include/configs/toradex-smarc-imx8mp.h:18:#define CFG_SYS_INIT_RAM_ADDR	0x40000000
+/home/builder/husky-uboot-targeted-build-20261209T070546Z/source/include/configs/toradex-smarc-imx8mp.h:19:#define CFG_SYS_INIT_RAM_SIZE	SZ_512K
+/home/builder/husky-uboot-targeted-build-20261209T070546Z/source/include/configs/imx8mp_icore_mx8mp.h:46:#define CFG_SYS_INIT_RAM_ADDR	0x40000000
+/home/builder/husky-uboot-targeted-build-20261209T070546Z/source/include/configs/imx8mp_icore_mx8mp.h:47:#define CFG_SYS_INIT_RAM_SIZE	0x80000
+/home/builder/husky-uboot-targeted-build-20261209T070546Z/source/include/configs/stmark2.h:48:#define CFG_SYS_INIT_RAM_ADDR	0x80000000
+/home/builder/husky-uboot-targeted-build-20261209T070546Z/source/include/configs/stmark2.h:50:#define CFG_SYS_INIT_RAM_SIZE	0x10000
+/home/builder/husky-uboot-targeted-build-20261209T070546Z/source/include/configs/mx6sllevk.h:85:#define CFG_SYS_INIT_RAM_ADDR	IRAM_BASE_ADDR
+/home/builder/husky-uboot-targeted-build-20261209T070546Z/source/include/configs/mx6sllevk.h:86:#define CFG_SYS_INIT_RAM_SIZE	IRAM_SIZE
+/home/builder/husky-uboot-targeted-build-20261209T070546Z/source/include/configs/hikey960.h:21:#define CFG_SYS_INIT_RAM_SIZE	0x1000
+/home/builder/husky-uboot-targeted-build-20261209T070546Z/source/include/configs/liteboard.h:90:#define CFG_SYS_INIT_RAM_ADDR	IRAM_BASE_ADDR
+/home/builder/husky-uboot-targeted-build-20261209T070546Z/source/include/configs/liteboard.h:91:#define CFG_SYS_INIT_RAM_SIZE	IRAM_SIZE
+
+===== INIT RAM REFERENCES IN ARM AND HUSKY SOURCES =====
+/home/builder/husky-uboot-targeted-build-20261209T070546Z/source/arch/arm/mach-socfpga/spl_a10.c:44:#define BOOTROM_SHARED_MEM_ADDR		(CFG_SYS_INIT_RAM_ADDR + \
+/home/builder/husky-uboot-targeted-build-20261209T070546Z/source/arch/arm/mach-socfpga/misc.c:333:		set_section_dcache(CFG_SYS_INIT_RAM_ADDR >> MMU_SECTION_SHIFT,
+/home/builder/husky-uboot-targeted-build-20261209T070546Z/source/arch/arm/mach-imx/imx9/scmi/soc.c:656:	 * memory to cover u-boot, early malloc and stack (CFG_SYS_INIT_RAM_ADDR).
+/home/builder/husky-uboot-targeted-build-20261209T070546Z/source/include/system-constants.h:20:	(CFG_SYS_INIT_RAM_ADDR + CFG_SYS_INIT_RAM_SIZE - GENERATED_GBL_DATA_SIZE)
+
+===== CRT0 ASSEMBLY SOURCE =====
+    60	 *    at this point regarding memory, so call c_runtime_cpu_setup.
+    61	 *
+    62	 * 7. Branch to board_init_r().
+    63	 *
+    64	 * For more information see 'Board Initialisation Flow in README.
+    65	 */
+    66
+    67	ENTRY(_main)
+    68
+    69	/*
+    70	 * Set up initial C runtime environment and call board_init_f(0).
+    71	 */
+    72	#if CONFIG_IS_ENABLED(HAVE_INIT_STACK)
+    73		ldr	x0, =CONFIG_VAL(STACK)
+    74	#elif defined(CONFIG_INIT_SP_RELATIVE)
+    75	#if CONFIG_POSITION_INDEPENDENT
+    76		adrp	x0, __bss_start     /* x0 <- Runtime &__bss_start */
+    77		add	x0, x0, #:lo12:__bss_start
+    78	#else
+    79		adr	x0, __bss_start
+    80	#endif
+    81		add	x0, x0, #CONFIG_SYS_INIT_SP_BSS_OFFSET
+    82	#else
+    83		ldr	x0, =(SYS_INIT_SP_ADDR)
+    84	#endif
+    85		bic	sp, x0, #0xf	/* 16-byte alignment for ABI compliance */
+    86		mov	x0, sp
+    87		bl	board_init_f_alloc_reserve
+    88		mov	sp, x0
+    89		/* set up gd here, outside any C code */
+    90		mov	x18, x0
+    91		bl	board_init_f_init_reserve
+    92
+    93	#if defined(CONFIG_DEBUG_UART) && CONFIG_IS_ENABLED(SERIAL)
+    94		bl	debug_uart_init
+    95	#endif
+    96
+    97		mov	x0, #0
+    98		bl	board_init_f
+    99
+   100	#if !defined(CONFIG_XPL_BUILD)
+   101	/*
+   102	 * Set up intermediate environment (new sp and gd) and call
+   103	 * relocate_code(addr_moni). Trick here is that we'll return
+   104	 * 'here' but relocated.
+   105	 */
+
+===== SYSTEM CONSTANTS HEADER =====
+     1	/* SPDX-License-Identifier: GPL-2.0+ */
+     2
+     3	#ifndef __SYSTEM_CONSTANTS_H__
+     4	#define __SYSTEM_CONSTANTS_H__
+     5
+     6	#include <config.h>
+     7
+     8	/*
+     9	 * The most common case for our initial stack pointer address is to
+    10	 * say that we have defined a static intiial ram address location and
+    11	 * size and from that we subtract the generated global data size.
+    12	 */
+    13	#ifdef CONFIG_HAS_CUSTOM_SYS_INIT_SP_ADDR
+    14	#define SYS_INIT_SP_ADDR	CONFIG_CUSTOM_SYS_INIT_SP_ADDR
+    15	#else
+    16	#ifdef CONFIG_MIPS
+    17	#define SYS_INIT_SP_ADDR	(CFG_SYS_SDRAM_BASE + CFG_SYS_INIT_SP_OFFSET)
+    18	#else
+    19	#define SYS_INIT_SP_ADDR	\
+    20		(CFG_SYS_INIT_RAM_ADDR + CFG_SYS_INIT_RAM_SIZE - GENERATED_GBL_DATA_SIZE)
+    21	#endif
+    22	#endif
+    23
+    24	/*
+    25	 * Typically, we have the SPL malloc pool at the end of the BSS area.
+    26	 */
+    27	#ifdef CONFIG_SPL_HAS_CUSTOM_MALLOC_START
+    28	#define SPL_SYS_MALLOC_START		CONFIG_SPL_CUSTOM_SYS_MALLOC_ADDR
+    29	#elif defined(CONFIG_SPL_BSS_START_ADDR)
+    30	#define SPL_SYS_MALLOC_START		(CONFIG_SPL_BSS_START_ADDR + \
+    31						 CONFIG_SPL_BSS_MAX_SIZE)
+    32	#else
+    33	/* feature not enabled: this value avoids compiler errors but is not used */
+    34	#define SPL_SYS_MALLOC_START	0
+    35	#endif
+    36	#define SPL_SYS_MALLOC_SIZE	\
+    37		IF_ENABLED_INT(CONFIG_SPL_SYS_MALLOC, CONFIG_SPL_SYS_MALLOC_SIZE)
+    38
+    39	/* deal with an optional value */
+    40	#if IS_ENABLED(CONFIG_SPL_OS_BOOT_ARGS)
+    41	#define SPL_PAYLOAD_ARGS_ADDR	CONFIG_SPL_PAYLOAD_ARGS_ADDR
+    42	#else
+    43	#define SPL_PAYLOAD_ARGS_ADDR	0
+    44	#endif
+    45
+    46	/* Number of pages per block */
+    47	#define SYS_NAND_BLOCK_PAGES \
+    48		(CONFIG_SYS_NAND_BLOCK_SIZE / CONFIG_SYS_NAND_PAGE_SIZE)
+    49
+    50	#endif
+
+===== BUILD OUTPUT MACRO REFERENCES =====
+
+===== CRT0 BUILD COMMAND ARTIFACTS =====
+/home/builder/husky-uboot-build-20261209T081041Z/arch/arm/lib/.image.o.cmd
+/home/builder/husky-uboot-build-20261209T081041Z/arch/arm/lib/.crt0_64.o.d
+/home/builder/husky-uboot-build-20261209T081041Z/arch/arm/lib/.lib.a.cmd
+/home/builder/husky-uboot-build-20261209T081041Z/arch/arm/lib/.bootm.o.cmd
+/home/builder/husky-uboot-build-20261209T081041Z/arch/arm/lib/.asm-offsets.s.cmd
+
+===== SOURCE TREE GENERATED FILE TIMESTAMPS =====
+2026-12-07 09:50:55.000000000 -0500 114 /home/builder/husky-uboot-targeted-build-20261209T070546Z/source/include/asm-offsets.h
+b2150b2d3cbc6a6b821ba6353c3c293fd766f90e432638506de6c618ad843218  /home/builder/husky-uboot-targeted-build-20261209T070546Z/source/include/asm-offsets.h
+
+===== FAILED BUILD ERROR CONTEXT =====
+255-  HOSTLD  tools/fdtgrep
+256-  HOSTLD  tools/gen_ethaddr_crc
+257-  HOSTLD  tools/preload_check_sign
+258-  HOSTLD  tools/proftool
+259-  AR      arch/arm/cpu/built-in.a
+260-  AS      arch/arm/cpu/armv8/start.o
+261-  AR      arch/arm/lib/lib.a
+262-  CC      arch/arm/lib/image.o
+263-  CC      arch/arm/cpu/armv8/cpu.o
+264-  CC      arch/arm/lib/bootm.o
+265-  CC      arch/arm/cpu/armv8/generic_timer.o
+266-  CC      arch/arm/cpu/armv8/cache_v8.o
+267:  AS      arch/arm/lib/crt0_64.o
+268-Assembler messages:
+269:/home/builder/husky-uboot-targeted-build-20261209T070546Z/source/arch/arm/lib/crt0_64.S:83: Error: constant expression expected at operand 2 -- `ldr x0,=((CFG_SYS_INIT_RAM_ADDR+CFG_SYS_INIT_RAM_SIZE-400))'
+270:make[2]: *** [/home/builder/husky-uboot-targeted-build-20261209T070546Z/source/scripts/Makefile.build:345: arch/arm/lib/crt0_64.o] Error 1
+271-make[1]: *** [/home/builder/husky-uboot-targeted-build-20261209T070546Z/source/Makefile:2214: arch/arm/lib] Error 2
+272-make[1]: *** Waiting for unfinished jobs....
+273-  AS      arch/arm/cpu/armv8/cache.o
+274-  AS      arch/arm/cpu/armv8/exceptions.o
+275-  CC      arch/arm/cpu/armv8/exception_level.o
+276-  AS      arch/arm/cpu/armv8/tlb.o
+277-  AS      arch/arm/cpu/armv8/transition.o
+278-  CC      arch/arm/cpu/armv8/fwcall.o
+279-  CC      arch/arm/cpu/armv8/cpu-dt.o
+280-  AS      arch/arm/cpu/armv8/smccc-call.o
+281-  AR      arch/arm/cpu/armv8/built-in.a
+282-make: *** [Makefile:179: __sub-make] Error 2
+
+===== FINAL =====
+READ_ONLY=YES
+BUILD=NOT_RUN
+SOURCE_EDITS=NONE
+DEVICE_ACCESS=NONE
+REPORT=/home/builder/husky-init-ram-macro-audit-20261209T082206Z.txt
+e1d3466b7263e7bdee305318c67e5788b72b00595b4aa988bb00c0afc6810401  /home/builder/husky-init-ram-macro-audit-20261209T082206Z.txt
