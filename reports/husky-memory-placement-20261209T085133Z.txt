@@ -1,0 +1,1443 @@
+HUSKY U-BOOT EARLY MEMORY PLACEMENT AUDIT
+UTC_START=20261209T085133Z
+SOURCE=/home/builder/husky-uboot-targeted-build-20261209T070546Z/source
+BUILD=/home/builder/husky-uboot-build-20261209T081041Z
+MODE=READ_ONLY
+SCOPE=load addresses, linker layout, DRAM, reservations, handoff evidence
+NO_SOURCE_EDITS=YES
+NO_BUILD=YES
+NO_DEVICE_ACCESS=YES
+NO_FLASH_OR_REBOOT=YES
+
+===== INPUT VALIDATION =====
+PRESENT=/home/builder/husky-uboot-targeted-build-20261209T070546Z/source
+PRESENT=/home/builder/husky-uboot-build-20261209T081041Z/.config
+PRESENT=/home/builder/husky-uboot-build-20261209T081041Z
+
+===== SOURCE IDENTITY =====
+fatal: ambiguous argument 'HEAD': unknown revision or path not in the working tree.
+Use '--' to separate paths from revisions, like this:
+'git <command> [<revision>...] -- [<file>...]'
+HEAD
+SOURCE_HAS_NO_GIT_HEAD
+/home/builder/husky-uboot-targeted-build-20261209T070546Z/source/Kconfig
+/home/builder/husky-uboot-targeted-build-20261209T070546Z/source/Makefile
+/home/builder/husky-uboot-targeted-build-20261209T070546Z/source/api/Kconfig
+/home/builder/husky-uboot-targeted-build-20261209T070546Z/source/api/Makefile
+/home/builder/husky-uboot-targeted-build-20261209T070546Z/source/arch/Kconfig
+/home/builder/husky-uboot-targeted-build-20261209T070546Z/source/boot/Kconfig
+/home/builder/husky-uboot-targeted-build-20261209T070546Z/source/boot/Makefile
+/home/builder/husky-uboot-targeted-build-20261209T070546Z/source/cmd/Kconfig
+/home/builder/husky-uboot-targeted-build-20261209T070546Z/source/cmd/Makefile
+/home/builder/husky-uboot-targeted-build-20261209T070546Z/source/common/Kconfig
+/home/builder/husky-uboot-targeted-build-20261209T070546Z/source/common/Makefile
+/home/builder/husky-uboot-targeted-build-20261209T070546Z/source/disk/Kconfig
+/home/builder/husky-uboot-targeted-build-20261209T070546Z/source/disk/Makefile
+/home/builder/husky-uboot-targeted-build-20261209T070546Z/source/doc/Makefile
+/home/builder/husky-uboot-targeted-build-20261209T070546Z/source/drivers/Kconfig
+/home/builder/husky-uboot-targeted-build-20261209T070546Z/source/drivers/Makefile
+/home/builder/husky-uboot-targeted-build-20261209T070546Z/source/dts/Kconfig
+/home/builder/husky-uboot-targeted-build-20261209T070546Z/source/dts/Makefile
+/home/builder/husky-uboot-targeted-build-20261209T070546Z/source/env/Kconfig
+/home/builder/husky-uboot-targeted-build-20261209T070546Z/source/env/Makefile
+/home/builder/husky-uboot-targeted-build-20261209T070546Z/source/examples/Makefile
+/home/builder/husky-uboot-targeted-build-20261209T070546Z/source/fs/Kconfig
+/home/builder/husky-uboot-targeted-build-20261209T070546Z/source/fs/Makefile
+/home/builder/husky-uboot-targeted-build-20261209T070546Z/source/lib/Kconfig
+/home/builder/husky-uboot-targeted-build-20261209T070546Z/source/lib/Makefile
+/home/builder/husky-uboot-targeted-build-20261209T070546Z/source/net/Kconfig
+/home/builder/husky-uboot-targeted-build-20261209T070546Z/source/net/Makefile
+/home/builder/husky-uboot-targeted-build-20261209T070546Z/source/post/Makefile
+/home/builder/husky-uboot-targeted-build-20261209T070546Z/source/scripts/Makefile
+/home/builder/husky-uboot-targeted-build-20261209T070546Z/source/test/Kconfig
+/home/builder/husky-uboot-targeted-build-20261209T070546Z/source/test/Makefile
+/home/builder/husky-uboot-targeted-build-20261209T070546Z/source/tools/Kconfig
+/home/builder/husky-uboot-targeted-build-20261209T070546Z/source/tools/Makefile
+
+===== CONFIGURED ADDRESS AND MEMORY SYMBOLS =====
+47:CONFIG_ARM64=y
+141:CONFIG_TARGET_HUSKY=y
+184:CONFIG_TEXT_BASE=0x80200000
+188:CONFIG_NR_DRAM_BANKS=2
+189:# CONFIG_HAS_CUSTOM_SYS_INIT_SP_ADDR is not set
+198:CONFIG_SYS_LOAD_ADDR=0x80080000
+/home/builder/husky-uboot-targeted-build-20261209T070546Z/source/include/configs/husky.h:33:#define CFG_SYS_SDRAM_BASE       HUSKY_DRAM_BASE
+/home/builder/husky-uboot-targeted-build-20261209T070546Z/source/include/configs/husky.h:35:/* U-Boot link address is configured by CONFIG_TEXT_BASE. */
+/home/builder/husky-uboot-targeted-build-20261209T070546Z/source/configs/husky_defconfig:11:CONFIG_TEXT_BASE=0x80200000
+/home/builder/husky-uboot-targeted-build-20261209T070546Z/source/configs/husky_defconfig:12:CONFIG_SYS_LOAD_ADDR=0x80080000
+/home/builder/husky-uboot-targeted-build-20261209T070546Z/source/include/system-constants.h:13:#ifdef CONFIG_HAS_CUSTOM_SYS_INIT_SP_ADDR
+/home/builder/husky-uboot-targeted-build-20261209T070546Z/source/include/system-constants.h:14:#define SYS_INIT_SP_ADDR	CONFIG_CUSTOM_SYS_INIT_SP_ADDR
+/home/builder/husky-uboot-targeted-build-20261209T070546Z/source/include/system-constants.h:17:#define SYS_INIT_SP_ADDR	(CFG_SYS_SDRAM_BASE + CFG_SYS_INIT_SP_OFFSET)
+/home/builder/husky-uboot-targeted-build-20261209T070546Z/source/include/system-constants.h:19:#define SYS_INIT_SP_ADDR	\
+/home/builder/husky-uboot-targeted-build-20261209T070546Z/source/include/system-constants.h:20:	(CFG_SYS_INIT_RAM_ADDR + CFG_SYS_INIT_RAM_SIZE - GENERATED_GBL_DATA_SIZE)
+/home/builder/husky-uboot-targeted-build-20261209T070546Z/source/arch/arm/mach-mediatek/mt7623/init.c:23:	if (((size_t)preloader_param >= CFG_SYS_SDRAM_BASE) &&
+/home/builder/husky-uboot-targeted-build-20261209T070546Z/source/arch/arm/mach-mediatek/mt7623/init.c:33:		gd->ram_size = get_ram_size((long *)CFG_SYS_SDRAM_BASE,
+/home/builder/husky-uboot-targeted-build-20261209T070546Z/source/arch/arm/include/asm/arch-mxs/sys_proto.h:88:#define MXS_SPL_DATA ((struct mxs_spl_data *)(CONFIG_TEXT_BASE - 0x200))
+/home/builder/husky-uboot-targeted-build-20261209T070546Z/source/arch/arm/include/asm/arch-imx9/imx-regs.h:86:#define IMG_CONTAINER_BASE             CFG_SYS_SDRAM_BASE
+/home/builder/husky-uboot-targeted-build-20261209T070546Z/source/arch/arm/include/asm/emif.h:586:	(CFG_SYS_SDRAM_BASE << EMIF_SYS_ADDR_SHIFT))
+/home/builder/husky-uboot-targeted-build-20261209T070546Z/source/arch/arm/include/asm/arch-sunxi/boot0.h:66:	.word   CONFIG_TEXT_BASE
+/home/builder/husky-uboot-targeted-build-20261209T070546Z/source/arch/arm/mach-socfpga/board.c:57:	gd->bd->bi_boot_params = CFG_SYS_SDRAM_BASE + 0x100;
+/home/builder/husky-uboot-targeted-build-20261209T070546Z/source/arch/arm/mach-socfpga/spl_a10.c:44:#define BOOTROM_SHARED_MEM_ADDR		(CFG_SYS_INIT_RAM_ADDR + \
+/home/builder/husky-uboot-targeted-build-20261209T070546Z/source/arch/arm/mach-socfpga/misc.c:333:		set_section_dcache(CFG_SYS_INIT_RAM_ADDR >> MMU_SECTION_SHIFT,
+/home/builder/husky-uboot-targeted-build-20261209T070546Z/source/arch/arm/mach-k3/r5/sysfw-loader.c:92:		return (struct legacy_img_hdr *)(CONFIG_TEXT_BASE + offset);
+/home/builder/husky-uboot-targeted-build-20261209T070546Z/source/arch/arm/mach-k3/r5/r5_mpu.c:27:	{CFG_SYS_SDRAM_BASE, REGION_2, XN_DIS, PRIV_RW_USR_RW,
+/home/builder/husky-uboot-targeted-build-20261209T070546Z/source/arch/arm/mach-k3/arm64/arm64-mmu.c:49:		.virt = CFG_SYS_SDRAM_BASE,
+/home/builder/husky-uboot-targeted-build-20261209T070546Z/source/arch/arm/mach-k3/arm64/arm64-mmu.c:50:		.phys = CFG_SYS_SDRAM_BASE,
+/home/builder/husky-uboot-targeted-build-20261209T070546Z/source/arch/arm/mach-k3/common.c:320:	if (CONFIG_K3_ATF_LOAD_ADDR >= CFG_SYS_SDRAM_BASE) {
+/home/builder/husky-uboot-targeted-build-20261209T070546Z/source/arch/arm/mach-k3/common.c:327:	if (CONFIG_K3_OPTEE_LOAD_ADDR >= CFG_SYS_SDRAM_BASE) {
+/home/builder/husky-uboot-targeted-build-20261209T070546Z/source/arch/arm/mach-k3/common.c:456:	gd->ram_top = CFG_SYS_SDRAM_BASE;
+/home/builder/husky-uboot-targeted-build-20261209T070546Z/source/arch/arm/mach-davinci/misc.c:29:			(void *)CFG_SYS_SDRAM_BASE,
+/home/builder/husky-uboot-targeted-build-20261209T070546Z/source/arch/arm/mach-davinci/misc.c:36:	gd->dram[0].start = CFG_SYS_SDRAM_BASE;
+/home/builder/husky-uboot-targeted-build-20261209T070546Z/source/arch/arm/lib/crt0_64.S:83:	ldr	x0, =(SYS_INIT_SP_ADDR)
+/home/builder/husky-uboot-targeted-build-20261209T070546Z/source/arch/arm/lib/vectors_m.S:39:	.long	SYS_INIT_SP_ADDR		@ 0 - Reset stack pointer
+/home/builder/husky-uboot-targeted-build-20261209T070546Z/source/arch/arm/lib/relocate_64.S:40:	 * CONFIG_TEXT_BASE, which is stored in _TEXT_BASE, as a non-
+/home/builder/husky-uboot-targeted-build-20261209T070546Z/source/arch/arm/lib/crt0.S:106:	ldr	r0, =(SYS_INIT_SP_ADDR)
+/home/builder/husky-uboot-targeted-build-20261209T070546Z/source/arch/arm/lib/crt0.S:145:	ldr	r1, =CONFIG_TEXT_BASE
+/home/builder/husky-uboot-targeted-build-20261209T070546Z/source/arch/arm/mach-tegra/board2.c:396:	gd->dram[0].start = CFG_SYS_SDRAM_BASE;
+/home/builder/husky-uboot-targeted-build-20261209T070546Z/source/arch/arm/mach-tegra/board2.c:434:	return CFG_SYS_SDRAM_BASE + usable_ram_size_below_4g();
+/home/builder/husky-uboot-targeted-build-20261209T070546Z/source/arch/arm/mach-sunxi/board.c:394:	u32 *buffer = (void *)(uintptr_t)CONFIG_TEXT_BASE;
+/home/builder/husky-uboot-targeted-build-20261209T070546Z/source/arch/arm/mach-sunxi/dram_dw_helpers.c:59:	ptr = (u32 *)CFG_SYS_SDRAM_BASE;
+/home/builder/husky-uboot-targeted-build-20261209T070546Z/source/arch/arm/mach-sunxi/dram_dw_helpers.c:74:	ptr = (u32 *)CFG_SYS_SDRAM_BASE;
+/home/builder/husky-uboot-targeted-build-20261209T070546Z/source/arch/arm/mach-sunxi/dram_dw_helpers.c:103:	memcpy(buffer, (u32 *)CFG_SYS_SDRAM_BASE, sizeof(buffer));
+/home/builder/husky-uboot-targeted-build-20261209T070546Z/source/arch/arm/mach-sunxi/dram_dw_helpers.c:117:	memcpy((u32 *)CFG_SYS_SDRAM_BASE, buffer, sizeof(buffer));
+/home/builder/husky-uboot-targeted-build-20261209T070546Z/source/arch/arm/mach-sunxi/dram_dw_helpers.c:125:	memcpy(buffer, (u32 *)CFG_SYS_SDRAM_BASE, sizeof(buffer));
+/home/builder/husky-uboot-targeted-build-20261209T070546Z/source/arch/arm/mach-sunxi/dram_dw_helpers.c:138:	memcpy((u32 *)CFG_SYS_SDRAM_BASE, buffer, sizeof(buffer));
+/home/builder/husky-uboot-targeted-build-20261209T070546Z/source/arch/arm/mach-sunxi/dram_dw_helpers.c:160:	    !mctl_check_memory(CFG_SYS_SDRAM_BASE + size / 4 * 3)) {
+/home/builder/husky-uboot-targeted-build-20261209T070546Z/source/arch/arm/mach-sunxi/dram_dw_helpers.c:161:		if (mctl_check_memory(CFG_SYS_SDRAM_BASE + size / 4 * 3 - 64)) {
+/home/builder/husky-uboot-targeted-build-20261209T070546Z/source/arch/arm/mach-sunxi/dram_dw_helpers.c:166:			       CFG_SYS_SDRAM_BASE + size / 4 * 3 - 64);
+/home/builder/husky-uboot-targeted-build-20261209T070546Z/source/arch/arm/mach-sunxi/dram_sunxi_dw.c:698:	ulong rank1_base = (ulong) CFG_SYS_SDRAM_BASE +
+/home/builder/husky-uboot-targeted-build-20261209T070546Z/source/arch/arm/mach-sunxi/dram_sunxi_dw.c:731:	mctl_auto_detect_dram_size_rank(socid, para, (ulong)CFG_SYS_SDRAM_BASE, &para->ranks[0]);
+/home/builder/husky-uboot-targeted-build-20261209T070546Z/source/arch/arm/mach-sunxi/dram_sunxi_dw.c:734:		mctl_auto_detect_dram_size_rank(socid, para, (ulong)CFG_SYS_SDRAM_BASE + mctl_calc_rank_size(&para->ranks[0]), &para->ranks[1]);
+/home/builder/husky-uboot-targeted-build-20261209T070546Z/source/arch/arm/mach-sunxi/dram_sun50i_a133.c:1055:	ptr = (u32 *)CFG_SYS_SDRAM_BASE;
+/home/builder/husky-uboot-targeted-build-20261209T070546Z/source/arch/arm/mach-sunxi/dram_sun50i_a133.c:1070:	ptr = (u32 *)CFG_SYS_SDRAM_BASE;
+/home/builder/husky-uboot-targeted-build-20261209T070546Z/source/arch/arm/mach-sunxi/dram_sun50i_a133.c:1100:		memcpy(buffer, (u32 *)CFG_SYS_SDRAM_BASE, sizeof(buffer));
+/home/builder/husky-uboot-targeted-build-20261209T070546Z/source/arch/arm/mach-sunxi/dram_sun50i_a133.c:1107:		memcpy((u32 *)CFG_SYS_SDRAM_BASE, buffer, sizeof(buffer));
+/home/builder/husky-uboot-targeted-build-20261209T070546Z/source/arch/arm/mach-sunxi/dram_sun50i_a133.c:1118:	memcpy(buffer, (u32 *)CFG_SYS_SDRAM_BASE, sizeof(buffer));
+/home/builder/husky-uboot-targeted-build-20261209T070546Z/source/arch/arm/mach-sunxi/dram_sun50i_a133.c:1130:	memcpy((u32 *)CFG_SYS_SDRAM_BASE, buffer, sizeof(buffer));
+/home/builder/husky-uboot-targeted-build-20261209T070546Z/source/arch/arm/mach-sunxi/dram_sun50i_a133.c:1136:	memcpy(buffer, (u32 *)CFG_SYS_SDRAM_BASE, sizeof(buffer));
+/home/builder/husky-uboot-targeted-build-20261209T070546Z/source/arch/arm/mach-sunxi/dram_sun50i_a133.c:1145:	memcpy((u32 *)CFG_SYS_SDRAM_BASE, buffer, sizeof(buffer));
+/home/builder/husky-uboot-targeted-build-20261209T070546Z/source/arch/arm/mach-sunxi/dram_sun50i_a133.c:1151:	memcpy(buffer, (u32 *)CFG_SYS_SDRAM_BASE, sizeof(buffer));
+/home/builder/husky-uboot-targeted-build-20261209T070546Z/source/arch/arm/mach-sunxi/dram_sun50i_a133.c:1160:	memcpy((u32 *)CFG_SYS_SDRAM_BASE, buffer, sizeof(buffer));
+/home/builder/husky-uboot-targeted-build-20261209T070546Z/source/arch/arm/mach-sunxi/dram_helpers.c:62:	return mctl_mem_matches_base(offset, CFG_SYS_SDRAM_BASE);
+/home/builder/husky-uboot-targeted-build-20261209T070546Z/source/arch/arm/mach-sunxi/spl_spi_sunxi.c:377:	header = (struct legacy_img_hdr *)CONFIG_TEXT_BASE;
+/home/builder/husky-uboot-targeted-build-20261209T070546Z/source/arch/arm/mach-sunxi/rmr_switch.S:77:	ldr	r0, =CONFIG_TEXT_BASE
+/home/builder/husky-uboot-targeted-build-20261209T070546Z/source/arch/arm/mach-sunxi/dram_suniv.c:178:		writel(k, CFG_SYS_SDRAM_BASE + 4 * k);
+/home/builder/husky-uboot-targeted-build-20261209T070546Z/source/arch/arm/mach-sunxi/dram_suniv.c:180:		if (readl(CFG_SYS_SDRAM_BASE + 4 * k) != k)
+/home/builder/husky-uboot-targeted-build-20261209T070546Z/source/arch/arm/mach-sunxi/dram_suniv.c:269:		*((u8 *)(CFG_SYS_SDRAM_BASE + 0x200 + i)) = 0x11;
+/home/builder/husky-uboot-targeted-build-20261209T070546Z/source/arch/arm/mach-sunxi/dram_suniv.c:270:		*((u8 *)(CFG_SYS_SDRAM_BASE + 0x600 + i)) = 0x22;
+/home/builder/husky-uboot-targeted-build-20261209T070546Z/source/arch/arm/mach-sunxi/dram_suniv.c:273:		val1 = *((u8 *)(CFG_SYS_SDRAM_BASE + 0x200 + i));
+/home/builder/husky-uboot-targeted-build-20261209T070546Z/source/arch/arm/mach-sunxi/dram_suniv.c:286:		addr1 = CFG_SYS_SDRAM_BASE + 0x400000;
+/home/builder/husky-uboot-targeted-build-20261209T070546Z/source/arch/arm/mach-sunxi/dram_suniv.c:287:		addr2 = CFG_SYS_SDRAM_BASE + 0xc00000;
+/home/builder/husky-uboot-targeted-build-20261209T070546Z/source/arch/arm/mach-sunxi/dram_suniv.c:289:		addr1 = CFG_SYS_SDRAM_BASE + 0x200000;
+/home/builder/husky-uboot-targeted-build-20261209T070546Z/source/arch/arm/mach-sunxi/dram_suniv.c:290:		addr2 = CFG_SYS_SDRAM_BASE + 0x600000;
+/home/builder/husky-uboot-targeted-build-20261209T070546Z/source/arch/arm/mach-sunxi/dram_suniv.c:322:	volatile u32 *dram = (u32 *)CFG_SYS_SDRAM_BASE;
+/home/builder/husky-uboot-targeted-build-20261209T070546Z/source/arch/arm/Kconfig:108:	  The value subtracted from CONFIG_TEXT_BASE to calculate the
+/home/builder/husky-uboot-targeted-build-20261209T070546Z/source/arch/arm/Kconfig:1988:	select HAS_CUSTOM_SYS_INIT_SP_ADDR
+/home/builder/husky-uboot-targeted-build-20261209T070546Z/source/arch/arm/mach-octeontx/cpu.c:48:	u32 dram_start = CONFIG_TEXT_BASE;
+/home/builder/husky-uboot-targeted-build-20261209T070546Z/source/arch/arm/mach-omap2/config_secure.mk:13:	$(patsubst u-boot_HS_%,%,$(@F)) $< $@ $(CONFIG_TEXT_BASE) \
+/home/builder/husky-uboot-targeted-build-20261209T070546Z/source/arch/arm/mach-omap2/config_secure.mk:105:	-a $(CONFIG_TEXT_BASE) -e $(CONFIG_SYS_UBOOT_START) \
+/home/builder/husky-uboot-targeted-build-20261209T070546Z/source/arch/arm/mach-omap2/am33xx/board.c:76:			(void *)CFG_SYS_SDRAM_BASE,
+/home/builder/husky-uboot-targeted-build-20261209T070546Z/source/arch/arm/mach-omap2/am33xx/board.c:83:	gd->dram[0].start = CFG_SYS_SDRAM_BASE;
+/home/builder/husky-uboot-targeted-build-20261209T070546Z/source/arch/arm/mach-omap2/am33xx/board.c:518:			(void *)CFG_SYS_SDRAM_BASE,
+/home/builder/husky-uboot-targeted-build-20261209T070546Z/source/arch/arm/mach-omap2/emif-common.c:391:		rgn = rgn_start + CFG_SYS_SDRAM_BASE;
+/home/builder/husky-uboot-targeted-build-20261209T070546Z/source/arch/arm/mach-omap2/emif-common.c:402:		rgn = rgn_start + CFG_SYS_SDRAM_BASE;
+/home/builder/husky-uboot-targeted-build-20261209T070546Z/source/arch/arm/mach-omap2/emif-common.c:1339:	sys_addr = CFG_SYS_SDRAM_BASE;
+/home/builder/husky-uboot-targeted-build-20261209T070546Z/source/arch/arm/mach-omap2/emif-common.c:1567:		size_detect = get_ram_size((long *)CFG_SYS_SDRAM_BASE,
+/home/builder/husky-uboot-targeted-build-20261209T070546Z/source/arch/arm/mach-omap2/sec-common.c:201:			(CFG_SYS_SDRAM_BASE + (
+/home/builder/husky-uboot-targeted-build-20261209T070546Z/source/arch/arm/mach-omap2/sec-common.c:205:			get_ram_size((void *)CFG_SYS_SDRAM_BASE,
+/home/builder/husky-uboot-targeted-build-20261209T070546Z/source/arch/arm/mach-aspeed/ast2500/board_common.c:34:	gd->bd->bi_boot_params = CFG_SYS_SDRAM_BASE + 0x100;
+/home/builder/husky-uboot-targeted-build-20261209T070546Z/source/arch/arm/mach-aspeed/ast2600/board_common.c:56:	gd->bd->bi_boot_params = CFG_SYS_SDRAM_BASE + 0x100;
+/home/builder/husky-uboot-targeted-build-20261209T070546Z/source/arch/arm/mach-aspeed/ast2600/spl.c:56:	return (struct legacy_img_hdr *)(CONFIG_SYS_LOAD_ADDR);
+/home/builder/husky-uboot-targeted-build-20261209T070546Z/source/arch/arm/mach-sc5xx/soc.c:175:	gd->ram_size = CFG_SYS_SDRAM_SIZE;
+/home/builder/husky-uboot-targeted-build-20261209T070546Z/source/arch/arm/mach-rockchip/sdram.c:43:#define ATAGS_PHYS_BASE		(CFG_SYS_SDRAM_BASE + ATAGS_OFFSET)
+/home/builder/husky-uboot-targeted-build-20261209T070546Z/source/arch/arm/mach-rockchip/sdram.c:186:		if (start_addr < CFG_SYS_SDRAM_BASE + SZ_2M) {
+/home/builder/husky-uboot-targeted-build-20261209T070546Z/source/arch/arm/mach-rockchip/sdram.c:187:			size -= CFG_SYS_SDRAM_BASE + SZ_2M - start_addr;
+/home/builder/husky-uboot-targeted-build-20261209T070546Z/source/arch/arm/mach-rockchip/sdram.c:188:			start_addr = CFG_SYS_SDRAM_BASE + SZ_2M;
+/home/builder/husky-uboot-targeted-build-20261209T070546Z/source/arch/arm/mach-rockchip/sdram.c:233:				size -= rsrv_end - (start_addr - CFG_SYS_SDRAM_BASE);
+/home/builder/husky-uboot-targeted-build-20261209T070546Z/source/arch/arm/mach-rockchip/sdram.c:300:	u64 usable_top = min_t(u64, CFG_SYS_SDRAM_BASE + SDRAM_MAX_SIZE, SZ_4G);
+/home/builder/husky-uboot-targeted-build-20261209T070546Z/source/arch/arm/mach-rockchip/sdram.c:308:	u64 usable_top = min_t(u64, CFG_SYS_SDRAM_BASE + SDRAM_MAX_SIZE, SZ_4G);
+/home/builder/husky-uboot-targeted-build-20261209T070546Z/source/arch/arm/mach-rockchip/sdram.c:309:	size_t ram_top = (unsigned long)(CFG_SYS_SDRAM_BASE + gd->ram_size);
+/home/builder/husky-uboot-targeted-build-20261209T070546Z/source/arch/arm/mach-rockchip/sdram.c:322:	gd->dram[0].start = CFG_SYS_SDRAM_BASE + SZ_2M;
+/home/builder/husky-uboot-targeted-build-20261209T070546Z/source/arch/arm/mach-rockchip/sdram.c:336:	tos_parameter = (struct tos_parameter_t *)(CFG_SYS_SDRAM_BASE +
+/home/builder/husky-uboot-targeted-build-20261209T070546Z/source/arch/arm/mach-rockchip/sdram.c:340:		gd->dram[0].start = CFG_SYS_SDRAM_BASE;
+/home/builder/husky-uboot-targeted-build-20261209T070546Z/source/arch/arm/mach-rockchip/sdram.c:342:					- CFG_SYS_SDRAM_BASE;
+/home/builder/husky-uboot-targeted-build-20261209T070546Z/source/arch/arm/mach-rockchip/sdram.c:347:		gd->dram[0].start = CFG_SYS_SDRAM_BASE;
+/home/builder/husky-uboot-targeted-build-20261209T070546Z/source/arch/arm/mach-rockchip/sdram.c:350:		gd->dram[1].start = CFG_SYS_SDRAM_BASE
+/home/builder/husky-uboot-targeted-build-20261209T070546Z/source/arch/arm/mach-rockchip/sdram.c:355:	gd->dram[0].start = CFG_SYS_SDRAM_BASE;
+/home/builder/husky-uboot-targeted-build-20261209T070546Z/source/arch/arm/mach-rockchip/Kconfig:768:	select HAS_CUSTOM_SYS_INIT_SP_ADDR
+/home/builder/husky-uboot-targeted-build-20261209T070546Z/source/arch/arm/mach-rockchip/Kconfig:803:config CUSTOM_SYS_INIT_SP_ADDR
+/home/builder/husky-uboot-targeted-build-20261209T070546Z/source/arch/arm/mach-rockchip/Kconfig:809:	default 0x10000 if CUSTOM_SYS_INIT_SP_ADDR = 0x63f00000
+/home/builder/husky-uboot-targeted-build-20261209T070546Z/source/arch/arm/mach-rockchip/Kconfig:810:	default 0x10000 if CUSTOM_SYS_INIT_SP_ADDR = 0x43f00000
+/home/builder/husky-uboot-targeted-build-20261209T070546Z/source/arch/arm/mach-rockchip/Kconfig:811:	default 0x10000 if CUSTOM_SYS_INIT_SP_ADDR = 0x03f00000
+/home/builder/husky-uboot-targeted-build-20261209T070546Z/source/arch/arm/mach-rockchip/Kconfig:814:	default 0x8000 if CUSTOM_SYS_INIT_SP_ADDR = 0x63f00000
+/home/builder/husky-uboot-targeted-build-20261209T070546Z/source/arch/arm/mach-rockchip/Kconfig:815:	default 0x8000 if CUSTOM_SYS_INIT_SP_ADDR = 0x43f00000
+/home/builder/husky-uboot-targeted-build-20261209T070546Z/source/arch/arm/mach-rockchip/Kconfig:816:	default 0x8000 if CUSTOM_SYS_INIT_SP_ADDR = 0x03f00000
+/home/builder/husky-uboot-targeted-build-20261209T070546Z/source/arch/arm/mach-rockchip/Kconfig:819:	default 0x0800 if CUSTOM_SYS_INIT_SP_ADDR = 0x63f00000
+/home/builder/husky-uboot-targeted-build-20261209T070546Z/source/arch/arm/mach-rockchip/Kconfig:820:	default 0x4000 if CUSTOM_SYS_INIT_SP_ADDR = 0x43f00000
+/home/builder/husky-uboot-targeted-build-20261209T070546Z/source/arch/arm/mach-rockchip/Kconfig:821:	default 0x4000 if CUSTOM_SYS_INIT_SP_ADDR = 0x03f00000
+/home/builder/husky-uboot-targeted-build-20261209T070546Z/source/arch/arm/mach-rockchip/Kconfig:849:	default y if CUSTOM_SYS_INIT_SP_ADDR = 0x63f00000
+/home/builder/husky-uboot-targeted-build-20261209T070546Z/source/arch/arm/mach-rockchip/Kconfig:850:	default y if CUSTOM_SYS_INIT_SP_ADDR = 0x43f00000
+/home/builder/husky-uboot-targeted-build-20261209T070546Z/source/arch/arm/mach-rockchip/Kconfig:851:	default y if CUSTOM_SYS_INIT_SP_ADDR = 0x03f00000
+/home/builder/husky-uboot-targeted-build-20261209T070546Z/source/arch/arm/mach-rockchip/Kconfig:854:	default 0x63e00000 if CUSTOM_SYS_INIT_SP_ADDR = 0x63f00000
+/home/builder/husky-uboot-targeted-build-20261209T070546Z/source/arch/arm/mach-rockchip/Kconfig:855:	default 0x43e00000 if CUSTOM_SYS_INIT_SP_ADDR = 0x43f00000
+/home/builder/husky-uboot-targeted-build-20261209T070546Z/source/arch/arm/mach-rockchip/Kconfig:856:	default 0x03e00000 if CUSTOM_SYS_INIT_SP_ADDR = 0x03f00000
+/home/builder/husky-uboot-targeted-build-20261209T070546Z/source/arch/arm/mach-rockchip/rv1126/Kconfig:26:	select HAS_CUSTOM_SYS_INIT_SP_ADDR
+/home/builder/husky-uboot-targeted-build-20261209T070546Z/source/arch/arm/mach-rockchip/rv1126/Kconfig:37:config CUSTOM_SYS_INIT_SP_ADDR
+/home/builder/husky-uboot-targeted-build-20261209T070546Z/source/arch/arm/mach-rockchip/spl.c:179:	if (addr == CFG_SYS_SDRAM_BASE || addr == CONFIG_SPL_TEXT_BASE)
+/home/builder/husky-uboot-targeted-build-20261209T070546Z/source/arch/arm/cpu/armv7/lowlevel_init.S:32:	ldr	sp, =SYS_INIT_SP_ADDR
+/home/builder/husky-uboot-targeted-build-20261209T070546Z/source/arch/arm/cpu/armv7/ls102xa/fdt.c:136:	off = fdt_add_mem_rsv(blob, CONFIG_TEXT_BASE - UBOOT_HEAD_LEN,
+/home/builder/husky-uboot-targeted-build-20261209T070546Z/source/arch/arm/cpu/armv7/ls102xa/ls102xa_psci.c:32:	const char *src = (const char *)CFG_SYS_SDRAM_BASE;
+/home/builder/husky-uboot-targeted-build-20261209T070546Z/source/arch/arm/cpu/armv7/start.S:293:	ldr	r0, =(SYS_INIT_SP_ADDR)
+/home/builder/husky-uboot-targeted-build-20261209T070546Z/source/arch/arm/cpu/arm926ejs/mxs/Makefile:63:	$(call if_changed,mkivt_mxs,$(CONFIG_TEXT_BASE),\
+/home/builder/husky-uboot-targeted-build-20261209T070546Z/source/arch/arm/cpu/arm926ejs/mxs/Makefile:70:	$(call if_changed,mkcsfreq_mxs,$(CONFIG_TEXT_BASE),0x40001000)
+/home/builder/husky-uboot-targeted-build-20261209T070546Z/source/arch/arm/cpu/arm926ejs/mxs/start.S:47:	ldreq	sp, =SYS_INIT_SP_ADDR
+/home/builder/husky-uboot-targeted-build-20261209T070546Z/source/arch/arm/cpu/arm1176/start.S:87:	sub	r2, r2, #(CFG_SYS_UBOOT_BASE - CONFIG_TEXT_BASE)
+/home/builder/husky-uboot-targeted-build-20261209T070546Z/source/arch/arm/cpu/armv8/linux-kernel-image-header-vars.h:72:#define TEXT_OFFSET (CONFIG_TEXT_BASE - \
+/home/builder/husky-uboot-targeted-build-20261209T070546Z/source/arch/arm/cpu/armv8/fsl-layerscape/cpu.c:1478:	gd->dram[0].start = CFG_SYS_SDRAM_BASE;
+/home/builder/husky-uboot-targeted-build-20261209T070546Z/source/arch/arm/cpu/armv8/fsl-layerscape/cpu.c:1608:					CFG_SYS_SDRAM_BASE,
+/home/builder/husky-uboot-targeted-build-20261209T070546Z/source/arch/arm/cpu/armv8/fsl-layerscape/cpu.c:1616:					CFG_SYS_SDRAM_BASE,
+/home/builder/husky-uboot-targeted-build-20261209T070546Z/source/arch/arm/cpu/armv8/start.S:38:	.quad	CONFIG_TEXT_BASE
+/home/builder/husky-uboot-targeted-build-20261209T070546Z/source/arch/arm/mach-meson/spl.c:46:	return (void *)CONFIG_TEXT_BASE + 0x4000000;
+/home/builder/husky-uboot-targeted-build-20261209T070546Z/source/arch/arm/mach-kirkwood/Kconfig:24:config HAS_CUSTOM_SYS_INIT_SP_ADDR
+/home/builder/husky-uboot-targeted-build-20261209T070546Z/source/arch/arm/mach-kirkwood/Kconfig:28:config CUSTOM_SYS_INIT_SP_ADDR
+/home/builder/husky-uboot-targeted-build-20261209T070546Z/source/arch/arm/mach-kirkwood/Kconfig:30:	depends on HAS_CUSTOM_SYS_INIT_SP_ADDR
+/home/builder/husky-uboot-targeted-build-20261209T070546Z/source/arch/arm/mach-keystone/config.mk:30:	-a $(CONFIG_TEXT_BASE) -e $(CONFIG_TEXT_BASE) -n U-Boot
+/home/builder/husky-uboot-targeted-build-20261209T070546Z/source/arch/arm/mach-keystone/ddr3.c:321:	ddr3_reset_data(CFG_SYS_SDRAM_BASE, ddr3_size);
+/home/builder/husky-uboot-targeted-build-20261209T070546Z/source/arch/arm/mach-uniphier/arm32/late_lowlevel_init.S:12:	ldr	sp, = SYS_INIT_SP_ADDR
+/home/builder/husky-uboot-targeted-build-20261209T070546Z/source/arch/arm/mach-stm32mp/stm32mp2/cpu.c:81:		if (mem->phys == CONFIG_TEXT_BASE) {
+/home/builder/husky-uboot-targeted-build-20261209T070546Z/source/arch/arm/mach-stm32mp/stm32mp2/arm64-mmu.c:12:#if (CONFIG_TEXT_BASE < STM32_DDR_BASE) || \
+/home/builder/husky-uboot-targeted-build-20261209T070546Z/source/arch/arm/mach-stm32mp/stm32mp2/arm64-mmu.c:13:	(CONFIG_TEXT_BASE > (STM32_DDR_BASE + STM32_DDR_SIZE))
+/home/builder/husky-uboot-targeted-build-20261209T070546Z/source/arch/arm/mach-stm32mp/stm32mp2/arm64-mmu.c:14:#error "invalid CONFIG_TEXT_BASE value"
+/home/builder/husky-uboot-targeted-build-20261209T070546Z/source/arch/arm/mach-stm32mp/stm32mp2/arm64-mmu.c:55:		 * the beginning of DDR (before CONFIG_TEXT_BASE) is not
+/home/builder/husky-uboot-targeted-build-20261209T070546Z/source/arch/arm/mach-stm32mp/stm32mp2/arm64-mmu.c:59:		.virt = CONFIG_TEXT_BASE,
+/home/builder/husky-uboot-targeted-build-20261209T070546Z/source/arch/arm/mach-stm32mp/stm32mp2/arm64-mmu.c:60:		.phys = CONFIG_TEXT_BASE,
+/home/builder/husky-uboot-targeted-build-20261209T070546Z/source/arch/arm/mach-stm32mp/stm32mp2/arm64-mmu.c:61:		.size = STM32_DDR_SIZE - (CONFIG_TEXT_BASE - STM32_DDR_BASE),
+/home/builder/husky-uboot-targeted-build-20261209T070546Z/source/arch/arm/mach-stm32mp/cmd_stm32prog/cmd_stm32prog.c:66:	addr = CONFIG_SYS_LOAD_ADDR;
+/home/builder/husky-uboot-targeted-build-20261209T070546Z/source/arch/arm/mach-stm32mp/cmd_stm32prog/stm32prog_serial.c:466:		destination = CONFIG_SYS_LOAD_ADDR;
+/home/builder/husky-uboot-targeted-build-20261209T070546Z/source/arch/arm/mach-stm32mp/cmd_stm32prog/stm32prog.c:1408:			PHASE_FLASHLAYOUT, CONFIG_SYS_LOAD_ADDR);
+/home/builder/husky-uboot-targeted-build-20261209T070546Z/source/arch/arm/mach-stm32mp/cmd_stm32prog/stm32prog.c:1722:		if (genimg_get_format((void *)CONFIG_SYS_LOAD_ADDR) == IMAGE_FORMAT_LEGACY) {
+/home/builder/husky-uboot-targeted-build-20261209T070546Z/source/arch/arm/mach-stm32mp/cmd_stm32prog/stm32prog.c:1723:			data->script = CONFIG_SYS_LOAD_ADDR;
+/home/builder/husky-uboot-targeted-build-20261209T070546Z/source/arch/arm/mach-stm32mp/cmd_stm32prog/stm32prog.c:1730:		if (parse_flash_layout(data, CONFIG_SYS_LOAD_ADDR, offset))
+/home/builder/husky-uboot-targeted-build-20261209T070546Z/source/arch/arm/mach-stm32mp/cmd_stm32prog/stm32prog_usb.c:93:		destination = CONFIG_SYS_LOAD_ADDR;
+/home/builder/husky-uboot-targeted-build-20261209T070546Z/source/arch/arm/mach-imx/imx8/cpu.c:542:			    (start <= CONFIG_TEXT_BASE &&
+/home/builder/husky-uboot-targeted-build-20261209T070546Z/source/arch/arm/mach-imx/imx8/cpu.c:543:			    end >= CONFIG_TEXT_BASE)) {
+/home/builder/husky-uboot-targeted-build-20261209T070546Z/source/arch/arm/mach-imx/mx6/opos6ul.c:47:	gd->bd->bi_boot_params = CFG_SYS_SDRAM_BASE + 0x100;
+/home/builder/husky-uboot-targeted-build-20261209T070546Z/source/arch/arm/mach-imx/mx6/litesom.c:174:	ram_size = get_ram_size((void *)CFG_SYS_SDRAM_BASE, SZ_512M);
+/home/builder/husky-uboot-targeted-build-20261209T070546Z/source/arch/arm/mach-imx/Makefile:148:	-T $(IMAGE_TYPE) -e $(CONFIG_TEXT_BASE)
+/home/builder/husky-uboot-targeted-build-20261209T070546Z/source/arch/arm/mach-imx/Makefile:164:	-T $(IMAGE_TYPE) -e $(CONFIG_TEXT_BASE)
+/home/builder/husky-uboot-targeted-build-20261209T070546Z/source/arch/arm/mach-imx/Makefile:173:	-T $(IMAGE_TYPE) -e $(CONFIG_TEXT_BASE)
+/home/builder/husky-uboot-targeted-build-20261209T070546Z/source/arch/arm/mach-imx/Makefile:265:MKIMAGEFLAGS_u-boot.uim = -A arm -O U-Boot -a $(CONFIG_TEXT_BASE) \
+/home/builder/husky-uboot-targeted-build-20261209T070546Z/source/arch/arm/mach-imx/Makefile:266:		-e $(CONFIG_TEXT_BASE) -C none -T firmware
+/home/builder/husky-uboot-targeted-build-20261209T070546Z/source/arch/arm/mach-imx/imx8ulp/rdc.c:315:	xrdc_config_mrc_w0_w1(4, 0, CFG_SYS_SDRAM_BASE, PHYS_SDRAM_SIZE);
+/home/builder/husky-uboot-targeted-build-20261209T070546Z/source/arch/arm/mach-imx/imx8ulp/rdc.c:320:	xrdc_config_mrc_w0_w1(5, 0, CFG_SYS_SDRAM_BASE, PHYS_SDRAM_SIZE);
+/home/builder/husky-uboot-targeted-build-20261209T070546Z/source/arch/arm/mach-imx/imx8ulp/rdc.c:325:	xrdc_config_mrc_w0_w1(6, 0, CFG_SYS_SDRAM_BASE, PHYS_SDRAM_SIZE);
+/home/builder/husky-uboot-targeted-build-20261209T070546Z/source/arch/arm/mach-imx/imx8ulp/soc.c:460:		if (imx8ulp_arm64_mem_map[i].phys == CFG_SYS_SDRAM_BASE)
+/home/builder/husky-uboot-targeted-build-20261209T070546Z/source/arch/arm/mach-imx/imx8ulp/container.cfg:7:IMAGE A35 u-boot.bin CONFIG_TEXT_BASE
+/home/builder/husky-uboot-targeted-build-20261209T070546Z/source/arch/arm/mach-imx/imx9/scmi/soc.c:422:		if (imx9_mem_map[i].phys == CFG_SYS_SDRAM_BASE)
+/home/builder/husky-uboot-targeted-build-20261209T070546Z/source/arch/arm/mach-imx/imx9/scmi/soc.c:621:	return CFG_SYS_SDRAM_BASE + SZ_64M - SZ_2M;
+/home/builder/husky-uboot-targeted-build-20261209T070546Z/source/arch/arm/mach-imx/imx9/scmi/soc.c:656:	 * memory to cover u-boot, early malloc and stack (CFG_SYS_INIT_RAM_ADDR).
+/home/builder/husky-uboot-targeted-build-20261209T070546Z/source/arch/arm/mach-imx/imx9/scmi/soc.c:659:		if (imx9_mem_map[i].phys == CFG_SYS_SDRAM_BASE ||
+/home/builder/husky-uboot-targeted-build-20261209T070546Z/source/arch/arm/mach-imx/imx9/scmi/soc.c:688:		if (imx9_mem_map[i].phys == CFG_SYS_SDRAM_BASE ||
+/home/builder/husky-uboot-targeted-build-20261209T070546Z/source/arch/arm/mach-imx/imx9/scmi/soc.c:1438:	ns_end = CFG_SYS_SDRAM_BASE + dram_size;
+/home/builder/husky-uboot-targeted-build-20261209T070546Z/source/arch/arm/mach-imx/imx9/scmi/soc.c:1440:	if ((ulong)start < CFG_SYS_SDRAM_BASE || (ulong)start + size > ns_end)
+/home/builder/husky-uboot-targeted-build-20261209T070546Z/source/arch/arm/mach-imx/imx9/scmi/soc.c:1453:	return (void *)((ulong)CFG_SYS_SDRAM_BASE + size - SZ_16M);
+/home/builder/husky-uboot-targeted-build-20261209T070546Z/source/arch/arm/mach-imx/imx9/misc.c:52:	info = (struct ele_get_info_data *)(CONFIG_TEXT_BASE + SZ_2M -
+/home/builder/husky-uboot-targeted-build-20261209T070546Z/source/arch/arm/mach-imx/imx9/soc.c:350:		if (imx93_mem_map[i].phys == CFG_SYS_SDRAM_BASE)
+/home/builder/husky-uboot-targeted-build-20261209T070546Z/source/arch/arm/mach-imx/imx9/container.cfg:14:IMAGE A55 u-boot.bin CONFIG_TEXT_BASE
+/home/builder/husky-uboot-targeted-build-20261209T070546Z/source/arch/arm/mach-imx/imx8m/soc.c:197:		if (imx8m_mem_map[i].phys == CFG_SYS_SDRAM_BASE)
+/home/builder/husky-uboot-targeted-build-20261209T070546Z/source/arch/arm/mach-imx/spl.c:350:	return (void *)(CONFIG_TEXT_BASE + CONFIG_SYS_BOOTM_LEN);
+/home/builder/husky-uboot-targeted-build-20261209T070546Z/source/arch/arm/mach-imx/spl.c:385:	gd->dram[0].start = CFG_SYS_SDRAM_BASE;
+/home/builder/husky-uboot-targeted-build-20261209T070546Z/source/arch/arm/mach-nexell/include/mach/boot0.h:8: * 0x400 must be added to CONFIG_TEXT_BASE to have the actual load and
+/home/builder/husky-uboot-targeted-build-20261209T070546Z/source/arch/arm/mach-nexell/include/mach/boot0.h:26:	.word	CONFIG_TEXT_BASE + 0x400	/* 0x58: load address */
+/home/builder/husky-uboot-targeted-build-20261209T070546Z/source/arch/arm/mach-nexell/include/mach/boot0.h:28:	.word	CONFIG_TEXT_BASE + 0x400	/* 0x60: start address */
+/home/builder/husky-uboot-targeted-build-20261209T070546Z/source/arch/arm/mach-mvebu/armada8k/dram.c:41:	gd->dram[0].start = CFG_SYS_SDRAM_BASE;
+/home/builder/husky-uboot-targeted-build-20261209T070546Z/source/arch/arm/mach-mvebu/alleycat5/cpu.c:27:		.phys = CFG_SYS_SDRAM_BASE,
+/home/builder/husky-uboot-targeted-build-20261209T070546Z/source/arch/arm/mach-mvebu/alleycat5/cpu.c:28:		.virt = CFG_SYS_SDRAM_BASE,
+/home/builder/husky-uboot-targeted-build-20261209T070546Z/source/arch/arm/mach-mvebu/alleycat5/cpu.c:141:	gd->dram[0].start = CFG_SYS_SDRAM_BASE;
+/home/builder/husky-uboot-targeted-build-20261209T070546Z/source/arch/arm/mach-mvebu/arm64-common.c:35:	unsigned long top = CFG_SYS_SDRAM_BASE + min(gd->ram_size, USABLE_RAM_SIZE);
+/home/builder/husky-uboot-targeted-build-20261209T070546Z/source/arch/arm/mach-owl/soc.c:53:	gd->dram[0].start = CFG_SYS_SDRAM_BASE;
+/home/builder/husky-uboot-targeted-build-20261209T070546Z/source/arch/arm/mach-at91/arm926ejs/lowlevel_init.S:35:	sub	r5, r5, r0	/* r0 = CONFIG_TEXT_BASE-1 */
+/home/builder/husky-uboot-targeted-build-20261209T070546Z/source/arch/arm/mach-at91/arm926ejs/lowlevel_init.S:204:	.word CFG_SYS_SDRAM_BASE
+/home/builder/husky-uboot-targeted-build-20261209T070546Z/source/arch/arm/mach-at91/arm926ejs/lowlevel_init.S:208:	.word CFG_SYS_SDRAM_BASE
+/home/builder/husky-uboot-targeted-build-20261209T070546Z/source/arch/arm/mach-at91/arm926ejs/lowlevel_init.S:210:	.word CFG_SYS_SDRAM_BASE
+/home/builder/husky-uboot-targeted-build-20261209T070546Z/source/arch/arm/mach-at91/arm926ejs/lowlevel_init.S:212:	.word CFG_SYS_SDRAM_BASE
+/home/builder/husky-uboot-targeted-build-20261209T070546Z/source/arch/arm/mach-at91/arm926ejs/lowlevel_init.S:214:	.word CFG_SYS_SDRAM_BASE
+/home/builder/husky-uboot-targeted-build-20261209T070546Z/source/arch/arm/mach-at91/arm926ejs/lowlevel_init.S:216:	.word CFG_SYS_SDRAM_BASE
+/home/builder/husky-uboot-targeted-build-20261209T070546Z/source/arch/arm/mach-at91/arm926ejs/lowlevel_init.S:218:	.word CFG_SYS_SDRAM_BASE
+/home/builder/husky-uboot-targeted-build-20261209T070546Z/source/arch/arm/mach-at91/arm926ejs/lowlevel_init.S:220:	.word CFG_SYS_SDRAM_BASE
+/home/builder/husky-uboot-targeted-build-20261209T070546Z/source/arch/arm/mach-at91/arm926ejs/lowlevel_init.S:222:	.word CFG_SYS_SDRAM_BASE
+/home/builder/husky-uboot-targeted-build-20261209T070546Z/source/arch/arm/mach-at91/arm926ejs/lowlevel_init.S:226:	.word CFG_SYS_SDRAM_BASE
+/home/builder/husky-uboot-targeted-build-20261209T070546Z/source/arch/arm/mach-at91/arm926ejs/lowlevel_init.S:230:	.word CFG_SYS_SDRAM_BASE
+/home/builder/husky-uboot-targeted-build-20261209T070546Z/source/arch/arm/mach-at91/arm926ejs/lowlevel_init.S:234:	.word CFG_SYS_SDRAM_BASE
+/home/builder/husky-uboot-targeted-build-20261209T070546Z/source/arch/arm/mach-at91/arm920t/lowlevel_init.S:25:	.word	CONFIG_TEXT_BASE-PHYS_FLASH_1
+/home/builder/husky-uboot-targeted-build-20261209T070546Z/source/arch/arm/mach-at91/arm920t/lowlevel_init.S:27:	.word	CONFIG_TEXT_BASE
+/home/builder/husky-uboot-targeted-build-20261209T070546Z/source/arch/arm/mach-zynq/cpu.c:60:#if (CFG_SYS_SDRAM_BASE == 0)
+/home/builder/husky-uboot-targeted-build-20261209T070546Z/source/arch/arm/mach-octeontx2/cpu.c:53:	u32 dram_start = CONFIG_TEXT_BASE;
+/home/builder/husky-uboot-targeted-build-20261209T070546Z/source/arch/arm/mach-renesas/lowlevel_init_ca15.S:79:	ldr	r3, =(SYS_INIT_SP_ADDR)
+/home/builder/husky-uboot-targeted-build-20261209T070546Z/source/arch/arm/dts/tegra-u-boot.dtsi:4:#define U_BOOT_OFFSET (CONFIG_TEXT_BASE - CONFIG_SPL_TEXT_BASE)
+/home/builder/husky-uboot-targeted-build-20261209T070546Z/source/arch/arm/dts/zynqmp-binman.dts:41:						load = /bits/ 64 <CONFIG_TEXT_BASE>;
+/home/builder/husky-uboot-targeted-build-20261209T070546Z/source/arch/arm/dts/zynqmp-binman.dts:42:						entry = /bits/ 64 <CONFIG_TEXT_BASE>;
+/home/builder/husky-uboot-targeted-build-20261209T070546Z/source/arch/arm/dts/zynqmp-binman.dts:126:						load = /bits/ 64 <CONFIG_TEXT_BASE>;
+/home/builder/husky-uboot-targeted-build-20261209T070546Z/source/arch/arm/dts/zynqmp-binman.dts:127:						entry = /bits/ 64 <CONFIG_TEXT_BASE>;
+/home/builder/husky-uboot-targeted-build-20261209T070546Z/source/arch/arm/dts/k3-j721e-beagleboneai64-u-boot.dtsi:315:					load = <CONFIG_TEXT_BASE>;
+/home/builder/husky-uboot-targeted-build-20261209T070546Z/source/arch/arm/dts/zynq-binman-brcp1.dtsi:32:					load = <CONFIG_TEXT_BASE>;
+/home/builder/husky-uboot-targeted-build-20261209T070546Z/source/arch/arm/dts/mtk-genio-bootloaders-binman-u-boot.dtsi:27:					load = <CONFIG_TEXT_BASE>;
+/home/builder/husky-uboot-targeted-build-20261209T070546Z/source/arch/arm/dts/mtk-genio-bootloaders-binman-u-boot.dtsi:28:					entry = <CONFIG_TEXT_BASE>;
+/home/builder/husky-uboot-targeted-build-20261209T070546Z/source/arch/arm/dts/rockchip-u-boot.dtsi:65:				load = <CONFIG_TEXT_BASE>;
+/home/builder/husky-uboot-targeted-build-20261209T070546Z/source/arch/arm/dts/rockchip-u-boot.dtsi:66:				entry = <CONFIG_TEXT_BASE>;
+/home/builder/husky-uboot-targeted-build-20261209T070546Z/source/arch/arm/dts/rockchip-u-boot.dtsi:124:				load = <(CFG_SYS_SDRAM_BASE + 0x8400000)>;
+/home/builder/husky-uboot-targeted-build-20261209T070546Z/source/arch/arm/dts/rockchip-u-boot.dtsi:125:				entry = <(CFG_SYS_SDRAM_BASE + 0x8400000)>;
+/home/builder/husky-uboot-targeted-build-20261209T070546Z/source/arch/arm/dts/fsl-ls1028a-kontron-sl28-u-boot.dtsi:39:					load = <CONFIG_TEXT_BASE>;
+/home/builder/husky-uboot-targeted-build-20261209T070546Z/source/arch/arm/dts/imx8mm-u-boot.dtsi:142:						load = <CONFIG_TEXT_BASE>;
+/home/builder/husky-uboot-targeted-build-20261209T070546Z/source/arch/arm/dts/imx8mq-u-boot.dtsi:151:					load = <CONFIG_TEXT_BASE>;
+/home/builder/husky-uboot-targeted-build-20261209T070546Z/source/arch/arm/dts/sunxi-u-boot.dtsi:56:					load = <CONFIG_TEXT_BASE>;
+/home/builder/husky-uboot-targeted-build-20261209T070546Z/source/arch/arm/dts/sunxi-u-boot.dtsi:58:					entry = <CONFIG_TEXT_BASE>;
+/home/builder/husky-uboot-targeted-build-20261209T070546Z/source/arch/arm/dts/k3-binman.dtsi:432:					load = <CONFIG_TEXT_BASE>;
+/home/builder/husky-uboot-targeted-build-20261209T070546Z/source/arch/arm/dts/k3-binman.dtsi:459:					load = <CONFIG_TEXT_BASE>;
+/home/builder/husky-uboot-targeted-build-20261209T070546Z/source/arch/arm/dts/stm32mp15xx-dhsom-u-boot.dtsi:20:					entry = <CONFIG_TEXT_BASE>;
+/home/builder/husky-uboot-targeted-build-20261209T070546Z/source/arch/arm/dts/stm32mp15xx-dhsom-u-boot.dtsi:21:					load = <CONFIG_TEXT_BASE>;
+/home/builder/husky-uboot-targeted-build-20261209T070546Z/source/arch/arm/dts/meson-gx-u-boot.dtsi:72:					load = <CONFIG_TEXT_BASE>;
+/home/builder/husky-uboot-targeted-build-20261209T070546Z/source/arch/arm/dts/meson-gx-u-boot.dtsi:73:					entry = <CONFIG_TEXT_BASE>;
+/home/builder/husky-uboot-targeted-build-20261209T070546Z/source/arch/arm/dts/imx8qm-u-boot.dtsi:53:					load = <CONFIG_TEXT_BASE>;
+/home/builder/husky-uboot-targeted-build-20261209T070546Z/source/arch/arm/dts/imx8qxp-u-boot.dtsi:53:					load = <CONFIG_TEXT_BASE>;
+/home/builder/husky-uboot-targeted-build-20261209T070546Z/source/arch/arm/dts/zynqmp-binman-som.dts:128:						load = /bits/ 64 <CONFIG_TEXT_BASE>;
+
+===== HUSKY BOARD DRAM AND SECURE CARVEOUT DEFINITIONS =====
+/home/builder/husky-uboot-targeted-build-20261209T070546Z/source/include/configs/husky.h:11:/* Canonical normalized DRAM map: bare-metal-zuma.dts, 2 GiB total. */
+/home/builder/husky-uboot-targeted-build-20261209T070546Z/source/include/configs/husky.h:12:#define HUSKY_DRAM_BASE          0x80000000ULL
+/home/builder/husky-uboot-targeted-build-20261209T070546Z/source/include/configs/husky.h:13:#define HUSKY_DRAM_SIZE          0x80000000ULL
+/home/builder/husky-uboot-targeted-build-20261209T070546Z/source/include/configs/husky.h:14:#define HUSKY_DRAM_END           (HUSKY_DRAM_BASE + HUSKY_DRAM_SIZE)
+/home/builder/husky-uboot-targeted-build-20261209T070546Z/source/include/configs/husky.h:21:#define SECURE_DRAM_BASE         0x88800000ULL
+/home/builder/husky-uboot-targeted-build-20261209T070546Z/source/include/configs/husky.h:22:#define SECURE_DRAM_SIZE         0x0A000000ULL
+/home/builder/husky-uboot-targeted-build-20261209T070546Z/source/include/configs/husky.h:23:#define SECURE_DRAM_END          (SECURE_DRAM_BASE + SECURE_DRAM_SIZE)
+/home/builder/husky-uboot-targeted-build-20261209T070546Z/source/include/configs/husky.h:25:/* Usable DRAM banks: the secure interval is excluded from both banks. */
+/home/builder/husky-uboot-targeted-build-20261209T070546Z/source/include/configs/husky.h:26:#define HUSKY_DRAM_BANK0_BASE    HUSKY_DRAM_BASE
+/home/builder/husky-uboot-targeted-build-20261209T070546Z/source/include/configs/husky.h:27:#define HUSKY_DRAM_BANK0_SIZE    (SECURE_DRAM_BASE - HUSKY_DRAM_BASE)
+/home/builder/husky-uboot-targeted-build-20261209T070546Z/source/include/configs/husky.h:28:#define HUSKY_DRAM_BANK1_BASE    SECURE_DRAM_END
+/home/builder/husky-uboot-targeted-build-20261209T070546Z/source/include/configs/husky.h:29:#define HUSKY_DRAM_BANK1_SIZE    (HUSKY_DRAM_END - HUSKY_DRAM_BANK1_BASE)
+/home/builder/husky-uboot-targeted-build-20261209T070546Z/source/include/configs/husky.h:30:#define HUSKY_DRAM_USABLE_SIZE   (HUSKY_DRAM_BANK0_SIZE + HUSKY_DRAM_BANK1_SIZE)
+/home/builder/husky-uboot-targeted-build-20261209T070546Z/source/include/configs/husky.h:33:#define CFG_SYS_SDRAM_BASE       HUSKY_DRAM_BASE
+/home/builder/husky-uboot-targeted-build-20261209T070546Z/source/include/configs/husky.h:35:/* U-Boot link address is configured by CONFIG_TEXT_BASE. */
+/home/builder/husky-uboot-targeted-build-20261209T070546Z/source/include/configs/husky.h:46:#define UFS_BASE                 0x13200000
+/home/builder/husky-uboot-targeted-build-20261209T070546Z/source/board/google/husky/husky.c:5: * This code describes already-initialized DRAM. It does not train or
+/home/builder/husky-uboot-targeted-build-20261209T070546Z/source/board/google/husky/husky.c:18:#if CONFIG_NR_DRAM_BANKS != 2
+/home/builder/husky-uboot-targeted-build-20261209T070546Z/source/board/google/husky/husky.c:19:#error "Husky memory map requires CONFIG_NR_DRAM_BANKS=2"
+/home/builder/husky-uboot-targeted-build-20261209T070546Z/source/board/google/husky/husky.c:25: * Total usable RAM excludes [SECURE_DRAM_BASE, SECURE_DRAM_END).
+/home/builder/husky-uboot-targeted-build-20261209T070546Z/source/board/google/husky/husky.c:28:gd->ram_size = HUSKY_DRAM_USABLE_SIZE;
+/home/builder/husky-uboot-targeted-build-20261209T070546Z/source/board/google/husky/husky.c:35:gd->dram[0].start = HUSKY_DRAM_BANK0_BASE;
+/home/builder/husky-uboot-targeted-build-20261209T070546Z/source/board/google/husky/husky.c:36:gd->dram[0].size = HUSKY_DRAM_BANK0_SIZE;
+/home/builder/husky-uboot-targeted-build-20261209T070546Z/source/board/google/husky/husky.c:38:gd->dram[1].start = HUSKY_DRAM_BANK1_BASE;
+/home/builder/husky-uboot-targeted-build-20261209T070546Z/source/board/google/husky/husky.c:39:gd->dram[1].size = HUSKY_DRAM_BANK1_SIZE;
+/home/builder/husky-uboot-targeted-build-20261209T070546Z/source/board/google/husky/husky.c:48:HUSKY_DRAM_BANK0_BASE,
+/home/builder/husky-uboot-targeted-build-20261209T070546Z/source/board/google/husky/husky.c:49:HUSKY_DRAM_BANK1_BASE,
+/home/builder/husky-uboot-targeted-build-20261209T070546Z/source/board/google/husky/husky.c:52:HUSKY_DRAM_BANK0_SIZE,
+/home/builder/husky-uboot-targeted-build-20261209T070546Z/source/board/google/husky/husky.c:53:HUSKY_DRAM_BANK1_SIZE,
+/home/builder/husky-uboot-targeted-build-20261209T070546Z/source/board/google/husky/husky.c:63:return fdt_fixup_memory_banks(blob, start, size, ARRAY_SIZE(start));
+/home/builder/husky-uboot-targeted-build-20261209T070546Z/source/configs/husky_defconfig:9:# Canonical normalized DRAM map: two banks around the secure carve-out.
+/home/builder/husky-uboot-targeted-build-20261209T070546Z/source/configs/husky_defconfig:10:CONFIG_NR_DRAM_BANKS=2
+/home/builder/husky-uboot-targeted-build-20261209T070546Z/source/configs/husky_defconfig:11:CONFIG_TEXT_BASE=0x80200000
+/home/builder/husky-uboot-targeted-build-20261209T070546Z/source/configs/husky_defconfig:24:CONFIG_DEBUG_UART_BASE=0x10870000
+/home/builder/husky-uboot-targeted-build-20261209T070546Z/source/configs/husky_defconfig:46:CONFIG_USB_FASTBOOT_BUF_SIZE=0x10000000
+
+===== LINKER AND STARTUP LAYOUT =====
+/home/builder/husky-uboot-targeted-build-20261209T070546Z/source/arch/arm/cpu/arm11/sctlr.S
+/home/builder/husky-uboot-targeted-build-20261209T070546Z/source/arch/arm/cpu/arm1136/mx31/relocate.S
+/home/builder/husky-uboot-targeted-build-20261209T070546Z/source/arch/arm/cpu/arm1136/start.S
+/home/builder/husky-uboot-targeted-build-20261209T070546Z/source/arch/arm/cpu/arm1136/u-boot-spl.lds
+/home/builder/husky-uboot-targeted-build-20261209T070546Z/source/arch/arm/cpu/arm1176/start.S
+/home/builder/husky-uboot-targeted-build-20261209T070546Z/source/arch/arm/cpu/arm720t/start.S
+/home/builder/husky-uboot-targeted-build-20261209T070546Z/source/arch/arm/cpu/arm920t/start.S
+/home/builder/husky-uboot-targeted-build-20261209T070546Z/source/arch/arm/cpu/arm926ejs/mxs/start.S
+/home/builder/husky-uboot-targeted-build-20261209T070546Z/source/arch/arm/cpu/arm926ejs/mxs/u-boot-spl.lds
+/home/builder/husky-uboot-targeted-build-20261209T070546Z/source/arch/arm/cpu/arm926ejs/start.S
+/home/builder/husky-uboot-targeted-build-20261209T070546Z/source/arch/arm/cpu/arm926ejs/sunxi/fel_utils.S
+/home/builder/husky-uboot-targeted-build-20261209T070546Z/source/arch/arm/cpu/arm926ejs/sunxi/u-boot-spl.lds
+/home/builder/husky-uboot-targeted-build-20261209T070546Z/source/arch/arm/cpu/arm946es/start.S
+/home/builder/husky-uboot-targeted-build-20261209T070546Z/source/arch/arm/cpu/armv7/cache_v7_asm.S
+/home/builder/husky-uboot-targeted-build-20261209T070546Z/source/arch/arm/cpu/armv7/lowlevel_init.S
+/home/builder/husky-uboot-targeted-build-20261209T070546Z/source/arch/arm/cpu/armv7/ls102xa/psci.S
+/home/builder/husky-uboot-targeted-build-20261209T070546Z/source/arch/arm/cpu/armv7/nonsec_virt.S
+/home/builder/husky-uboot-targeted-build-20261209T070546Z/source/arch/arm/cpu/armv7/psci.S
+/home/builder/husky-uboot-targeted-build-20261209T070546Z/source/arch/arm/cpu/armv7/s5p4418/relocate.S
+/home/builder/husky-uboot-targeted-build-20261209T070546Z/source/arch/arm/cpu/armv7/sctlr.S
+/home/builder/husky-uboot-targeted-build-20261209T070546Z/source/arch/arm/cpu/armv7/smccc-call.S
+/home/builder/husky-uboot-targeted-build-20261209T070546Z/source/arch/arm/cpu/armv7/start.S
+/home/builder/husky-uboot-targeted-build-20261209T070546Z/source/arch/arm/cpu/armv7/sunxi/fel_utils.S
+/home/builder/husky-uboot-targeted-build-20261209T070546Z/source/arch/arm/cpu/armv7/sunxi/u-boot-spl.lds
+/home/builder/husky-uboot-targeted-build-20261209T070546Z/source/arch/arm/cpu/armv7m/start.S
+/home/builder/husky-uboot-targeted-build-20261209T070546Z/source/arch/arm/cpu/armv8/acpi_park_v8.S
+/home/builder/husky-uboot-targeted-build-20261209T070546Z/source/arch/arm/cpu/armv8/bcmns3/lowlevel.S
+/home/builder/husky-uboot-targeted-build-20261209T070546Z/source/arch/arm/cpu/armv8/cache.S
+/home/builder/husky-uboot-targeted-build-20261209T070546Z/source/arch/arm/cpu/armv8/exceptions.S
+/home/builder/husky-uboot-targeted-build-20261209T070546Z/source/arch/arm/cpu/armv8/fel_utils.S
+/home/builder/husky-uboot-targeted-build-20261209T070546Z/source/arch/arm/cpu/armv8/fsl-layerscape/lowlevel.S
+/home/builder/husky-uboot-targeted-build-20261209T070546Z/source/arch/arm/cpu/armv8/fsl-layerscape/ls1043a_psci.S
+/home/builder/husky-uboot-targeted-build-20261209T070546Z/source/arch/arm/cpu/armv8/fsl-layerscape/spintable.S
+/home/builder/husky-uboot-targeted-build-20261209T070546Z/source/arch/arm/cpu/armv8/psci.S
+/home/builder/husky-uboot-targeted-build-20261209T070546Z/source/arch/arm/cpu/armv8/sec_firmware_asm.S
+/home/builder/husky-uboot-targeted-build-20261209T070546Z/source/arch/arm/cpu/armv8/sha1_ce_core.S
+/home/builder/husky-uboot-targeted-build-20261209T070546Z/source/arch/arm/cpu/armv8/sha256_ce_core.S
+/home/builder/husky-uboot-targeted-build-20261209T070546Z/source/arch/arm/cpu/armv8/sha512_ce_core.S
+/home/builder/husky-uboot-targeted-build-20261209T070546Z/source/arch/arm/cpu/armv8/smccc-call.S
+/home/builder/husky-uboot-targeted-build-20261209T070546Z/source/arch/arm/cpu/armv8/spin_table_v8.S
+/home/builder/husky-uboot-targeted-build-20261209T070546Z/source/arch/arm/cpu/armv8/start.S
+/home/builder/husky-uboot-targeted-build-20261209T070546Z/source/arch/arm/cpu/armv8/tlb.S
+/home/builder/husky-uboot-targeted-build-20261209T070546Z/source/arch/arm/cpu/armv8/transition.S
+/home/builder/husky-uboot-targeted-build-20261209T070546Z/source/arch/arm/cpu/armv8/u-boot-spl.lds
+/home/builder/husky-uboot-targeted-build-20261209T070546Z/source/arch/arm/cpu/armv8/u-boot.lds
+/home/builder/husky-uboot-targeted-build-20261209T070546Z/source/arch/arm/cpu/armv8/xen/hypercall.S
+/home/builder/husky-uboot-targeted-build-20261209T070546Z/source/arch/arm/cpu/armv8/xen/lowlevel_init.S
+/home/builder/husky-uboot-targeted-build-20261209T070546Z/source/arch/arm/cpu/u-boot-spl.lds
+/home/builder/husky-uboot-targeted-build-20261209T070546Z/source/arch/arm/cpu/u-boot.lds
+/home/builder/husky-uboot-targeted-build-20261209T070546Z/source/arch/arm/include/asm/arch-mx6/mx6_plugin.S
+/home/builder/husky-uboot-targeted-build-20261209T070546Z/source/arch/arm/include/asm/arch-mx7/mx7_plugin.S
+/home/builder/husky-uboot-targeted-build-20261209T070546Z/source/arch/arm/include/asm/arch-mx7ulp/mx7ulp_plugin.S
+/home/builder/husky-uboot-targeted-build-20261209T070546Z/source/arch/arm/include/debug/8250.S
+/home/builder/husky-uboot-targeted-build-20261209T070546Z/source/arch/arm/lib/ashldi3.S
+/home/builder/husky-uboot-targeted-build-20261209T070546Z/source/arch/arm/lib/ashrdi3.S
+/home/builder/husky-uboot-targeted-build-20261209T070546Z/source/arch/arm/lib/bitops.S
+/home/builder/husky-uboot-targeted-build-20261209T070546Z/source/arch/arm/lib/bootm-optee.S
+/home/builder/husky-uboot-targeted-build-20261209T070546Z/source/arch/arm/lib/ccn504.S
+/home/builder/husky-uboot-targeted-build-20261209T070546Z/source/arch/arm/lib/crt0.S
+/home/builder/husky-uboot-targeted-build-20261209T070546Z/source/arch/arm/lib/crt0_64.S
+/home/builder/husky-uboot-targeted-build-20261209T070546Z/source/arch/arm/lib/crt0_aarch64_efi.S
+/home/builder/husky-uboot-targeted-build-20261209T070546Z/source/arch/arm/lib/crt0_arm_efi.S
+/home/builder/husky-uboot-targeted-build-20261209T070546Z/source/arch/arm/lib/debug.S
+/home/builder/husky-uboot-targeted-build-20261209T070546Z/source/arch/arm/lib/div64.S
+/home/builder/husky-uboot-targeted-build-20261209T070546Z/source/arch/arm/lib/elf_aarch64_efi.lds
+/home/builder/husky-uboot-targeted-build-20261209T070546Z/source/arch/arm/lib/elf_arm_efi.lds
+/home/builder/husky-uboot-targeted-build-20261209T070546Z/source/arch/arm/lib/gic_64.S
+/home/builder/husky-uboot-targeted-build-20261209T070546Z/source/arch/arm/lib/lib1funcs.S
+/home/builder/husky-uboot-targeted-build-20261209T070546Z/source/arch/arm/lib/lshrdi3.S
+/home/builder/husky-uboot-targeted-build-20261209T070546Z/source/arch/arm/lib/memcpy-arm64.S
+/home/builder/husky-uboot-targeted-build-20261209T070546Z/source/arch/arm/lib/memcpy.S
+/home/builder/husky-uboot-targeted-build-20261209T070546Z/source/arch/arm/lib/memset-arm64.S
+/home/builder/husky-uboot-targeted-build-20261209T070546Z/source/arch/arm/lib/memset.S
+/home/builder/husky-uboot-targeted-build-20261209T070546Z/source/arch/arm/lib/muldi3.S
+/home/builder/husky-uboot-targeted-build-20261209T070546Z/source/arch/arm/lib/relocate.S
+/home/builder/husky-uboot-targeted-build-20261209T070546Z/source/arch/arm/lib/relocate_64.S
+/home/builder/husky-uboot-targeted-build-20261209T070546Z/source/arch/arm/lib/semihosting.S
+/home/builder/husky-uboot-targeted-build-20261209T070546Z/source/arch/arm/lib/setjmp.S
+/home/builder/husky-uboot-targeted-build-20261209T070546Z/source/arch/arm/lib/setjmp_aarch64.S
+/home/builder/husky-uboot-targeted-build-20261209T070546Z/source/arch/arm/lib/uldivmod.S
+/home/builder/husky-uboot-targeted-build-20261209T070546Z/source/arch/arm/lib/vectors.S
+/home/builder/husky-uboot-targeted-build-20261209T070546Z/source/arch/arm/lib/vectors_m.S
+/home/builder/husky-uboot-targeted-build-20261209T070546Z/source/arch/arm/mach-apple/lowlevel_init.S
+/home/builder/husky-uboot-targeted-build-20261209T070546Z/source/arch/arm/mach-aspeed/ast2500/lowlevel_init.S
+/home/builder/husky-uboot-targeted-build-20261209T070546Z/source/arch/arm/mach-aspeed/ast2600/lowlevel_init.S
+/home/builder/husky-uboot-targeted-build-20261209T070546Z/source/arch/arm/mach-aspeed/ast2600/u-boot-spl.lds
+/home/builder/husky-uboot-targeted-build-20261209T070546Z/source/arch/arm/mach-aspeed/ast2700/lowlevel_init.S
+/home/builder/husky-uboot-targeted-build-20261209T070546Z/source/arch/arm/mach-at91/arm920t/lowlevel_init.S
+/home/builder/husky-uboot-targeted-build-20261209T070546Z/source/arch/arm/mach-at91/arm926ejs/lowlevel_init.S
+/home/builder/husky-uboot-targeted-build-20261209T070546Z/source/arch/arm/mach-at91/arm926ejs/u-boot-spl.lds
+/home/builder/husky-uboot-targeted-build-20261209T070546Z/source/arch/arm/mach-at91/armv7/u-boot-spl.lds
+/home/builder/husky-uboot-targeted-build-20261209T070546Z/source/arch/arm/mach-at91/bootparams_atmel.S
+/home/builder/husky-uboot-targeted-build-20261209T070546Z/source/arch/arm/mach-bcm283x/lowlevel_init.S
+/home/builder/husky-uboot-targeted-build-20261209T070546Z/source/arch/arm/mach-bcmstb/lowlevel_init.S
+/home/builder/husky-uboot-targeted-build-20261209T070546Z/source/arch/arm/mach-exynos/sec_boot.S
+/home/builder/husky-uboot-targeted-build-20261209T070546Z/source/arch/arm/mach-imx/imx8/lowlevel_init.S
+/home/builder/husky-uboot-targeted-build-20261209T070546Z/source/arch/arm/mach-imx/imx8m/lowlevel_init.S
+/home/builder/husky-uboot-targeted-build-20261209T070546Z/source/arch/arm/mach-imx/imx8ulp/lowlevel_init.S
+/home/builder/husky-uboot-targeted-build-20261209T070546Z/source/arch/arm/mach-imx/imx9/lowlevel_init.S
+/home/builder/husky-uboot-targeted-build-20261209T070546Z/source/arch/arm/mach-imx/mx5/lowlevel_init.S
+/home/builder/husky-uboot-targeted-build-20261209T070546Z/source/arch/arm/mach-imx/mx7/psci-suspend.S
+/home/builder/husky-uboot-targeted-build-20261209T070546Z/source/arch/arm/mach-k3/arm64/cache.S
+/home/builder/husky-uboot-targeted-build-20261209T070546Z/source/arch/arm/mach-k3/r5/lowlevel_init.S
+/home/builder/husky-uboot-targeted-build-20261209T070546Z/source/arch/arm/mach-kirkwood/lowlevel.S
+/home/builder/husky-uboot-targeted-build-20261209T070546Z/source/arch/arm/mach-lpc32xx/lowlevel_init.S
+/home/builder/husky-uboot-targeted-build-20261209T070546Z/source/arch/arm/mach-mediatek/mt7623/lowlevel_init.S
+/home/builder/husky-uboot-targeted-build-20261209T070546Z/source/arch/arm/mach-mediatek/mt7629/lowlevel_init.S
+/home/builder/husky-uboot-targeted-build-20261209T070546Z/source/arch/arm/mach-mediatek/mt7981/lowlevel_init.S
+/home/builder/husky-uboot-targeted-build-20261209T070546Z/source/arch/arm/mach-mediatek/mt7986/lowlevel_init.S
+/home/builder/husky-uboot-targeted-build-20261209T070546Z/source/arch/arm/mach-mediatek/mt7987/lowlevel_init.S
+/home/builder/husky-uboot-targeted-build-20261209T070546Z/source/arch/arm/mach-mediatek/mt7988/lowlevel_init.S
+/home/builder/husky-uboot-targeted-build-20261209T070546Z/source/arch/arm/mach-mediatek/mt8512/lowlevel_init.S
+/home/builder/husky-uboot-targeted-build-20261209T070546Z/source/arch/arm/mach-mediatek/mt8518/lowlevel_init.S
+/home/builder/husky-uboot-targeted-build-20261209T070546Z/source/arch/arm/mach-mvebu/armada8k/cache_llc.S
+/home/builder/husky-uboot-targeted-build-20261209T070546Z/source/arch/arm/mach-mvebu/lowlevel.S
+/home/builder/husky-uboot-targeted-build-20261209T070546Z/source/arch/arm/mach-mvebu/lowlevel_spl.S
+/home/builder/husky-uboot-targeted-build-20261209T070546Z/source/arch/arm/mach-nexell/reg-call.S
+/home/builder/husky-uboot-targeted-build-20261209T070546Z/source/arch/arm/mach-npcm/npcm7xx/l2_cache_pl310_init.S
+/home/builder/husky-uboot-targeted-build-20261209T070546Z/source/arch/arm/mach-octeontx/lowlevel_init.S
+/home/builder/husky-uboot-targeted-build-20261209T070546Z/source/arch/arm/mach-octeontx2/lowlevel_init.S
+/home/builder/husky-uboot-targeted-build-20261209T070546Z/source/arch/arm/mach-omap2/lowlevel_init.S
+/home/builder/husky-uboot-targeted-build-20261209T070546Z/source/arch/arm/mach-omap2/omap3/lowlevel_init.S
+/home/builder/husky-uboot-targeted-build-20261209T070546Z/source/arch/arm/mach-omap2/omap5/sec_entry_cpu1.S
+/home/builder/husky-uboot-targeted-build-20261209T070546Z/source/arch/arm/mach-omap2/u-boot-spl.lds
+/home/builder/husky-uboot-targeted-build-20261209T070546Z/source/arch/arm/mach-renesas/lowlevel_init_ca15.S
+/home/builder/husky-uboot-targeted-build-20261209T070546Z/source/arch/arm/mach-renesas/lowlevel_init_gen3.S
+/home/builder/husky-uboot-targeted-build-20261209T070546Z/source/arch/arm/mach-renesas/u-boot-rsip.lds
+/home/builder/husky-uboot-targeted-build-20261209T070546Z/source/arch/arm/mach-rockchip/u-boot-tpl-v8.lds
+/home/builder/husky-uboot-targeted-build-20261209T070546Z/source/arch/arm/mach-s5pc1xx/reset.S
+/home/builder/husky-uboot-targeted-build-20261209T070546Z/source/arch/arm/mach-socfpga/lowlevel_init_soc64.S
+/home/builder/husky-uboot-targeted-build-20261209T070546Z/source/arch/arm/mach-sunxi/rmr_switch.S
+/home/builder/husky-uboot-targeted-build-20261209T070546Z/source/arch/arm/mach-tegra/psci.S
+/home/builder/husky-uboot-targeted-build-20261209T070546Z/source/arch/arm/mach-tegra/tegra186/cache.S
+/home/builder/husky-uboot-targeted-build-20261209T070546Z/source/arch/arm/mach-uniphier/arm32/debug_ll.S
+/home/builder/husky-uboot-targeted-build-20261209T070546Z/source/arch/arm/mach-uniphier/arm32/late_lowlevel_init.S
+/home/builder/husky-uboot-targeted-build-20261209T070546Z/source/arch/arm/mach-uniphier/arm32/lowlevel_init.S
+/home/builder/husky-uboot-targeted-build-20261209T070546Z/source/arch/arm/mach-uniphier/arm32/psci_smp.S
+/home/builder/husky-uboot-targeted-build-20261209T070546Z/source/arch/arm/mach-versal2/lowlevel_init.S
+/home/builder/husky-uboot-targeted-build-20261209T070546Z/source/arch/arm/mach-zynq/lowlevel_init.S
+/home/builder/husky-uboot-targeted-build-20261209T070546Z/source/arch/arm/mach-zynq/u-boot-spl.lds
+/home/builder/husky-uboot-targeted-build-20261209T070546Z/source/arch/arm/mach-zynq/u-boot.lds
+/home/builder/husky-uboot-targeted-build-20261209T070546Z/source/arch/arm/cpu/u-boot.lds:14:ENTRY(_start)
+/home/builder/husky-uboot-targeted-build-20261209T070546Z/source/arch/arm/cpu/u-boot.lds:15:SECTIONS
+/home/builder/husky-uboot-targeted-build-20261209T070546Z/source/arch/arm/cpu/u-boot.lds:38:	__image_copy_start = ADDR(.text);
+/home/builder/husky-uboot-targeted-build-20261209T070546Z/source/arch/arm/cpu/u-boot.lds:47:		__efi_runtime_start = .;
+/home/builder/husky-uboot-targeted-build-20261209T070546Z/source/arch/arm/cpu/u-boot.lds:62:	.__secure_start
+/home/builder/husky-uboot-targeted-build-20261209T070546Z/source/arch/arm/cpu/u-boot.lds:67:		KEEP(*(.__secure_start))
+/home/builder/husky-uboot-targeted-build-20261209T070546Z/source/arch/arm/cpu/u-boot.lds:72:#define __ARMV7_PSCI_STACK_IN_RAM
+/home/builder/husky-uboot-targeted-build-20261209T070546Z/source/arch/arm/cpu/u-boot.lds:78:		AT(ADDR(.__secure_start) + SIZEOF(.__secure_start))
+/home/builder/husky-uboot-targeted-build-20261209T070546Z/source/arch/arm/cpu/u-boot.lds:91:#ifdef __ARMV7_PSCI_STACK_IN_RAM
+/home/builder/husky-uboot-targeted-build-20261209T070546Z/source/arch/arm/cpu/u-boot.lds:97:		KEEP(*(.__secure_stack_start))
+/home/builder/husky-uboot-targeted-build-20261209T070546Z/source/arch/arm/cpu/u-boot.lds:100:		. = . + CONFIG_ARMV7_PSCI_NR_CPUS * ARM_PSCI_STACK_SIZE;
+/home/builder/husky-uboot-targeted-build-20261209T070546Z/source/arch/arm/cpu/u-boot.lds:105:		KEEP(*(.__secure_stack_end))
+/home/builder/husky-uboot-targeted-build-20261209T070546Z/source/arch/arm/cpu/u-boot.lds:109:		 * We are not checking (__secure_end - __secure_start) here,
+/home/builder/husky-uboot-targeted-build-20261209T070546Z/source/arch/arm/cpu/u-boot.lds:119:#ifndef __ARMV7_PSCI_STACK_IN_RAM
+/home/builder/husky-uboot-targeted-build-20261209T070546Z/source/arch/arm/cpu/u-boot.lds:126:	.__secure_end : AT(ADDR(.__secure_end)) {
+/home/builder/husky-uboot-targeted-build-20261209T070546Z/source/arch/arm/cpu/u-boot.lds:127:		*(.__secure_end)
+/home/builder/husky-uboot-targeted-build-20261209T070546Z/source/arch/arm/cpu/u-boot.lds:150:		__efi_runtime_rel_start = .;
+/home/builder/husky-uboot-targeted-build-20261209T070546Z/source/arch/arm/cpu/u-boot.lds:157:	__image_copy_end = .;
+/home/builder/husky-uboot-targeted-build-20261209T070546Z/source/arch/arm/cpu/u-boot.lds:160:	 * if CONFIG_USE_ARCH_MEMSET is not selected __bss_end - __bss_start
+/home/builder/husky-uboot-targeted-build-20261209T070546Z/source/arch/arm/cpu/u-boot.lds:164:		__rel_dyn_start = .;
+/home/builder/husky-uboot-targeted-build-20261209T070546Z/source/arch/arm/cpu/u-boot.lds:166:		__rel_dyn_end = .;
+/home/builder/husky-uboot-targeted-build-20261209T070546Z/source/arch/arm/cpu/u-boot.lds:179:		__bss_start = .;
+/home/builder/husky-uboot-targeted-build-20261209T070546Z/source/arch/arm/cpu/u-boot.lds:182:		__bss_end = .;
+/home/builder/husky-uboot-targeted-build-20261209T070546Z/source/arch/arm/cpu/arm1136/u-boot-spl.lds:11:MEMORY { .sram : ORIGIN = IMAGE_TEXT_BASE,\
+/home/builder/husky-uboot-targeted-build-20261209T070546Z/source/arch/arm/cpu/arm1136/u-boot-spl.lds:12:		LENGTH = IMAGE_MAX_SIZE }
+/home/builder/husky-uboot-targeted-build-20261209T070546Z/source/arch/arm/cpu/arm1136/u-boot-spl.lds:13:MEMORY { .sdram : ORIGIN = CONFIG_SPL_BSS_START_ADDR, \
+/home/builder/husky-uboot-targeted-build-20261209T070546Z/source/arch/arm/cpu/arm1136/u-boot-spl.lds:14:		LENGTH = CONFIG_SPL_BSS_MAX_SIZE }
+/home/builder/husky-uboot-targeted-build-20261209T070546Z/source/arch/arm/cpu/arm1136/u-boot-spl.lds:18:ENTRY(_start)
+/home/builder/husky-uboot-targeted-build-20261209T070546Z/source/arch/arm/cpu/arm1136/u-boot-spl.lds:19:SECTIONS
+/home/builder/husky-uboot-targeted-build-20261209T070546Z/source/arch/arm/cpu/arm1136/u-boot-spl.lds:23:	__start = .;
+/home/builder/husky-uboot-targeted-build-20261209T070546Z/source/arch/arm/cpu/arm1136/u-boot-spl.lds:37:	__image_copy_end = .;
+/home/builder/husky-uboot-targeted-build-20261209T070546Z/source/arch/arm/cpu/arm1136/u-boot-spl.lds:43:		__bss_start = .;
+/home/builder/husky-uboot-targeted-build-20261209T070546Z/source/arch/arm/cpu/arm1136/u-boot-spl.lds:46:		__bss_end = .;
+/home/builder/husky-uboot-targeted-build-20261209T070546Z/source/arch/arm/cpu/armv7/sunxi/u-boot-spl.lds:16:MEMORY { .sram : ORIGIN = IMAGE_TEXT_BASE,\
+/home/builder/husky-uboot-targeted-build-20261209T070546Z/source/arch/arm/cpu/armv7/sunxi/u-boot-spl.lds:17:		LENGTH = IMAGE_MAX_SIZE }
+/home/builder/husky-uboot-targeted-build-20261209T070546Z/source/arch/arm/cpu/armv7/sunxi/u-boot-spl.lds:18:MEMORY { .sdram : ORIGIN = CONFIG_SPL_BSS_START_ADDR, \
+/home/builder/husky-uboot-targeted-build-20261209T070546Z/source/arch/arm/cpu/armv7/sunxi/u-boot-spl.lds:19:		LENGTH = CONFIG_SPL_BSS_MAX_SIZE }
+/home/builder/husky-uboot-targeted-build-20261209T070546Z/source/arch/arm/cpu/armv7/sunxi/u-boot-spl.lds:23:ENTRY(_start)
+/home/builder/husky-uboot-targeted-build-20261209T070546Z/source/arch/arm/cpu/armv7/sunxi/u-boot-spl.lds:24:SECTIONS
+/home/builder/husky-uboot-targeted-build-20261209T070546Z/source/arch/arm/cpu/armv7/sunxi/u-boot-spl.lds:28:		__start = .;
+/home/builder/husky-uboot-targeted-build-20261209T070546Z/source/arch/arm/cpu/armv7/sunxi/u-boot-spl.lds:46:	__image_copy_end = .;
+/home/builder/husky-uboot-targeted-build-20261209T070546Z/source/arch/arm/cpu/armv7/sunxi/u-boot-spl.lds:53:		__bss_start = .;
+/home/builder/husky-uboot-targeted-build-20261209T070546Z/source/arch/arm/cpu/armv7/sunxi/u-boot-spl.lds:56:		__bss_end = .;
+/home/builder/husky-uboot-targeted-build-20261209T070546Z/source/arch/arm/cpu/armv7/lowlevel_init.S:29:#if CONFIG_IS_ENABLED(HAVE_INIT_STACK)
+/home/builder/husky-uboot-targeted-build-20261209T070546Z/source/arch/arm/cpu/armv7/lowlevel_init.S:30:	ldr	sp, =CONFIG_VAL(STACK)
+/home/builder/husky-uboot-targeted-build-20261209T070546Z/source/arch/arm/cpu/armv7/lowlevel_init.S:32:	ldr	sp, =SYS_INIT_SP_ADDR
+/home/builder/husky-uboot-targeted-build-20261209T070546Z/source/arch/arm/cpu/armv7/start.S:55:	ldr	r1, _rel_dyn_start_ofs
+/home/builder/husky-uboot-targeted-build-20261209T070546Z/source/arch/arm/cpu/armv7/start.S:56:	add	r2, r0, r1	/* r2 <- Runtime &__rel_dyn_start */
+/home/builder/husky-uboot-targeted-build-20261209T070546Z/source/arch/arm/cpu/armv7/start.S:58:	add	r3, r0, r1	/* r3 <- Runtime &__rel_dyn_end */
+/home/builder/husky-uboot-targeted-build-20261209T070546Z/source/arch/arm/cpu/armv7/start.S:112:	ldr	r0, =_start
+/home/builder/husky-uboot-targeted-build-20261209T070546Z/source/arch/arm/cpu/armv7/start.S:290:#if CONFIG_IS_ENABLED(HAVE_INIT_STACK)
+/home/builder/husky-uboot-targeted-build-20261209T070546Z/source/arch/arm/cpu/armv7/start.S:291:	ldr	r0, =CONFIG_VAL(STACK)
+/home/builder/husky-uboot-targeted-build-20261209T070546Z/source/arch/arm/cpu/armv7/start.S:293:	ldr	r0, =(SYS_INIT_SP_ADDR)
+/home/builder/husky-uboot-targeted-build-20261209T070546Z/source/arch/arm/cpu/armv7/start.S:426:_rel_dyn_start_ofs:
+/home/builder/husky-uboot-targeted-build-20261209T070546Z/source/arch/arm/cpu/armv7/start.S:427:	.word	__rel_dyn_start - pie_fixup
+/home/builder/husky-uboot-targeted-build-20261209T070546Z/source/arch/arm/cpu/armv7/start.S:429:	.word	__rel_dyn_end - pie_fixup
+/home/builder/husky-uboot-targeted-build-20261209T070546Z/source/arch/arm/cpu/armv7/psci.S:261:@ --------------------  __secure_stack_end
+/home/builder/husky-uboot-targeted-build-20261209T070546Z/source/arch/arm/cpu/armv7/psci.S:267:@ |------------------|  __secure_stack_end - 1KB
+/home/builder/husky-uboot-targeted-build-20261209T070546Z/source/arch/arm/cpu/armv7/psci.S:272:@ --------------------  __secure_stack_start
+/home/builder/husky-uboot-targeted-build-20261209T070546Z/source/arch/arm/cpu/armv7/psci.S:276:	@ stack top = __secure_stack_end - (cpuid << ARM_PSCI_STACK_SHIFT)
+/home/builder/husky-uboot-targeted-build-20261209T070546Z/source/arch/arm/cpu/armv7/psci.S:277:	ldr	r3, =__secure_stack_end
+/home/builder/husky-uboot-targeted-build-20261209T070546Z/source/arch/arm/cpu/armv7/psci.S:278:	sub	r0, r3, r0, LSL #ARM_PSCI_STACK_SHIFT
+/home/builder/husky-uboot-targeted-build-20261209T070546Z/source/arch/arm/cpu/arm926ejs/sunxi/u-boot-spl.lds:8:MEMORY { .sram : ORIGIN = CONFIG_SPL_TEXT_BASE,\
+/home/builder/husky-uboot-targeted-build-20261209T070546Z/source/arch/arm/cpu/arm926ejs/sunxi/u-boot-spl.lds:9:		LENGTH = CONFIG_SPL_MAX_SIZE }
+/home/builder/husky-uboot-targeted-build-20261209T070546Z/source/arch/arm/cpu/arm926ejs/sunxi/u-boot-spl.lds:10:MEMORY { .sdram : ORIGIN = CONFIG_SPL_BSS_START_ADDR, \
+/home/builder/husky-uboot-targeted-build-20261209T070546Z/source/arch/arm/cpu/arm926ejs/sunxi/u-boot-spl.lds:11:		LENGTH = CONFIG_SPL_BSS_MAX_SIZE }
+/home/builder/husky-uboot-targeted-build-20261209T070546Z/source/arch/arm/cpu/arm926ejs/sunxi/u-boot-spl.lds:15:ENTRY(_start)
+/home/builder/husky-uboot-targeted-build-20261209T070546Z/source/arch/arm/cpu/arm926ejs/sunxi/u-boot-spl.lds:16:SECTIONS
+/home/builder/husky-uboot-targeted-build-20261209T070546Z/source/arch/arm/cpu/arm926ejs/sunxi/u-boot-spl.lds:20:		__start = .;
+/home/builder/husky-uboot-targeted-build-20261209T070546Z/source/arch/arm/cpu/arm926ejs/sunxi/u-boot-spl.lds:37:	__image_copy_end = .;
+/home/builder/husky-uboot-targeted-build-20261209T070546Z/source/arch/arm/cpu/arm926ejs/sunxi/u-boot-spl.lds:44:		__bss_start = .;
+/home/builder/husky-uboot-targeted-build-20261209T070546Z/source/arch/arm/cpu/arm926ejs/sunxi/u-boot-spl.lds:47:		__bss_end = .;
+/home/builder/husky-uboot-targeted-build-20261209T070546Z/source/arch/arm/cpu/arm926ejs/mxs/start.S:47:	ldreq	sp, =SYS_INIT_SP_ADDR
+/home/builder/husky-uboot-targeted-build-20261209T070546Z/source/arch/arm/cpu/arm926ejs/mxs/u-boot-spl.lds:15:ENTRY(_start)
+/home/builder/husky-uboot-targeted-build-20261209T070546Z/source/arch/arm/cpu/arm926ejs/mxs/u-boot-spl.lds:16:SECTIONS
+/home/builder/husky-uboot-targeted-build-20261209T070546Z/source/arch/arm/cpu/arm926ejs/mxs/u-boot-spl.lds:18:	. = IMAGE_TEXT_BASE;
+/home/builder/husky-uboot-targeted-build-20261209T070546Z/source/arch/arm/cpu/arm926ejs/mxs/u-boot-spl.lds:38:		__bss_start = .;
+/home/builder/husky-uboot-targeted-build-20261209T070546Z/source/arch/arm/cpu/arm926ejs/mxs/u-boot-spl.lds:41:		__bss_end = .;
+/home/builder/husky-uboot-targeted-build-20261209T070546Z/source/arch/arm/cpu/arm1176/start.S:87:	sub	r2, r2, #(CFG_SYS_UBOOT_BASE - CONFIG_TEXT_BASE)
+/home/builder/husky-uboot-targeted-build-20261209T070546Z/source/arch/arm/cpu/armv8/u-boot.lds:15:ENTRY(_start)
+/home/builder/husky-uboot-targeted-build-20261209T070546Z/source/arch/arm/cpu/armv8/u-boot.lds:16:SECTIONS
+/home/builder/husky-uboot-targeted-build-20261209T070546Z/source/arch/arm/cpu/armv8/u-boot.lds:24:	__image_copy_start = ADDR(.text);
+/home/builder/husky-uboot-targeted-build-20261209T070546Z/source/arch/arm/cpu/armv8/u-boot.lds:32:                __efi_runtime_start = .;
+/home/builder/husky-uboot-targeted-build-20261209T070546Z/source/arch/arm/cpu/armv8/u-boot.lds:45:		__text_start = .;
+/home/builder/husky-uboot-targeted-build-20261209T070546Z/source/arch/arm/cpu/armv8/u-boot.lds:50:		__text_end = .;
+/home/builder/husky-uboot-targeted-build-20261209T070546Z/source/arch/arm/cpu/armv8/u-boot.lds:54:	.__secure_start :
+/home/builder/husky-uboot-targeted-build-20261209T070546Z/source/arch/arm/cpu/armv8/u-boot.lds:59:		KEEP(*(.__secure_start))
+/home/builder/husky-uboot-targeted-build-20261209T070546Z/source/arch/arm/cpu/armv8/u-boot.lds:64:#define __ARMV8_PSCI_STACK_IN_RAM
+/home/builder/husky-uboot-targeted-build-20261209T070546Z/source/arch/arm/cpu/armv8/u-boot.lds:69:		AT(ADDR(.__secure_start) + SIZEOF(.__secure_start))
+/home/builder/husky-uboot-targeted-build-20261209T070546Z/source/arch/arm/cpu/armv8/u-boot.lds:73:		__secure_svc_tbl_start = .;
+/home/builder/husky-uboot-targeted-build-20261209T070546Z/source/arch/arm/cpu/armv8/u-boot.lds:75:		__secure_svc_tbl_end = .;
+/home/builder/husky-uboot-targeted-build-20261209T070546Z/source/arch/arm/cpu/armv8/u-boot.lds:85:#ifdef __ARMV8_PSCI_STACK_IN_RAM
+/home/builder/husky-uboot-targeted-build-20261209T070546Z/source/arch/arm/cpu/armv8/u-boot.lds:91:		KEEP(*(.__secure_stack_start))
+/home/builder/husky-uboot-targeted-build-20261209T070546Z/source/arch/arm/cpu/armv8/u-boot.lds:93:		. = . + CONFIG_ARMV8_PSCI_NR_CPUS * ARM_PSCI_STACK_SIZE;
+/home/builder/husky-uboot-targeted-build-20261209T070546Z/source/arch/arm/cpu/armv8/u-boot.lds:97:		KEEP(*(.__secure_stack_end))
+/home/builder/husky-uboot-targeted-build-20261209T070546Z/source/arch/arm/cpu/armv8/u-boot.lds:100:#ifndef __ARMV8_PSCI_STACK_IN_RAM
+/home/builder/husky-uboot-targeted-build-20261209T070546Z/source/arch/arm/cpu/armv8/u-boot.lds:104:	.__secure_end : AT(ADDR(.__secure_end)) {
+/home/builder/husky-uboot-targeted-build-20261209T070546Z/source/arch/arm/cpu/armv8/u-boot.lds:105:		KEEP(*(.__secure_end))
+/home/builder/husky-uboot-targeted-build-20261209T070546Z/source/arch/arm/cpu/armv8/u-boot.lds:110:                __efi_runtime_rel_start = .;
+/home/builder/husky-uboot-targeted-build-20261209T070546Z/source/arch/arm/cpu/armv8/u-boot.lds:121:		__start_rodata = .;
+/home/builder/husky-uboot-targeted-build-20261209T070546Z/source/arch/arm/cpu/armv8/u-boot.lds:130:		__end_rodata = .;
+/home/builder/husky-uboot-targeted-build-20261209T070546Z/source/arch/arm/cpu/armv8/u-boot.lds:138:	    __start_data = .;
+/home/builder/husky-uboot-targeted-build-20261209T070546Z/source/arch/arm/cpu/armv8/u-boot.lds:143:	__image_copy_end = .;
+/home/builder/husky-uboot-targeted-build-20261209T070546Z/source/arch/arm/cpu/armv8/u-boot.lds:146:		__rel_dyn_start = .;
+/home/builder/husky-uboot-targeted-build-20261209T070546Z/source/arch/arm/cpu/armv8/u-boot.lds:148:		__rel_dyn_end = .;
+/home/builder/husky-uboot-targeted-build-20261209T070546Z/source/arch/arm/cpu/armv8/u-boot.lds:155:	 * arch/arm/lib/crt0_64.S assumes __bss_start - __bss_end % 8 == 0
+/home/builder/husky-uboot-targeted-build-20261209T070546Z/source/arch/arm/cpu/armv8/u-boot.lds:158:		__bss_start = .;
+/home/builder/husky-uboot-targeted-build-20261209T070546Z/source/arch/arm/cpu/armv8/u-boot.lds:161:		__bss_end = .;
+/home/builder/husky-uboot-targeted-build-20261209T070546Z/source/arch/arm/cpu/armv8/u-boot.lds:165:		__end_data = .;
+/home/builder/husky-uboot-targeted-build-20261209T070546Z/source/arch/arm/cpu/armv8/acpi_park_v8.S:28:	.word __secondary_pp_code_end - __secondary_pp_code_start
+/home/builder/husky-uboot-targeted-build-20261209T070546Z/source/arch/arm/cpu/armv8/acpi_park_v8.S:81:__secondary_pp_code_start:
+/home/builder/husky-uboot-targeted-build-20261209T070546Z/source/arch/arm/cpu/armv8/acpi_park_v8.S:82:.global acpi_pp_code_start
+/home/builder/husky-uboot-targeted-build-20261209T070546Z/source/arch/arm/cpu/armv8/acpi_park_v8.S:83:ENTRY(acpi_pp_code_start)
+/home/builder/husky-uboot-targeted-build-20261209T070546Z/source/arch/arm/cpu/armv8/acpi_park_v8.S:111:ENDPROC(acpi_pp_code_start)
+/home/builder/husky-uboot-targeted-build-20261209T070546Z/source/arch/arm/cpu/armv8/acpi_park_v8.S:113:__secondary_pp_code_end:
+/home/builder/husky-uboot-targeted-build-20261209T070546Z/source/arch/arm/cpu/armv8/fsl-layerscape/spintable.S:18:.global secondary_boot_code_start
+/home/builder/husky-uboot-targeted-build-20261209T070546Z/source/arch/arm/cpu/armv8/fsl-layerscape/spintable.S:19:secondary_boot_code_start:
+/home/builder/husky-uboot-targeted-build-20261209T070546Z/source/arch/arm/cpu/armv8/fsl-layerscape/spintable.S:20:	.quad __secondary_boot_code_start
+/home/builder/husky-uboot-targeted-build-20261209T070546Z/source/arch/arm/cpu/armv8/fsl-layerscape/spintable.S:24:	.quad __secondary_boot_code_end - __secondary_boot_code_start
+/home/builder/husky-uboot-targeted-build-20261209T070546Z/source/arch/arm/cpu/armv8/fsl-layerscape/spintable.S:29:__secondary_boot_code_start:
+/home/builder/husky-uboot-targeted-build-20261209T070546Z/source/arch/arm/cpu/armv8/fsl-layerscape/spintable.S:118:__secondary_boot_code_end:
+/home/builder/husky-uboot-targeted-build-20261209T070546Z/source/arch/arm/cpu/armv8/smccc-call.S:18:	.cfi_startproc
+/home/builder/husky-uboot-targeted-build-20261209T070546Z/source/arch/arm/cpu/armv8/cache.S:165: * void __asm_flush_dcache_range(start, end)
+/home/builder/husky-uboot-targeted-build-20261209T070546Z/source/arch/arm/cpu/armv8/cache.S:191: * void __asm_invalidate_dcache_range(start, end)
+/home/builder/husky-uboot-targeted-build-20261209T070546Z/source/arch/arm/cpu/armv8/start.S:19:.globl	_start
+/home/builder/husky-uboot-targeted-build-20261209T070546Z/source/arch/arm/cpu/armv8/start.S:20:_start:
+/home/builder/husky-uboot-targeted-build-20261209T070546Z/source/arch/arm/cpu/armv8/start.S:36:.globl	_TEXT_BASE
+/home/builder/husky-uboot-targeted-build-20261209T070546Z/source/arch/arm/cpu/armv8/start.S:37:_TEXT_BASE:
+/home/builder/husky-uboot-targeted-build-20261209T070546Z/source/arch/arm/cpu/armv8/start.S:38:	.quad	CONFIG_TEXT_BASE
+/home/builder/husky-uboot-targeted-build-20261209T070546Z/source/arch/arm/cpu/armv8/start.S:45:	.quad	_end - _start
+/home/builder/husky-uboot-targeted-build-20261209T070546Z/source/arch/arm/cpu/armv8/start.S:47:.globl	_bss_start_ofs
+/home/builder/husky-uboot-targeted-build-20261209T070546Z/source/arch/arm/cpu/armv8/start.S:48:_bss_start_ofs:
+/home/builder/husky-uboot-targeted-build-20261209T070546Z/source/arch/arm/cpu/armv8/start.S:49:	.quad	__bss_start - _start
+/home/builder/husky-uboot-targeted-build-20261209T070546Z/source/arch/arm/cpu/armv8/start.S:53:	.quad	__bss_end - _start
+/home/builder/husky-uboot-targeted-build-20261209T070546Z/source/arch/arm/cpu/armv8/start.S:63:	adr	x0, _start
+/home/builder/husky-uboot-targeted-build-20261209T070546Z/source/arch/arm/cpu/armv8/start.S:84:	adr	x0, _start		/* x0 <- Runtime value of _start */
+/home/builder/husky-uboot-targeted-build-20261209T070546Z/source/arch/arm/cpu/armv8/start.S:85:	ldr	x1, _TEXT_BASE		/* x1 <- Linked value of _start */
+/home/builder/husky-uboot-targeted-build-20261209T070546Z/source/arch/arm/cpu/armv8/start.S:88:	adrp    x2, __rel_dyn_start     /* x2 <- Runtime &__rel_dyn_start */
+/home/builder/husky-uboot-targeted-build-20261209T070546Z/source/arch/arm/cpu/armv8/start.S:89:	add     x2, x2, #:lo12:__rel_dyn_start
+/home/builder/husky-uboot-targeted-build-20261209T070546Z/source/arch/arm/cpu/armv8/start.S:90:	adrp    x3, __rel_dyn_end       /* x3 <- Runtime &__rel_dyn_end */
+/home/builder/husky-uboot-targeted-build-20261209T070546Z/source/arch/arm/cpu/armv8/start.S:91:	add     x3, x3, #:lo12:__rel_dyn_end
+/home/builder/husky-uboot-targeted-build-20261209T070546Z/source/arch/arm/cpu/armv8/u-boot-spl.lds:14:MEMORY { .sram : ORIGIN = IMAGE_TEXT_BASE,
+/home/builder/husky-uboot-targeted-build-20261209T070546Z/source/arch/arm/cpu/armv8/u-boot-spl.lds:15:		LENGTH = IMAGE_MAX_SIZE }
+/home/builder/husky-uboot-targeted-build-20261209T070546Z/source/arch/arm/cpu/armv8/u-boot-spl.lds:17:MEMORY { .sdram : ORIGIN = CONFIG_SPL_BSS_START_ADDR,
+/home/builder/husky-uboot-targeted-build-20261209T070546Z/source/arch/arm/cpu/armv8/u-boot-spl.lds:18:		LENGTH = CONFIG_SPL_BSS_MAX_SIZE }
+/home/builder/husky-uboot-targeted-build-20261209T070546Z/source/arch/arm/cpu/armv8/u-boot-spl.lds:23:ENTRY(_start)
+/home/builder/husky-uboot-targeted-build-20261209T070546Z/source/arch/arm/cpu/armv8/u-boot-spl.lds:24:SECTIONS
+/home/builder/husky-uboot-targeted-build-20261209T070546Z/source/arch/arm/cpu/armv8/u-boot-spl.lds:26:	__image_copy_start = ADDR(.text);
+/home/builder/husky-uboot-targeted-build-20261209T070546Z/source/arch/arm/cpu/armv8/u-boot-spl.lds:40:		*(.__data_start)
+/home/builder/husky-uboot-targeted-build-20261209T070546Z/source/arch/arm/cpu/armv8/u-boot-spl.lds:46:		*(.__data_save_start)
+/home/builder/husky-uboot-targeted-build-20261209T070546Z/source/arch/arm/cpu/armv8/u-boot-spl.lds:48:		*(.__data_save_end)
+/home/builder/husky-uboot-targeted-build-20261209T070546Z/source/arch/arm/cpu/armv8/u-boot-spl.lds:54:		__binman_sym_start = .;
+/home/builder/husky-uboot-targeted-build-20261209T070546Z/source/arch/arm/cpu/armv8/u-boot-spl.lds:56:		__binman_sym_end = .;
+/home/builder/husky-uboot-targeted-build-20261209T070546Z/source/arch/arm/cpu/armv8/u-boot-spl.lds:66:	__image_copy_end = .;
+/home/builder/husky-uboot-targeted-build-20261209T070546Z/source/arch/arm/cpu/armv8/u-boot-spl.lds:72:		__bss_start = .;
+/home/builder/husky-uboot-targeted-build-20261209T070546Z/source/arch/arm/cpu/armv8/u-boot-spl.lds:75:		__bss_end = .;
+/home/builder/husky-uboot-targeted-build-20261209T070546Z/source/arch/arm/cpu/armv8/u-boot-spl.lds:79:		__bss_start = .;
+/home/builder/husky-uboot-targeted-build-20261209T070546Z/source/arch/arm/cpu/armv8/u-boot-spl.lds:82:		__bss_end = .;
+/home/builder/husky-uboot-targeted-build-20261209T070546Z/source/arch/arm/cpu/armv8/u-boot-spl.lds:85:	__bss_size = __bss_end - __bss_start;
+/home/builder/husky-uboot-targeted-build-20261209T070546Z/source/arch/arm/cpu/armv8/psci.S:159:	adr	x9, __secure_svc_tbl_start
+/home/builder/husky-uboot-targeted-build-20261209T070546Z/source/arch/arm/cpu/armv8/psci.S:160:	adr	x10, __secure_svc_tbl_end
+/home/builder/husky-uboot-targeted-build-20261209T070546Z/source/arch/arm/cpu/armv8/psci.S:228:	adr	x9, __secure_stack_end
+/home/builder/husky-uboot-targeted-build-20261209T070546Z/source/arch/arm/cpu/armv8/psci.S:229:	lsl	x0, x0, #ARM_PSCI_STACK_SHIFT
+/home/builder/husky-uboot-targeted-build-20261209T070546Z/source/arch/arm/cpu/u-boot-spl.lds:11:ENTRY(_start)
+/home/builder/husky-uboot-targeted-build-20261209T070546Z/source/arch/arm/cpu/u-boot-spl.lds:12:SECTIONS
+/home/builder/husky-uboot-targeted-build-20261209T070546Z/source/arch/arm/cpu/u-boot-spl.lds:17:	__image_copy_start = ADDR(.text);
+/home/builder/husky-uboot-targeted-build-20261209T070546Z/source/arch/arm/cpu/u-boot-spl.lds:36:		__binman_sym_start = .;
+/home/builder/husky-uboot-targeted-build-20261209T070546Z/source/arch/arm/cpu/u-boot-spl.lds:38:		__binman_sym_end = .;
+/home/builder/husky-uboot-targeted-build-20261209T070546Z/source/arch/arm/cpu/u-boot-spl.lds:47:	__image_copy_end = .;
+/home/builder/husky-uboot-targeted-build-20261209T070546Z/source/arch/arm/cpu/u-boot-spl.lds:52:		__bss_start = .;
+/home/builder/husky-uboot-targeted-build-20261209T070546Z/source/arch/arm/cpu/u-boot-spl.lds:55:		__bss_end = .;
+/home/builder/husky-uboot-targeted-build-20261209T070546Z/source/arch/arm/cpu/u-boot-spl.lds:57:	__bss_size = __bss_end - __bss_start;
+/home/builder/husky-uboot-targeted-build-20261209T070546Z/source/arch/arm/cpu/u-boot-spl.lds:70:ASSERT(__image_copy_end - __image_copy_start <= (IMAGE_MAX_SIZE), \
+/home/builder/husky-uboot-targeted-build-20261209T070546Z/source/arch/arm/cpu/u-boot-spl.lds:78:ASSERT(__bss_end - __bss_start <= (CONFIG_SPL_BSS_MAX_SIZE), \
+/home/builder/husky-uboot-targeted-build-20261209T070546Z/source/arch/arm/cpu/u-boot-spl.lds:83:ASSERT(__bss_end - _start <= (CONFIG_SPL_MAX_FOOTPRINT), \
+/home/builder/husky-uboot-targeted-build-20261209T070546Z/source/arch/arm/lib/crt0_64.S:55: *    CONFIG_SPL_STACK_R). GD has retained values set by board_init_f().
+/home/builder/husky-uboot-targeted-build-20261209T070546Z/source/arch/arm/lib/crt0_64.S:72:#if CONFIG_IS_ENABLED(HAVE_INIT_STACK)
+/home/builder/husky-uboot-targeted-build-20261209T070546Z/source/arch/arm/lib/crt0_64.S:73:	ldr	x0, =CONFIG_VAL(STACK)
+/home/builder/husky-uboot-targeted-build-20261209T070546Z/source/arch/arm/lib/crt0_64.S:74:#elif defined(CONFIG_INIT_SP_RELATIVE)
+/home/builder/husky-uboot-targeted-build-20261209T070546Z/source/arch/arm/lib/crt0_64.S:76:	adrp	x0, __bss_start     /* x0 <- Runtime &__bss_start */
+/home/builder/husky-uboot-targeted-build-20261209T070546Z/source/arch/arm/lib/crt0_64.S:77:	add	x0, x0, #:lo12:__bss_start
+/home/builder/husky-uboot-targeted-build-20261209T070546Z/source/arch/arm/lib/crt0_64.S:79:	adr	x0, __bss_start
+/home/builder/husky-uboot-targeted-build-20261209T070546Z/source/arch/arm/lib/crt0_64.S:81:	add	x0, x0, #CONFIG_SYS_INIT_SP_BSS_OFFSET
+/home/builder/husky-uboot-targeted-build-20261209T070546Z/source/arch/arm/lib/crt0_64.S:83:	ldr	x0, =(SYS_INIT_SP_ADDR)
+/home/builder/husky-uboot-targeted-build-20261209T070546Z/source/arch/arm/lib/crt0_64.S:117:	adrp	x0, _start		/* x0 <- Runtime value of _start */
+/home/builder/husky-uboot-targeted-build-20261209T070546Z/source/arch/arm/lib/crt0_64.S:118:	add	x0, x0, #:lo12:_start
+/home/builder/husky-uboot-targeted-build-20261209T070546Z/source/arch/arm/lib/crt0_64.S:119:	ldr	x9, _TEXT_BASE		/* x9 <- Linked value of _start */
+/home/builder/husky-uboot-targeted-build-20261209T070546Z/source/arch/arm/lib/crt0_64.S:161:	adrp	x0, __bss_start
+/home/builder/husky-uboot-targeted-build-20261209T070546Z/source/arch/arm/lib/crt0_64.S:162:	add	x0, x0, #:lo12:__bss_start
+/home/builder/husky-uboot-targeted-build-20261209T070546Z/source/arch/arm/lib/crt0_64.S:163:	adrp	x1, __bss_end
+/home/builder/husky-uboot-targeted-build-20261209T070546Z/source/arch/arm/lib/crt0_64.S:164:	add	x1, x1, #:lo12:__bss_end
+/home/builder/husky-uboot-targeted-build-20261209T070546Z/source/arch/arm/lib/crt0_aarch64_efi.S:43:	.long	_etext - _start			/* SizeOfCode */
+/home/builder/husky-uboot-targeted-build-20261209T070546Z/source/arch/arm/lib/crt0_aarch64_efi.S:46:	.long	_start - ImageBase		/* AddressOfEntryPoint */
+/home/builder/husky-uboot-targeted-build-20261209T070546Z/source/arch/arm/lib/crt0_aarch64_efi.S:47:	.long	_start - ImageBase		/* BaseOfCode */
+/home/builder/husky-uboot-targeted-build-20261209T070546Z/source/arch/arm/lib/crt0_aarch64_efi.S:66:	.long	_start - ImageBase		/* SizeOfHeaders */
+/home/builder/husky-uboot-targeted-build-20261209T070546Z/source/arch/arm/lib/crt0_aarch64_efi.S:116:	.long	_etext - _start		/* VirtualSize */
+/home/builder/husky-uboot-targeted-build-20261209T070546Z/source/arch/arm/lib/crt0_aarch64_efi.S:117:	.long	_start - ImageBase	/* VirtualAddress */
+/home/builder/husky-uboot-targeted-build-20261209T070546Z/source/arch/arm/lib/crt0_aarch64_efi.S:118:	.long	_etext - _start		/* SizeOfRawData */
+/home/builder/husky-uboot-targeted-build-20261209T070546Z/source/arch/arm/lib/crt0_aarch64_efi.S:119:	.long	_start - ImageBase	/* PointerToRawData */
+/home/builder/husky-uboot-targeted-build-20261209T070546Z/source/arch/arm/lib/crt0_aarch64_efi.S:147:	.globl		_start
+/home/builder/husky-uboot-targeted-build-20261209T070546Z/source/arch/arm/lib/crt0_aarch64_efi.S:148:_start:
+/home/builder/husky-uboot-targeted-build-20261209T070546Z/source/arch/arm/lib/div64.S:31: * __do_div64: perform a division with 64-bit dividend and 32-bit divisor.
+/home/builder/husky-uboot-targeted-build-20261209T070546Z/source/arch/arm/lib/relocate.S:86:	ldr	r1, _data_start_ofs
+/home/builder/husky-uboot-targeted-build-20261209T070546Z/source/arch/arm/lib/relocate.S:87:	add	r5, r1, r3		/* r5 <- Run &__data_start */
+/home/builder/husky-uboot-targeted-build-20261209T070546Z/source/arch/arm/lib/relocate.S:89:	add	r6, r1, r3		/* r6 <- Run &__data_end */
+/home/builder/husky-uboot-targeted-build-20261209T070546Z/source/arch/arm/lib/relocate.S:91:	ldr	r1, _image_copy_start_ofs
+/home/builder/husky-uboot-targeted-build-20261209T070546Z/source/arch/arm/lib/relocate.S:92:	add	r1, r3			/* r1 <- Run &__image_copy_start */
+/home/builder/husky-uboot-targeted-build-20261209T070546Z/source/arch/arm/lib/relocate.S:96:	add	r2, r3			/* r2 <- Run &__image_copy_end   */
+/home/builder/husky-uboot-targeted-build-20261209T070546Z/source/arch/arm/lib/relocate.S:107:	ldr	r1, _rel_dyn_start_ofs
+/home/builder/husky-uboot-targeted-build-20261209T070546Z/source/arch/arm/lib/relocate.S:108:	add	r2, r1, r3		/* r2 <- Run &__rel_dyn_start */
+/home/builder/husky-uboot-targeted-build-20261209T070546Z/source/arch/arm/lib/relocate.S:110:	add	r3, r1, r3		/* r3 <- Run &__rel_dyn_end */
+/home/builder/husky-uboot-targeted-build-20261209T070546Z/source/arch/arm/lib/relocate.S:140:_image_copy_start_ofs:
+/home/builder/husky-uboot-targeted-build-20261209T070546Z/source/arch/arm/lib/relocate.S:141:	.word	__image_copy_start - relocate_code
+/home/builder/husky-uboot-targeted-build-20261209T070546Z/source/arch/arm/lib/relocate.S:143:	.word	__image_copy_end - relocate_code
+/home/builder/husky-uboot-targeted-build-20261209T070546Z/source/arch/arm/lib/relocate.S:144:_rel_dyn_start_ofs:
+/home/builder/husky-uboot-targeted-build-20261209T070546Z/source/arch/arm/lib/relocate.S:145:	.word	__rel_dyn_start - relocate_code
+/home/builder/husky-uboot-targeted-build-20261209T070546Z/source/arch/arm/lib/relocate.S:147:	.word	__rel_dyn_end - relocate_code
+/home/builder/husky-uboot-targeted-build-20261209T070546Z/source/arch/arm/lib/relocate.S:149:_data_start_ofs:
+/home/builder/husky-uboot-targeted-build-20261209T070546Z/source/arch/arm/lib/relocate.S:150:	.word	__data_start - relocate_code
+/home/builder/husky-uboot-targeted-build-20261209T070546Z/source/arch/arm/lib/relocate.S:152:	.word	__data_end - relocate_code
+/home/builder/husky-uboot-targeted-build-20261209T070546Z/source/arch/arm/lib/vectors_m.S:38:ENTRY(_start)
+/home/builder/husky-uboot-targeted-build-20261209T070546Z/source/arch/arm/lib/vectors_m.S:39:	.long	SYS_INIT_SP_ADDR		@ 0 - Reset stack pointer
+/home/builder/husky-uboot-targeted-build-20261209T070546Z/source/arch/arm/lib/vectors_m.S:53:	.long	__invalid_entry			@ 14 - PendSV
+/home/builder/husky-uboot-targeted-build-20261209T070546Z/source/arch/arm/lib/vectors.S:42: * Symbol _start is referenced elsewhere, so make it global
+/home/builder/husky-uboot-targeted-build-20261209T070546Z/source/arch/arm/lib/vectors.S:47:.globl _start
+/home/builder/husky-uboot-targeted-build-20261209T070546Z/source/arch/arm/lib/vectors.S:69: *   (1) defines '_start:' as appropriate
+/home/builder/husky-uboot-targeted-build-20261209T070546Z/source/arch/arm/lib/vectors.S:85:_start:
+/home/builder/husky-uboot-targeted-build-20261209T070546Z/source/arch/arm/lib/vectors.S:172:.globl IRQ_STACK_START_IN
+/home/builder/husky-uboot-targeted-build-20261209T070546Z/source/arch/arm/lib/vectors.S:173:IRQ_STACK_START_IN:
+/home/builder/husky-uboot-targeted-build-20261209T070546Z/source/arch/arm/lib/vectors.S:217:	ldr	r2, IRQ_STACK_START_IN
+/home/builder/husky-uboot-targeted-build-20261209T070546Z/source/arch/arm/lib/vectors.S:249:	ldr	r13, IRQ_STACK_START_IN		@ setup our mode stack
+/home/builder/husky-uboot-targeted-build-20261209T070546Z/source/arch/arm/lib/vectors.S:264:	ldr	r0, IRQ_STACK_START_IN		@ get data regions start
+/home/builder/husky-uboot-targeted-build-20261209T070546Z/source/arch/arm/lib/vectors.S:274:	ldr	sp, IRQ_STACK_START
+/home/builder/husky-uboot-targeted-build-20261209T070546Z/source/arch/arm/lib/vectors.S:278:	ldr	sp, FIQ_STACK_START
+/home/builder/husky-uboot-targeted-build-20261209T070546Z/source/arch/arm/lib/relocate_64.S:29:	adrp	x1, __image_copy_start		/* x1 <- address bits [31:12] */
+/home/builder/husky-uboot-targeted-build-20261209T070546Z/source/arch/arm/lib/relocate_64.S:30:	add	x1, x1, :lo12:__image_copy_start/* x1 <- address bits [11:00] */
+/home/builder/husky-uboot-targeted-build-20261209T070546Z/source/arch/arm/lib/relocate_64.S:34:	 * Don't ldr x1, __image_copy_start here, since if the code is already
+/home/builder/husky-uboot-targeted-build-20261209T070546Z/source/arch/arm/lib/relocate_64.S:36:	 * will load the relocated value of __image_copy_start. To
+/home/builder/husky-uboot-targeted-build-20261209T070546Z/source/arch/arm/lib/relocate_64.S:39:	 * Linked &__image_copy_start, which we know was at
+/home/builder/husky-uboot-targeted-build-20261209T070546Z/source/arch/arm/lib/relocate_64.S:40:	 * CONFIG_TEXT_BASE, which is stored in _TEXT_BASE, as a non-
+/home/builder/husky-uboot-targeted-build-20261209T070546Z/source/arch/arm/lib/relocate_64.S:43:	ldr	x1, _TEXT_BASE		/* x1 <- Linked &__image_copy_start */
+/home/builder/husky-uboot-targeted-build-20261209T070546Z/source/arch/arm/lib/relocate_64.S:46:	adrp	x1, __image_copy_start		/* x1 <- address bits [31:12] */
+/home/builder/husky-uboot-targeted-build-20261209T070546Z/source/arch/arm/lib/relocate_64.S:47:	add	x1, x1, :lo12:__image_copy_start/* x1 <- address bits [11:00] */
+/home/builder/husky-uboot-targeted-build-20261209T070546Z/source/arch/arm/lib/relocate_64.S:48:	adrp	x2, __image_copy_end		/* x2 <- address bits [31:12] */
+/home/builder/husky-uboot-targeted-build-20261209T070546Z/source/arch/arm/lib/relocate_64.S:49:	add	x2, x2, :lo12:__image_copy_end	/* x2 <- address bits [11:00] */
+/home/builder/husky-uboot-targeted-build-20261209T070546Z/source/arch/arm/lib/relocate_64.S:60:	adrp	x2, __rel_dyn_start		/* x2 <- address bits [31:12] */
+/home/builder/husky-uboot-targeted-build-20261209T070546Z/source/arch/arm/lib/relocate_64.S:61:	add	x2, x2, :lo12:__rel_dyn_start	/* x2 <- address bits [11:00] */
+/home/builder/husky-uboot-targeted-build-20261209T070546Z/source/arch/arm/lib/relocate_64.S:62:	adrp	x3, __rel_dyn_end		/* x3 <- address bits [31:12] */
+/home/builder/husky-uboot-targeted-build-20261209T070546Z/source/arch/arm/lib/relocate_64.S:63:	add	x3, x3, :lo12:__rel_dyn_end	/* x3 <- address bits [11:00] */
+/home/builder/husky-uboot-targeted-build-20261209T070546Z/source/arch/arm/lib/crt0.S:51: *    CONFIG_SPL_STACK_R). GD has retained values set by board_init_f().
+/home/builder/husky-uboot-targeted-build-20261209T070546Z/source/arch/arm/lib/crt0.S:69:	ldr	r0, =__bss_start	/* this is auto-relocated! */
+/home/builder/husky-uboot-targeted-build-20261209T070546Z/source/arch/arm/lib/crt0.S:72:	ldr	r3, =__bss_end		/* this is auto-relocated! */
+/home/builder/husky-uboot-targeted-build-20261209T070546Z/source/arch/arm/lib/crt0.S:78:	ldr	r1, =__bss_end		/* this is auto-relocated! */
+/home/builder/husky-uboot-targeted-build-20261209T070546Z/source/arch/arm/lib/crt0.S:103:#if CONFIG_IS_ENABLED(HAVE_INIT_STACK)
+/home/builder/husky-uboot-targeted-build-20261209T070546Z/source/arch/arm/lib/crt0.S:104:	ldr	r0, =CONFIG_VAL(STACK)
+/home/builder/husky-uboot-targeted-build-20261209T070546Z/source/arch/arm/lib/crt0.S:106:	ldr	r0, =(SYS_INIT_SP_ADDR)
+/home/builder/husky-uboot-targeted-build-20261209T070546Z/source/arch/arm/lib/crt0.S:143:	ldr	r1, _start_ofs
+/home/builder/husky-uboot-targeted-build-20261209T070546Z/source/arch/arm/lib/crt0.S:145:	ldr	r1, =CONFIG_TEXT_BASE
+/home/builder/husky-uboot-targeted-build-20261209T070546Z/source/arch/arm/lib/crt0.S:205:_start_ofs:
+/home/builder/husky-uboot-targeted-build-20261209T070546Z/source/arch/arm/lib/crt0.S:206:	.word	_start - _main
+
+===== HUSKY DEVICE TREE MEMORY AND RESERVED-MEMORY DECLARATIONS =====
+/home/builder/husky-uboot-targeted-build-20261209T070546Z/source/board/google/husky/husky.c
+/home/builder/husky-uboot-targeted-build-20261209T070546Z/source/arch/arm/dts/zynqmp-zcu100-revC.dts:45:	memory@0 {
+/home/builder/husky-uboot-targeted-build-20261209T070546Z/source/arch/arm/dts/zynqmp-zcu100-revC.dts:47:		reg = <0x0 0x0 0x0 0x80000000>;
+/home/builder/husky-uboot-targeted-build-20261209T070546Z/source/arch/arm/dts/zynqmp-zcu100-revC.dts:50:	reserved-memory {
+/home/builder/husky-uboot-targeted-build-20261209T070546Z/source/arch/arm/dts/zynqmp-zcu100-revC.dts:55:		cma: linux,cma {
+/home/builder/husky-uboot-targeted-build-20261209T070546Z/source/arch/arm/dts/zynqmp-zcu100-revC.dts:57:			reusable;
+/home/builder/husky-uboot-targeted-build-20261209T070546Z/source/arch/arm/dts/zynqmp-zcu100-revC.dts:61:			linux,cma-default;
+/home/builder/husky-uboot-targeted-build-20261209T070546Z/source/arch/arm/dts/zynqmp-zcu100-revC.dts:219:		reg = <0x75>;
+/home/builder/husky-uboot-targeted-build-20261209T070546Z/source/arch/arm/dts/zynqmp-zcu100-revC.dts:223:			reg = <0>;
+/home/builder/husky-uboot-targeted-build-20261209T070546Z/source/arch/arm/dts/zynqmp-zcu100-revC.dts:229:			reg = <1>;
+/home/builder/husky-uboot-targeted-build-20261209T070546Z/source/arch/arm/dts/zynqmp-zcu100-revC.dts:235:			reg = <2>;
+/home/builder/husky-uboot-targeted-build-20261209T070546Z/source/arch/arm/dts/zynqmp-zcu100-revC.dts:241:			reg = <3>;
+/home/builder/husky-uboot-targeted-build-20261209T070546Z/source/arch/arm/dts/zynqmp-zcu100-revC.dts:247:			reg = <0x4>;
+/home/builder/husky-uboot-targeted-build-20261209T070546Z/source/arch/arm/dts/zynqmp-zcu100-revC.dts:251:				reg = <0x5e>;
+/home/builder/husky-uboot-targeted-build-20261209T070546Z/source/arch/arm/dts/zynqmp-zcu100-revC.dts:261:			reg = <5>;
+/home/builder/husky-uboot-targeted-build-20261209T070546Z/source/arch/arm/dts/zynqmp-zcu100-revC.dts:266:				reg = <0x40>;
+/home/builder/husky-uboot-targeted-build-20261209T070546Z/source/arch/arm/dts/zynqmp-zcu100-revC.dts:274:			reg = <6>;
+/home/builder/husky-uboot-targeted-build-20261209T070546Z/source/arch/arm/dts/zynqmp-zcu100-revC.dts:282:			reg = <7>;
+/home/builder/husky-uboot-targeted-build-20261209T070546Z/source/arch/arm/dts/zynqmp-zcu100-revC.dts:550:		reg = <2>;
+/home/builder/husky-uboot-targeted-build-20261209T070546Z/source/arch/arm/dts/imx6ul-liteboard.dts:122:			reg = <0>;
+/home/builder/husky-uboot-targeted-build-20261209T070546Z/source/arch/arm/dts/imx8ulp-evk-u-boot.dtsi:11:		reg = <0 0x27020000 0 0x10000>;
+/home/builder/husky-uboot-targeted-build-20261209T070546Z/source/arch/arm/dts/socfpga_cyclone5_ac550soc.dts:24:	memory@0 {
+/home/builder/husky-uboot-targeted-build-20261209T070546Z/source/arch/arm/dts/socfpga_cyclone5_ac550soc.dts:27:		reg = <0x0 0x40000000>; /* 1GB */
+/home/builder/husky-uboot-targeted-build-20261209T070546Z/source/arch/arm/dts/socfpga_cyclone5_ac550soc.dts:73:		reg = <0x50>;
+/home/builder/husky-uboot-targeted-build-20261209T070546Z/source/arch/arm/dts/socfpga_cyclone5_ac550soc.dts:79:		reg = <0x51>;
+/home/builder/husky-uboot-targeted-build-20261209T070546Z/source/arch/arm/dts/sc58x.dtsi:14:		reg = <0x310B2000 0x1000>,
+/home/builder/husky-uboot-targeted-build-20261209T070546Z/source/arch/arm/dts/sc58x.dtsi:21:			reg = <0x3108B000 0x1000>;
+/home/builder/husky-uboot-targeted-build-20261209T070546Z/source/arch/arm/dts/sc58x.dtsi:30:			reg = <0x31010000 0x400>;
+/home/builder/husky-uboot-targeted-build-20261209T070546Z/source/arch/arm/dts/sc58x.dtsi:42:			reg = <0x310c1000 0x390>;
+/home/builder/husky-uboot-targeted-build-20261209T070546Z/source/arch/arm/dts/sc58x.dtsi:51:			reg = <0x310c2000 0x390>;
+/home/builder/husky-uboot-targeted-build-20261209T070546Z/source/arch/arm/dts/sc58x.dtsi:60:			reg = <0x28240000 0x100>;
+/home/builder/husky-uboot-targeted-build-20261209T070546Z/source/arch/arm/dts/sc58x.dtsi:68:			reg = <0x28a40000 0x100>;
+/home/builder/husky-uboot-targeted-build-20261209T070546Z/source/arch/arm/dts/sc58x.dtsi:77:	reg = <0x31001004 0x100>,
+/home/builder/husky-uboot-targeted-build-20261209T070546Z/source/arch/arm/dts/sc58x.dtsi:145:	reg = <0x31044000 0x1000>;
+/home/builder/husky-uboot-targeted-build-20261209T070546Z/source/arch/arm/dts/sc58x.dtsi:151:		reg = <1>;
+/home/builder/husky-uboot-targeted-build-20261209T070546Z/source/arch/arm/dts/sc58x.dtsi:165:	reg = <0x3100C000 0x1000>;
+/home/builder/husky-uboot-targeted-build-20261209T070546Z/source/arch/arm/dts/socfpga_agilex5.dtsi:17:	reserved-memory {
+/home/builder/husky-uboot-targeted-build-20261209T070546Z/source/arch/arm/dts/socfpga_agilex5.dtsi:24:			reg = <0x0 0x0 0x0 0x1000000>;
+/home/builder/husky-uboot-targeted-build-20261209T070546Z/source/arch/arm/dts/socfpga_agilex5.dtsi:26:			no-map;
+/home/builder/husky-uboot-targeted-build-20261209T070546Z/source/arch/arm/dts/socfpga_agilex5.dtsi:38:			reg = <0x0>;
+/home/builder/husky-uboot-targeted-build-20261209T070546Z/source/arch/arm/dts/socfpga_agilex5.dtsi:45:			reg = <0x1>;
+/home/builder/husky-uboot-targeted-build-20261209T070546Z/source/arch/arm/dts/socfpga_agilex5.dtsi:52:			reg = <0x2>;
+/home/builder/husky-uboot-targeted-build-20261209T070546Z/source/arch/arm/dts/socfpga_agilex5.dtsi:59:			reg = <0x3>;
+/home/builder/husky-uboot-targeted-build-20261209T070546Z/source/arch/arm/dts/socfpga_agilex5.dtsi:85:		reg = <0x0 0x1d000000 0x0 0x10000>;
+/home/builder/husky-uboot-targeted-build-20261209T070546Z/source/arch/arm/dts/socfpga_agilex5.dtsi:105:			reg = <0x10d10000 0x1000>;
+/home/builder/husky-uboot-targeted-build-20261209T070546Z/source/arch/arm/dts/socfpga_agilex5.dtsi:138:			reg = <0x10810000 0x3500>;
+/home/builder/husky-uboot-targeted-build-20261209T070546Z/source/arch/arm/dts/socfpga_agilex5.dtsi:155:			reg = <0x10820000 0x3500>;
+/home/builder/husky-uboot-targeted-build-20261209T070546Z/source/arch/arm/dts/socfpga_agilex5.dtsi:172:			reg = <0x10830000 0x3500>;
+/home/builder/husky-uboot-targeted-build-20261209T070546Z/source/arch/arm/dts/socfpga_agilex5.dtsi:191:			reg = <0x10c03200 0x80>;
+/home/builder/husky-uboot-targeted-build-20261209T070546Z/source/arch/arm/dts/socfpga_agilex5.dtsi:200:				reg = <0>;
+/home/builder/husky-uboot-targeted-build-20261209T070546Z/source/arch/arm/dts/socfpga_agilex5.dtsi:211:			reg = <0x10c03300 0x80>;
+/home/builder/husky-uboot-targeted-build-20261209T070546Z/source/arch/arm/dts/socfpga_agilex5.dtsi:220:				reg = <0>;
+/home/builder/husky-uboot-targeted-build-20261209T070546Z/source/arch/arm/dts/socfpga_agilex5.dtsi:231:			reg = <0x10c02800 0x100>;
+/home/builder/husky-uboot-targeted-build-20261209T070546Z/source/arch/arm/dts/socfpga_agilex5.dtsi:242:			reg = <0x10c02900 0x100>;
+/home/builder/husky-uboot-targeted-build-20261209T070546Z/source/arch/arm/dts/socfpga_agilex5.dtsi:253:			reg = <0x10c02a00 0x100>;
+/home/builder/husky-uboot-targeted-build-20261209T070546Z/source/arch/arm/dts/socfpga_agilex5.dtsi:264:			reg = <0x10c02b00 0x100>;
+/home/builder/husky-uboot-targeted-build-20261209T070546Z/source/arch/arm/dts/socfpga_agilex5.dtsi:275:			reg = <0x10c02c00 0x100>;
+/home/builder/husky-uboot-targeted-build-20261209T070546Z/source/arch/arm/dts/socfpga_agilex5.dtsi:284:			reg = <0x10da0000 0x1000>;
+/home/builder/husky-uboot-targeted-build-20261209T070546Z/source/arch/arm/dts/socfpga_agilex5.dtsi:296:			reg = <0x10da1000 0x1000>;
+/home/builder/husky-uboot-targeted-build-20261209T070546Z/source/arch/arm/dts/socfpga_agilex5.dtsi:327:			reg = <0x10808000 0x1000>;
+/home/builder/husky-uboot-targeted-build-20261209T070546Z/source/arch/arm/dts/socfpga_agilex5.dtsi:339:			reg = <0x10b80000 0x10000>,
+/home/builder/husky-uboot-targeted-build-20261209T070546Z/source/arch/arm/dts/socfpga_agilex5.dtsi:353:			reg = <0x00000000 0x200000>;
+/home/builder/husky-uboot-targeted-build-20261209T070546Z/source/arch/arm/dts/socfpga_agilex5.dtsi:359:			reg = <0x10d11000 0x1000>;
+/home/builder/husky-uboot-targeted-build-20261209T070546Z/source/arch/arm/dts/socfpga_agilex5.dtsi:364:			reg = <0x16000000 0x40000>;
+/home/builder/husky-uboot-targeted-build-20261209T070546Z/source/arch/arm/dts/socfpga_agilex5.dtsi:369:				<0 129 4>, /* Global Non-secure Fault */
+/home/builder/husky-uboot-targeted-build-20261209T070546Z/source/arch/arm/dts/socfpga_agilex5.dtsi:370:				/* Non-secure Context Interrupts (32) */
+/home/builder/husky-uboot-targeted-build-20261209T070546Z/source/arch/arm/dts/socfpga_agilex5.dtsi:388:			reg = <0x10da4000 0x1000>;
+/home/builder/husky-uboot-targeted-build-20261209T070546Z/source/arch/arm/dts/socfpga_agilex5.dtsi:403:			reg = <0x10da5000 0x1000>;
+/home/builder/husky-uboot-targeted-build-20261209T070546Z/source/arch/arm/dts/socfpga_agilex5.dtsi:415:			reg = <0x10d12000 0x500>;
+/home/builder/husky-uboot-targeted-build-20261209T070546Z/source/arch/arm/dts/socfpga_agilex5.dtsi:430:			reg = <0x10c03000 0x100>;
+/home/builder/husky-uboot-targeted-build-20261209T070546Z/source/arch/arm/dts/socfpga_agilex5.dtsi:440:			reg = <0x10c03100 0x100>;
+/home/builder/husky-uboot-targeted-build-20261209T070546Z/source/arch/arm/dts/socfpga_agilex5.dtsi:450:			reg = <0x10d00000 0x100>;
+/home/builder/husky-uboot-targeted-build-20261209T070546Z/source/arch/arm/dts/socfpga_agilex5.dtsi:460:			reg = <0x10d00100 0x100>;
+/home/builder/husky-uboot-targeted-build-20261209T070546Z/source/arch/arm/dts/socfpga_agilex5.dtsi:469:			reg = <0x10c02000 0x100>;
+/home/builder/husky-uboot-targeted-build-20261209T070546Z/source/arch/arm/dts/socfpga_agilex5.dtsi:481:			reg = <0x10c02100 0x100>;
+/home/builder/husky-uboot-targeted-build-20261209T070546Z/source/arch/arm/dts/socfpga_agilex5.dtsi:499:			reg = <0x10b00000 0x40000>;
+/home/builder/husky-uboot-targeted-build-20261209T070546Z/source/arch/arm/dts/socfpga_agilex5.dtsi:512:			reg = <0x11000000 0x100000>;
+/home/builder/husky-uboot-targeted-build-20261209T070546Z/source/arch/arm/dts/socfpga_agilex5.dtsi:524:			reg = <0x10d00200 0x100>;
+/home/builder/husky-uboot-targeted-build-20261209T070546Z/source/arch/arm/dts/socfpga_agilex5.dtsi:533:			reg = <0x10d00300 0x100>;
+/home/builder/husky-uboot-targeted-build-20261209T070546Z/source/arch/arm/dts/socfpga_agilex5.dtsi:543:			reg = <0x10d00400 0x100>;
+/home/builder/husky-uboot-targeted-build-20261209T070546Z/source/arch/arm/dts/socfpga_agilex5.dtsi:553:			reg = <0x10d00500 0x100>;
+/home/builder/husky-uboot-targeted-build-20261209T070546Z/source/arch/arm/dts/socfpga_agilex5.dtsi:563:			reg = <0x10d00600 0x100>;
+/home/builder/husky-uboot-targeted-build-20261209T070546Z/source/arch/arm/dts/socfpga_agilex5.dtsi:573:			reg = <0x18000000 0x400000>;
+/home/builder/husky-uboot-targeted-build-20261209T070546Z/source/arch/arm/dts/socfpga_agilex5.dtsi:583:			reg = <0x108d2000 0x100>,
+/home/builder/husky-uboot-targeted-build-20261209T070546Z/source/arch/arm/dts/socfpga_agilex5.dtsi:594:		firmware {
+/home/builder/husky-uboot-targeted-build-20261209T070546Z/source/arch/arm/dts/vf610-twr.dts:16:	memory@80000000 {
+/home/builder/husky-uboot-targeted-build-20261209T070546Z/source/arch/arm/dts/vf610-twr.dts:18:		reg = <0x80000000 0x8000000>;
+/home/builder/husky-uboot-targeted-build-20261209T070546Z/source/arch/arm/dts/vf610-twr.dts:40:			reg = <0>;
+/home/builder/husky-uboot-targeted-build-20261209T070546Z/source/arch/arm/dts/vf610-twr.dts:49:			reg = <1>;
+/home/builder/husky-uboot-targeted-build-20261209T070546Z/source/arch/arm/dts/vf610-twr.dts:114:		reg = <0>;
+/home/builder/husky-uboot-targeted-build-20261209T070546Z/source/arch/arm/dts/vf610-twr.dts:142:			reg = <0>;
+/home/builder/husky-uboot-targeted-build-20261209T070546Z/source/arch/arm/dts/vf610-twr.dts:146:			reg = <1>;
+/home/builder/husky-uboot-targeted-build-20261209T070546Z/source/arch/arm/dts/vf610-twr.dts:168:	       reg = <0x0a>;
+/home/builder/husky-uboot-targeted-build-20261209T070546Z/source/arch/arm/dts/vf610-twr.dts:313:		reg = <0>;
+/home/builder/husky-uboot-targeted-build-20261209T070546Z/source/arch/arm/dts/mt7981-emmc-rfb.dts:21:	memory@40000000 {
+/home/builder/husky-uboot-targeted-build-20261209T070546Z/source/arch/arm/dts/mt7981-emmc-rfb.dts:23:		reg = <0x40000000 0x10000000>;
+/home/builder/husky-uboot-targeted-build-20261209T070546Z/source/arch/arm/dts/imx6ul-pico-hobbit.dts:52:		reg = <0x0a>;
+/home/builder/husky-uboot-targeted-build-20261209T070546Z/source/arch/arm/dts/imx6ul-pico-hobbit.dts:65:		reg = <0x38>;
+/home/builder/husky-uboot-targeted-build-20261209T070546Z/source/arch/arm/dts/imx6ul-pico-hobbit.dts:75:		reg = <0x50>;
+/home/builder/husky-uboot-targeted-build-20261209T070546Z/source/arch/arm/dts/rtsm_ve-motherboard-rs2.dtsi:15:					reg = <0x140000 0x200>;
+/home/builder/husky-uboot-targeted-build-20261209T070546Z/source/arch/arm/dts/rtsm_ve-motherboard-rs2.dtsi:21:					reg = <0x150000 0x200>;
+/home/builder/husky-uboot-targeted-build-20261209T070546Z/source/arch/arm/dts/sun8i-a33-ga10h-v1.1.dts:62:	reg = <0x40>;
+/home/builder/husky-uboot-targeted-build-20261209T070546Z/source/arch/arm/dts/sun8i-a33-ga10h-v1.1.dts:64:	firmware-name = "gsl3675-ga10h.fw";
+/home/builder/husky-uboot-targeted-build-20261209T070546Z/source/arch/arm/dts/sun8i-a33-ga10h-v1.1.dts:89:		reg = <1>;
+/home/builder/husky-uboot-targeted-build-20261209T070546Z/source/arch/arm/dts/imx8qm-dmsse20-a1.dts:327:			reg = <4>;
+/home/builder/husky-uboot-targeted-build-20261209T070546Z/source/arch/arm/dts/imx8qm-dmsse20-a1.dts:347:			reg = <4>;
+/home/builder/husky-uboot-targeted-build-20261209T070546Z/source/arch/arm/dts/imx8qm-dmsse20-a1.dts:382:		reg = <0x32>;
+/home/builder/husky-uboot-targeted-build-20261209T070546Z/source/arch/arm/dts/imx8qm-dmsse20-a1.dts:389:		reg = <0x50>;
+/home/builder/husky-uboot-targeted-build-20261209T070546Z/source/arch/arm/dts/sama5d3xcm_cmp.dtsi:18:		reg = <0x20000000 0x20000000>;
+/home/builder/husky-uboot-targeted-build-20261209T070546Z/source/arch/arm/dts/sama5d3xcm_cmp.dtsi:43:					reg = <0x1>;
+/home/builder/husky-uboot-targeted-build-20261209T070546Z/source/arch/arm/dts/sama5d3xcm_cmp.dtsi:57:					reg = <0x7>;
+/home/builder/husky-uboot-targeted-build-20261209T070546Z/source/arch/arm/dts/sama5d3xcm_cmp.dtsi:74:					reg = <0x5b>;
+/home/builder/husky-uboot-targeted-build-20261209T070546Z/source/arch/arm/dts/sama5d3xcm_cmp.dtsi:127:				reg = <0x0 0x40000>;
+/home/builder/husky-uboot-targeted-build-20261209T070546Z/source/arch/arm/dts/sama5d3xcm_cmp.dtsi:132:				reg = <0x40000 0x80000>;
+/home/builder/husky-uboot-targeted-build-20261209T070546Z/source/arch/arm/dts/sama5d3xcm_cmp.dtsi:137:				reg = <0xc0000 0xc0000>;
+/home/builder/husky-uboot-targeted-build-20261209T070546Z/source/arch/arm/dts/sama5d3xcm_cmp.dtsi:142:				reg = <0x180000 0x80000>;
+/home/builder/husky-uboot-targeted-build-20261209T070546Z/source/arch/arm/dts/sama5d3xcm_cmp.dtsi:147:				reg = <0x200000 0x600000>;
+/home/builder/husky-uboot-targeted-build-20261209T070546Z/source/arch/arm/dts/sama5d3xcm_cmp.dtsi:152:				reg = <0x800000 0x0f800000>;
+/home/builder/husky-uboot-targeted-build-20261209T070546Z/source/arch/arm/dts/o4-imx6ull-nano.dtsi:16:	memory@80000000 {
+/home/builder/husky-uboot-targeted-build-20261209T070546Z/source/arch/arm/dts/o4-imx6ull-nano.dtsi:18:		reg = <0x80000000 0x20000000>;
+/home/builder/husky-uboot-targeted-build-20261209T070546Z/source/arch/arm/dts/sun50i-h5.dtsi:16:			reg = <0>;
+/home/builder/husky-uboot-targeted-build-20261209T070546Z/source/arch/arm/dts/sun50i-h5.dtsi:25:			reg = <1>;
+/home/builder/husky-uboot-targeted-build-20261209T070546Z/source/arch/arm/dts/sun50i-h5.dtsi:34:			reg = <2>;
+/home/builder/husky-uboot-targeted-build-20261209T070546Z/source/arch/arm/dts/sun50i-h5.dtsi:43:			reg = <3>;
+/home/builder/husky-uboot-targeted-build-20261209T070546Z/source/arch/arm/dts/sun50i-h5.dtsi:80:			reg = <0x01c00000 0x1000>;
+/home/builder/husky-uboot-targeted-build-20261209T070546Z/source/arch/arm/dts/sun50i-h5.dtsi:87:				reg = <0x00018000 0x1c000>;
+/home/builder/husky-uboot-targeted-build-20261209T070546Z/source/arch/arm/dts/sun50i-h5.dtsi:95:					reg = <0x000000 0x1c000>;
+/home/builder/husky-uboot-targeted-build-20261209T070546Z/source/arch/arm/dts/sun50i-h5.dtsi:102:			reg = <0x01c0e000 0x1000>;
+/home/builder/husky-uboot-targeted-build-20261209T070546Z/source/arch/arm/dts/sun50i-h5.dtsi:113:			reg = <0x01c15000 0x1000>;
+/home/builder/husky-uboot-targeted-build-20261209T070546Z/source/arch/arm/dts/sun50i-h5.dtsi:122:			reg = <0x01e00000 0x20000>;
+/home/builder/husky-uboot-targeted-build-20261209T070546Z/source/arch/arm/dts/sun50i-h5.dtsi:135:			reg = <0x01e80000 0x30000>;
+/home/builder/husky-uboot-targeted-build-20261209T070546Z/source/arch/arm/dts/sun50i-h5.dtsi:174:			reg = <0x01c25000 0x400>;
+/home/builder/husky-uboot-targeted-build-20261209T070546Z/source/arch/arm/dts/k3-j784s4-evm-u-boot.dtsi:33:	filename = "ti-sysfw/ti-fs-firmware-j784s4-gp.bin";
+/home/builder/husky-uboot-targeted-build-20261209T070546Z/source/arch/arm/dts/k3-j784s4-evm-u-boot.dtsi:37:	filename = "ti-sysfw/ti-fs-firmware-j784s4-hs-enc.bin";
+/home/builder/husky-uboot-targeted-build-20261209T070546Z/source/arch/arm/dts/k3-j784s4-evm-u-boot.dtsi:41:	filename = "ti-sysfw/ti-fs-firmware-j784s4-hs-cert.bin";
+/home/builder/husky-uboot-targeted-build-20261209T070546Z/source/arch/arm/dts/k3-j784s4-evm-u-boot.dtsi:45:	filename = "ti-sysfw/ti-fs-firmware-j784s4-hs-fs-enc.bin";
+/home/builder/husky-uboot-targeted-build-20261209T070546Z/source/arch/arm/dts/k3-j784s4-evm-u-boot.dtsi:49:	filename = "ti-sysfw/ti-fs-firmware-j784s4-hs-fs-cert.bin";
+/home/builder/husky-uboot-targeted-build-20261209T070546Z/source/arch/arm/dts/k3-j784s4-evm-u-boot.dtsi:95:	memory@80000000 {
+/home/builder/husky-uboot-targeted-build-20261209T070546Z/source/arch/arm/dts/k3-j784s4-evm-u-boot.dtsi:101:	reg =   <0x0 0x285c0000 0x0 0x100>,
+/home/builder/husky-uboot-targeted-build-20261209T070546Z/source/arch/arm/dts/zynqmp.dtsi:45:			reg = <0x0>;
+/home/builder/husky-uboot-targeted-build-20261209T070546Z/source/arch/arm/dts/zynqmp.dtsi:55:			reg = <0x1>;
+/home/builder/husky-uboot-targeted-build-20261209T070546Z/source/arch/arm/dts/zynqmp.dtsi:66:			reg = <0x2>;
+/home/builder/husky-uboot-targeted-build-20261209T070546Z/source/arch/arm/dts/zynqmp.dtsi:77:			reg = <0x3>;
+/home/builder/husky-uboot-targeted-build-20261209T070546Z/source/arch/arm/dts/zynqmp.dtsi:128:	reserved-memory {
+/home/builder/husky-uboot-targeted-build-20261209T070546Z/source/arch/arm/dts/zynqmp.dtsi:133:		rproc_0_fw_image: memory@3ed00000 {
+/home/builder/husky-uboot-targeted-build-20261209T070546Z/source/arch/arm/dts/zynqmp.dtsi:134:			no-map;
+/home/builder/husky-uboot-targeted-build-20261209T070546Z/source/arch/arm/dts/zynqmp.dtsi:135:			reg = <0x0 0x3ed00000 0x0 0x40000>;
+/home/builder/husky-uboot-targeted-build-20261209T070546Z/source/arch/arm/dts/zynqmp.dtsi:138:		rproc_1_fw_image: memory@3ef00000 {
+/home/builder/husky-uboot-targeted-build-20261209T070546Z/source/arch/arm/dts/zynqmp.dtsi:139:			no-map;
+/home/builder/husky-uboot-targeted-build-20261209T070546Z/source/arch/arm/dts/zynqmp.dtsi:140:			reg = <0x0 0x3ef00000 0x0 0x40000>;
+/home/builder/husky-uboot-targeted-build-20261209T070546Z/source/arch/arm/dts/zynqmp.dtsi:157:			reg = <0x0 0xff9905c0 0x0 0x20>,
+/home/builder/husky-uboot-targeted-build-20261209T070546Z/source/arch/arm/dts/zynqmp.dtsi:194:	firmware {
+/home/builder/husky-uboot-targeted-build-20261209T070546Z/source/arch/arm/dts/zynqmp.dtsi:196:			compatible = "linaro,optee-tz";
+/home/builder/husky-uboot-targeted-build-20261209T070546Z/source/arch/arm/dts/zynqmp.dtsi:200:		zynqmp_firmware: zynqmp-firmware {
+/home/builder/husky-uboot-targeted-build-20261209T070546Z/source/arch/arm/dts/zynqmp.dtsi:201:			compatible = "xlnx,zynqmp-firmware";
+/home/builder/husky-uboot-targeted-build-20261209T070546Z/source/arch/arm/dts/zynqmp.dtsi:223:						reg = <0x0 0x4>;
+/home/builder/husky-uboot-targeted-build-20261209T070546Z/source/arch/arm/dts/zynqmp.dtsi:227:						reg = <0xc 0xc>;
+/home/builder/husky-uboot-targeted-build-20261209T070546Z/source/arch/arm/dts/zynqmp.dtsi:230:						reg = <0x20 0x4>;
+/home/builder/husky-uboot-targeted-build-20261209T070546Z/source/arch/arm/dts/zynqmp.dtsi:233:						reg = <0x24 0x4>;
+/home/builder/husky-uboot-targeted-build-20261209T070546Z/source/arch/arm/dts/zynqmp.dtsi:236:						reg = <0x28 0x4>;
+/home/builder/husky-uboot-targeted-build-20261209T070546Z/source/arch/arm/dts/zynqmp.dtsi:239:						reg = <0x2c 0x4>;
+/home/builder/husky-uboot-targeted-build-20261209T070546Z/source/arch/arm/dts/zynqmp.dtsi:242:						reg = <0x30 0x4>;
+/home/builder/husky-uboot-targeted-build-20261209T070546Z/source/arch/arm/dts/zynqmp.dtsi:245:						reg = <0x34 0x4>;
+/home/builder/husky-uboot-targeted-build-20261209T070546Z/source/arch/arm/dts/zynqmp.dtsi:248:						reg = <0x38 0x4>;
+/home/builder/husky-uboot-targeted-build-20261209T070546Z/source/arch/arm/dts/zynqmp.dtsi:251:						reg = <0x3c 0x4>;
+/home/builder/husky-uboot-targeted-build-20261209T070546Z/source/arch/arm/dts/zynqmp.dtsi:254:						reg = <0x40 0x4>;
+/home/builder/husky-uboot-targeted-build-20261209T070546Z/source/arch/arm/dts/zynqmp.dtsi:257:						reg = <0x50 0x4>;
+/home/builder/husky-uboot-targeted-build-20261209T070546Z/source/arch/arm/dts/zynqmp.dtsi:260:						reg = <0x54 0x4>;
+/home/builder/husky-uboot-targeted-build-20261209T070546Z/source/arch/arm/dts/zynqmp.dtsi:263:						reg = <0x58 0x4>;
+/home/builder/husky-uboot-targeted-build-20261209T070546Z/source/arch/arm/dts/zynqmp.dtsi:266:						reg = <0x5c 0x4>;
+/home/builder/husky-uboot-targeted-build-20261209T070546Z/source/arch/arm/dts/zynqmp.dtsi:269:						reg = <0x60 0x20>;
+/home/builder/husky-uboot-targeted-build-20261209T070546Z/source/arch/arm/dts/zynqmp.dtsi:272:						reg = <0xa0 0x30>;
+/home/builder/husky-uboot-targeted-build-20261209T070546Z/source/arch/arm/dts/zynqmp.dtsi:275:						reg = <0xd0 0x30>;
+/home/builder/husky-uboot-targeted-build-20261209T070546Z/source/arch/arm/dts/zynqmp.dtsi:278:						reg = <0x100 0x7F>;
+/home/builder/husky-uboot-targeted-build-20261209T070546Z/source/arch/arm/dts/zynqmp.dtsi:337:			reg = <0x0 0x0 0x0 0x10000>,
+/home/builder/husky-uboot-targeted-build-20261209T070546Z/source/arch/arm/dts/zynqmp.dtsi:342:			power-domains = <&zynqmp_firmware PD_RPU_0>,
+/home/builder/husky-uboot-targeted-build-20261209T070546Z/source/arch/arm/dts/zynqmp.dtsi:343:					<&zynqmp_firmware PD_R5_0_ATCM>,
+/home/builder/husky-uboot-targeted-build-20261209T070546Z/source/arch/arm/dts/zynqmp.dtsi:344:					<&zynqmp_firmware PD_R5_0_BTCM>,
+/home/builder/husky-uboot-targeted-build-20261209T070546Z/source/arch/arm/dts/zynqmp.dtsi:345:					<&zynqmp_firmware PD_R5_1_ATCM>,
+/home/builder/husky-uboot-targeted-build-20261209T070546Z/source/arch/arm/dts/zynqmp.dtsi:346:					<&zynqmp_firmware PD_R5_1_BTCM>;
+/home/builder/husky-uboot-targeted-build-20261209T070546Z/source/arch/arm/dts/zynqmp.dtsi:352:			reg = <0x1 0x0 0x0 0x10000>, <0x1 0x20000 0x0 0x10000>;
+/home/builder/husky-uboot-targeted-build-20261209T070546Z/source/arch/arm/dts/zynqmp.dtsi:354:			power-domains = <&zynqmp_firmware PD_RPU_1>,
+/home/builder/husky-uboot-targeted-build-20261209T070546Z/source/arch/arm/dts/zynqmp.dtsi:355:					<&zynqmp_firmware PD_R5_1_ATCM>,
+/home/builder/husky-uboot-targeted-build-20261209T070546Z/source/arch/arm/dts/zynqmp.dtsi:356:					<&zynqmp_firmware PD_R5_1_BTCM>;
+/home/builder/husky-uboot-targeted-build-20261209T070546Z/source/arch/arm/dts/zynqmp.dtsi:377:			reg = <0x0 0x0 0x0 0x10000>, <0x0 0x20000 0x0 0x10000>;
+/home/builder/husky-uboot-targeted-build-20261209T070546Z/source/arch/arm/dts/zynqmp.dtsi:379:			power-domains = <&zynqmp_firmware PD_RPU_0>,
+/home/builder/husky-uboot-targeted-build-20261209T070546Z/source/arch/arm/dts/zynqmp.dtsi:380:					<&zynqmp_firmware PD_R5_0_ATCM>,
+/home/builder/husky-uboot-targeted-build-20261209T070546Z/source/arch/arm/dts/zynqmp.dtsi:381:					<&zynqmp_firmware PD_R5_0_BTCM>;
+/home/builder/husky-uboot-targeted-build-20261209T070546Z/source/arch/arm/dts/zynqmp.dtsi:387:			reg = <0x1 0x0 0x0 0x10000>, <0x1 0x20000 0x0 0x10000>;
+/home/builder/husky-uboot-targeted-build-20261209T070546Z/source/arch/arm/dts/zynqmp.dtsi:389:			power-domains = <&zynqmp_firmware PD_RPU_1>,
+/home/builder/husky-uboot-targeted-build-20261209T070546Z/source/arch/arm/dts/zynqmp.dtsi:390:					<&zynqmp_firmware PD_R5_1_ATCM>,
+/home/builder/husky-uboot-targeted-build-20261209T070546Z/source/arch/arm/dts/zynqmp.dtsi:391:					<&zynqmp_firmware PD_R5_1_BTCM>;
+/home/builder/husky-uboot-targeted-build-20261209T070546Z/source/arch/arm/dts/zynqmp.dtsi:503:			reg = <0x0 0xff060000 0x0 0x1000>;
+/home/builder/husky-uboot-targeted-build-20261209T070546Z/source/arch/arm/dts/zynqmp.dtsi:509:			power-domains = <&zynqmp_firmware PD_CAN_0>;
+/home/builder/husky-uboot-targeted-build-20261209T070546Z/source/arch/arm/dts/zynqmp.dtsi:516:			reg = <0x0 0xff070000 0x0 0x1000>;
+/home/builder/husky-uboot-targeted-build-20261209T070546Z/source/arch/arm/dts/zynqmp.dtsi:522:			power-domains = <&zynqmp_firmware PD_CAN_1>;
+/home/builder/husky-uboot-targeted-build-20261209T070546Z/source/arch/arm/dts/zynqmp.dtsi:528:			reg = <0x0 0xfd6e0000 0x0 0x9000>;
+/home/builder/husky-uboot-targeted-build-20261209T070546Z/source/arch/arm/dts/zynqmp.dtsi:535:				reg = <0x9000 0x5000>;
+/home/builder/husky-uboot-targeted-build-20261209T070546Z/source/arch/arm/dts/zynqmp.dtsi:547:			reg = <0x0 0xfec10000 0x0 0x1000>;
+/home/builder/husky-uboot-targeted-build-20261209T070546Z/source/arch/arm/dts/zynqmp.dtsi:555:			reg = <0x0 0xfed10000 0x0 0x1000>;
+/home/builder/husky-uboot-targeted-build-20261209T070546Z/source/arch/arm/dts/zynqmp.dtsi:563:			reg = <0x0 0xfee10000 0x0 0x1000>;
+/home/builder/husky-uboot-targeted-build-20261209T070546Z/source/arch/arm/dts/zynqmp.dtsi:571:			reg = <0x0 0xfef10000 0x0 0x1000>;
+/home/builder/husky-uboot-targeted-build-20261209T070546Z/source/arch/arm/dts/zynqmp.dtsi:581:			reg = <0x0 0xfd500000 0x0 0x1000>;
+/home/builder/husky-uboot-targeted-build-20261209T070546Z/source/arch/arm/dts/zynqmp.dtsi:588:			power-domains = <&zynqmp_firmware PD_GDMA>;
+/home/builder/husky-uboot-targeted-build-20261209T070546Z/source/arch/arm/dts/zynqmp.dtsi:594:			reg = <0x0 0xfd510000 0x0 0x1000>;
+/home/builder/husky-uboot-targeted-build-20261209T070546Z/source/arch/arm/dts/zynqmp.dtsi:601:			power-domains = <&zynqmp_firmware PD_GDMA>;
+/home/builder/husky-uboot-targeted-build-20261209T070546Z/source/arch/arm/dts/zynqmp.dtsi:607:			reg = <0x0 0xfd520000 0x0 0x1000>;
+/home/builder/husky-uboot-targeted-build-20261209T070546Z/source/arch/arm/dts/zynqmp.dtsi:614:			power-domains = <&zynqmp_firmware PD_GDMA>;
+/home/builder/husky-uboot-targeted-build-20261209T070546Z/source/arch/arm/dts/zynqmp.dtsi:620:			reg = <0x0 0xfd530000 0x0 0x1000>;
+/home/builder/husky-uboot-targeted-build-20261209T070546Z/source/arch/arm/dts/zynqmp.dtsi:627:			power-domains = <&zynqmp_firmware PD_GDMA>;
+/home/builder/husky-uboot-targeted-build-20261209T070546Z/source/arch/arm/dts/zynqmp.dtsi:633:			reg = <0x0 0xfd540000 0x0 0x1000>;
+/home/builder/husky-uboot-targeted-build-20261209T070546Z/source/arch/arm/dts/zynqmp.dtsi:640:			power-domains = <&zynqmp_firmware PD_GDMA>;
+/home/builder/husky-uboot-targeted-build-20261209T070546Z/source/arch/arm/dts/zynqmp.dtsi:646:			reg = <0x0 0xfd550000 0x0 0x1000>;
+/home/builder/husky-uboot-targeted-build-20261209T070546Z/source/arch/arm/dts/zynqmp.dtsi:653:			power-domains = <&zynqmp_firmware PD_GDMA>;
+/home/builder/husky-uboot-targeted-build-20261209T070546Z/source/arch/arm/dts/zynqmp.dtsi:659:			reg = <0x0 0xfd560000 0x0 0x1000>;
+/home/builder/husky-uboot-targeted-build-20261209T070546Z/source/arch/arm/dts/zynqmp.dtsi:666:			power-domains = <&zynqmp_firmware PD_GDMA>;
+/home/builder/husky-uboot-targeted-build-20261209T070546Z/source/arch/arm/dts/zynqmp.dtsi:672:			reg = <0x0 0xfd570000 0x0 0x1000>;
+/home/builder/husky-uboot-targeted-build-20261209T070546Z/source/arch/arm/dts/zynqmp.dtsi:679:			power-domains = <&zynqmp_firmware PD_GDMA>;
+/home/builder/husky-uboot-targeted-build-20261209T070546Z/source/arch/arm/dts/zynqmp.dtsi:685:			reg = <0x0 0xf9010000 0x0 0x10000>,
+/home/builder/husky-uboot-targeted-build-20261209T070546Z/source/arch/arm/dts/zynqmp.dtsi:697:			reg = <0x0 0xfd4b0000 0x0 0x10000>;
+/home/builder/husky-uboot-targeted-build-20261209T070546Z/source/arch/arm/dts/zynqmp.dtsi:707:			power-domains = <&zynqmp_firmware PD_GPU>;
+/home/builder/husky-uboot-targeted-build-20261209T070546Z/source/arch/arm/dts/zynqmp.dtsi:710:		/* LPDDMA default allows only secured access. inorder to enable
+/home/builder/husky-uboot-targeted-build-20261209T070546Z/source/arch/arm/dts/zynqmp.dtsi:712:		 * Channels are allowed for non secure access.
+/home/builder/husky-uboot-targeted-build-20261209T070546Z/source/arch/arm/dts/zynqmp.dtsi:717:			reg = <0x0 0xffa80000 0x0 0x1000>;
+/home/builder/husky-uboot-targeted-build-20261209T070546Z/source/arch/arm/dts/zynqmp.dtsi:724:			power-domains = <&zynqmp_firmware PD_ADMA>;
+/home/builder/husky-uboot-targeted-build-20261209T070546Z/source/arch/arm/dts/zynqmp.dtsi:730:			reg = <0x0 0xffa90000 0x0 0x1000>;
+/home/builder/husky-uboot-targeted-build-20261209T070546Z/source/arch/arm/dts/zynqmp.dtsi:737:			power-domains = <&zynqmp_firmware PD_ADMA>;
+/home/builder/husky-uboot-targeted-build-20261209T070546Z/source/arch/arm/dts/zynqmp.dtsi:743:			reg = <0x0 0xffaa0000 0x0 0x1000>;
+/home/builder/husky-uboot-targeted-build-20261209T070546Z/source/arch/arm/dts/zynqmp.dtsi:750:			power-domains = <&zynqmp_firmware PD_ADMA>;
+/home/builder/husky-uboot-targeted-build-20261209T070546Z/source/arch/arm/dts/zynqmp.dtsi:756:			reg = <0x0 0xffab0000 0x0 0x1000>;
+/home/builder/husky-uboot-targeted-build-20261209T070546Z/source/arch/arm/dts/zynqmp.dtsi:763:			power-domains = <&zynqmp_firmware PD_ADMA>;
+/home/builder/husky-uboot-targeted-build-20261209T070546Z/source/arch/arm/dts/zynqmp.dtsi:769:			reg = <0x0 0xffac0000 0x0 0x1000>;
+/home/builder/husky-uboot-targeted-build-20261209T070546Z/source/arch/arm/dts/zynqmp.dtsi:776:			power-domains = <&zynqmp_firmware PD_ADMA>;
+/home/builder/husky-uboot-targeted-build-20261209T070546Z/source/arch/arm/dts/zynqmp.dtsi:782:			reg = <0x0 0xffad0000 0x0 0x1000>;
+/home/builder/husky-uboot-targeted-build-20261209T070546Z/source/arch/arm/dts/zynqmp.dtsi:789:			power-domains = <&zynqmp_firmware PD_ADMA>;
+/home/builder/husky-uboot-targeted-build-20261209T070546Z/source/arch/arm/dts/zynqmp.dtsi:795:			reg = <0x0 0xffae0000 0x0 0x1000>;
+/home/builder/husky-uboot-targeted-build-20261209T070546Z/source/arch/arm/dts/zynqmp.dtsi:802:			power-domains = <&zynqmp_firmware PD_ADMA>;
+/home/builder/husky-uboot-targeted-build-20261209T070546Z/source/arch/arm/dts/zynqmp.dtsi:808:			reg = <0x0 0xffaf0000 0x0 0x1000>;
+/home/builder/husky-uboot-targeted-build-20261209T070546Z/source/arch/arm/dts/zynqmp.dtsi:815:			power-domains = <&zynqmp_firmware PD_ADMA>;
+/home/builder/husky-uboot-targeted-build-20261209T070546Z/source/arch/arm/dts/zynqmp.dtsi:820:			reg = <0x0 0xfd070000 0x0 0x30000>;
+/home/builder/husky-uboot-targeted-build-20261209T070546Z/source/arch/arm/dts/zynqmp.dtsi:828:			reg = <0x0 0xff100000 0x0 0x1000>;
+/home/builder/husky-uboot-targeted-build-20261209T070546Z/source/arch/arm/dts/zynqmp.dtsi:835:			power-domains = <&zynqmp_firmware PD_NAND>;
+/home/builder/husky-uboot-targeted-build-20261209T070546Z/source/arch/arm/dts/zynqmp.dtsi:844:			reg = <0x0 0xff0b0000 0x0 0x1000>;
+/home/builder/husky-uboot-targeted-build-20261209T070546Z/source/arch/arm/dts/zynqmp.dtsi:847:			power-domains = <&zynqmp_firmware PD_ETH_0>;
+/home/builder/husky-uboot-targeted-build-20261209T070546Z/source/arch/arm/dts/zynqmp.dtsi:858:			reg = <0x0 0xff0c0000 0x0 0x1000>;
+/home/builder/husky-uboot-targeted-build-20261209T070546Z/source/arch/arm/dts/zynqmp.dtsi:861:			power-domains = <&zynqmp_firmware PD_ETH_1>;
+/home/builder/husky-uboot-targeted-build-20261209T070546Z/source/arch/arm/dts/zynqmp.dtsi:872:			reg = <0x0 0xff0d0000 0x0 0x1000>;
+/home/builder/husky-uboot-targeted-build-20261209T070546Z/source/arch/arm/dts/zynqmp.dtsi:875:			power-domains = <&zynqmp_firmware PD_ETH_2>;
+/home/builder/husky-uboot-targeted-build-20261209T070546Z/source/arch/arm/dts/zynqmp.dtsi:886:			reg = <0x0 0xff0e0000 0x0 0x1000>;
+/home/builder/husky-uboot-targeted-build-20261209T070546Z/source/arch/arm/dts/zynqmp.dtsi:889:			power-domains = <&zynqmp_firmware PD_ETH_3>;
+/home/builder/husky-uboot-targeted-build-20261209T070546Z/source/arch/arm/dts/zynqmp.dtsi:903:			reg = <0x0 0xff0a0000 0x0 0x1000>;
+/home/builder/husky-uboot-targeted-build-20261209T070546Z/source/arch/arm/dts/zynqmp.dtsi:904:			power-domains = <&zynqmp_firmware PD_GPIO>;
+/home/builder/husky-uboot-targeted-build-20261209T070546Z/source/arch/arm/dts/zynqmp.dtsi:913:			reg = <0x0 0xff020000 0x0 0x1000>;
+/home/builder/husky-uboot-targeted-build-20261209T070546Z/source/arch/arm/dts/zynqmp.dtsi:916:			power-domains = <&zynqmp_firmware PD_I2C_0>;
+/home/builder/husky-uboot-targeted-build-20261209T070546Z/source/arch/arm/dts/zynqmp.dtsi:925:			reg = <0x0 0xff030000 0x0 0x1000>;
+/home/builder/husky-uboot-targeted-build-20261209T070546Z/source/arch/arm/dts/zynqmp.dtsi:928:			power-domains = <&zynqmp_firmware PD_I2C_1>;
+/home/builder/husky-uboot-targeted-build-20261209T070546Z/source/arch/arm/dts/zynqmp.dtsi:933:			reg = <0x0 0xff960000 0x0 0x1000>;
+/home/builder/husky-uboot-targeted-build-20261209T070546Z/source/arch/arm/dts/zynqmp.dtsi:955:			reg = <0x0 0xfd0e0000 0x0 0x1000>,
+/home/builder/husky-uboot-targeted-build-20261209T070546Z/source/arch/arm/dts/zynqmp.dtsi:968:			power-domains = <&zynqmp_firmware PD_PCIE>;
+/home/builder/husky-uboot-targeted-build-20261209T070546Z/source/arch/arm/dts/zynqmp.dtsi:984:			reg = <0x0 0xff0f0000 0x0 0x1000>,
+/home/builder/husky-uboot-targeted-build-20261209T070546Z/source/arch/arm/dts/zynqmp.dtsi:989:			power-domains = <&zynqmp_firmware PD_QSPI>;
+/home/builder/husky-uboot-targeted-build-20261209T070546Z/source/arch/arm/dts/zynqmp.dtsi:995:			reg = <0x0 0xfd400000 0x0 0x40000>,
+/home/builder/husky-uboot-targeted-build-20261209T070546Z/source/arch/arm/dts/zynqmp.dtsi:1004:			reg = <0x0 0xffa60000 0x0 0x100>;
+/home/builder/husky-uboot-targeted-build-20261209T070546Z/source/arch/arm/dts/zynqmp.dtsi:1014:			reg = <0x0 0xfd0c0000 0x0 0x2000>;
+/home/builder/husky-uboot-targeted-build-20261209T070546Z/source/arch/arm/dts/zynqmp.dtsi:1017:			power-domains = <&zynqmp_firmware PD_SATA>;
+/home/builder/husky-uboot-targeted-build-20261209T070546Z/source/arch/arm/dts/zynqmp.dtsi:1028:			reg = <0x0 0xff160000 0x0 0x1000>;
+/home/builder/husky-uboot-targeted-build-20261209T070546Z/source/arch/arm/dts/zynqmp.dtsi:1033:			power-domains = <&zynqmp_firmware PD_SD_0>;
+/home/builder/husky-uboot-targeted-build-20261209T070546Z/source/arch/arm/dts/zynqmp.dtsi:1043:			reg = <0x0 0xff170000 0x0 0x1000>;
+/home/builder/husky-uboot-targeted-build-20261209T070546Z/source/arch/arm/dts/zynqmp.dtsi:1048:			power-domains = <&zynqmp_firmware PD_SD_1>;
+/home/builder/husky-uboot-targeted-build-20261209T070546Z/source/arch/arm/dts/zynqmp.dtsi:1054:			reg = <0x0 0xfd800000 0x0 0x20000>;
+/home/builder/husky-uboot-targeted-build-20261209T070546Z/source/arch/arm/dts/zynqmp.dtsi:1083:			reg = <0x0 0xff040000 0x0 0x1000>;
+/home/builder/husky-uboot-targeted-build-20261209T070546Z/source/arch/arm/dts/zynqmp.dtsi:1087:			power-domains = <&zynqmp_firmware PD_SPI_0>;
+/home/builder/husky-uboot-targeted-build-20261209T070546Z/source/arch/arm/dts/zynqmp.dtsi:1095:			reg = <0x0 0xff050000 0x0 0x1000>;
+/home/builder/husky-uboot-targeted-build-20261209T070546Z/source/arch/arm/dts/zynqmp.dtsi:1099:			power-domains = <&zynqmp_firmware PD_SPI_1>;
+/home/builder/husky-uboot-targeted-build-20261209T070546Z/source/arch/arm/dts/zynqmp.dtsi:1109:			reg = <0x0 0xff110000 0x0 0x1000>;
+/home/builder/husky-uboot-targeted-build-20261209T070546Z/source/arch/arm/dts/zynqmp.dtsi:1111:			power-domains = <&zynqmp_firmware PD_TTC_0>;
+/home/builder/husky-uboot-targeted-build-20261209T070546Z/source/arch/arm/dts/zynqmp.dtsi:1121:			reg = <0x0 0xff120000 0x0 0x1000>;
+/home/builder/husky-uboot-targeted-build-20261209T070546Z/source/arch/arm/dts/zynqmp.dtsi:1123:			power-domains = <&zynqmp_firmware PD_TTC_1>;
+/home/builder/husky-uboot-targeted-build-20261209T070546Z/source/arch/arm/dts/zynqmp.dtsi:1133:			reg = <0x0 0xff130000 0x0 0x1000>;
+/home/builder/husky-uboot-targeted-build-20261209T070546Z/source/arch/arm/dts/zynqmp.dtsi:1135:			power-domains = <&zynqmp_firmware PD_TTC_2>;
+/home/builder/husky-uboot-targeted-build-20261209T070546Z/source/arch/arm/dts/zynqmp.dtsi:1145:			reg = <0x0 0xff140000 0x0 0x1000>;
+/home/builder/husky-uboot-targeted-build-20261209T070546Z/source/arch/arm/dts/zynqmp.dtsi:1147:			power-domains = <&zynqmp_firmware PD_TTC_3>;
+/home/builder/husky-uboot-targeted-build-20261209T070546Z/source/arch/arm/dts/zynqmp.dtsi:1156:			reg = <0x0 0xff000000 0x0 0x1000>;
+/home/builder/husky-uboot-targeted-build-20261209T070546Z/source/arch/arm/dts/zynqmp.dtsi:1158:			power-domains = <&zynqmp_firmware PD_UART_0>;
+/home/builder/husky-uboot-targeted-build-20261209T070546Z/source/arch/arm/dts/zynqmp.dtsi:1168:			reg = <0x0 0xff010000 0x0 0x1000>;
+/home/builder/husky-uboot-targeted-build-20261209T070546Z/source/arch/arm/dts/zynqmp.dtsi:1170:			power-domains = <&zynqmp_firmware PD_UART_1>;
+/home/builder/husky-uboot-targeted-build-20261209T070546Z/source/arch/arm/dts/zynqmp.dtsi:1179:			reg = <0x0 0xff9d0000 0x0 0x100>;
+/home/builder/husky-uboot-targeted-build-20261209T070546Z/source/arch/arm/dts/zynqmp.dtsi:1181:			power-domains = <&zynqmp_firmware PD_USB_0>;
+/home/builder/husky-uboot-targeted-build-20261209T070546Z/source/arch/arm/dts/zynqmp.dtsi:1192:				reg = <0x0 0xfe200000 0x0 0x40000>;
+/home/builder/husky-uboot-targeted-build-20261209T070546Z/source/arch/arm/dts/zynqmp.dtsi:1212:			reg = <0x0 0xff9e0000 0x0 0x100>;
+/home/builder/husky-uboot-targeted-build-20261209T070546Z/source/arch/arm/dts/zynqmp.dtsi:1214:			power-domains = <&zynqmp_firmware PD_USB_1>;
+/home/builder/husky-uboot-targeted-build-20261209T070546Z/source/arch/arm/dts/zynqmp.dtsi:1224:				reg = <0x0 0xfe300000 0x0 0x40000>;
+/home/builder/husky-uboot-targeted-build-20261209T070546Z/source/arch/arm/dts/zynqmp.dtsi:1244:			reg = <0x0 0xfd4d0000 0x0 0x1000>;
+/home/builder/husky-uboot-targeted-build-20261209T070546Z/source/arch/arm/dts/zynqmp.dtsi:1254:			reg = <0x0 0xff150000 0x0 0x1000>;
+/home/builder/husky-uboot-targeted-build-20261209T070546Z/source/arch/arm/dts/zynqmp.dtsi:1262:			reg = <0x0 0xffa50000 0x0 0x800>;
+/home/builder/husky-uboot-targeted-build-20261209T070546Z/source/arch/arm/dts/zynqmp.dtsi:1271:				reg = <0x0 0x400>;
+/home/builder/husky-uboot-targeted-build-20261209T070546Z/source/arch/arm/dts/zynqmp.dtsi:1277:				reg = <0x400 0x400>;
+/home/builder/husky-uboot-targeted-build-20261209T070546Z/source/arch/arm/dts/zynqmp.dtsi:1284:			reg = <0x0 0xfd4c0000 0x0 0x1000>;
+/home/builder/husky-uboot-targeted-build-20261209T070546Z/source/arch/arm/dts/zynqmp.dtsi:1288:			power-domains = <&zynqmp_firmware PD_DP>;
+/home/builder/husky-uboot-targeted-build-20261209T070546Z/source/arch/arm/dts/zynqmp.dtsi:1297:			reg = <0x0 0xfd4a0000 0x0 0x1000>,
+/home/builder/husky-uboot-targeted-build-20261209T070546Z/source/arch/arm/dts/zynqmp.dtsi:1307:			power-domains = <&zynqmp_firmware PD_DP>;
+/home/builder/husky-uboot-targeted-build-20261209T070546Z/source/arch/arm/dts/zynqmp.dtsi:1323:					reg = <0>;
+/home/builder/husky-uboot-targeted-build-20261209T070546Z/source/arch/arm/dts/zynqmp.dtsi:1326:					reg = <1>;
+/home/builder/husky-uboot-targeted-build-20261209T070546Z/source/arch/arm/dts/zynqmp.dtsi:1329:					reg = <2>;
+/home/builder/husky-uboot-targeted-build-20261209T070546Z/source/arch/arm/dts/zynqmp.dtsi:1332:					reg = <3>;
+/home/builder/husky-uboot-targeted-build-20261209T070546Z/source/arch/arm/dts/zynqmp.dtsi:1335:					reg = <4>;
+/home/builder/husky-uboot-targeted-build-20261209T070546Z/source/arch/arm/dts/zynqmp.dtsi:1338:					reg = <5>;
+/home/builder/husky-uboot-targeted-build-20261209T070546Z/source/arch/arm/dts/imx53-qsb.dts:17:		reg = <0x48>;
+/home/builder/husky-uboot-targeted-build-20261209T070546Z/source/arch/arm/dts/imx6ul.dtsi:63:			reg = <0>;
+/home/builder/husky-uboot-targeted-build-20261209T070546Z/source/arch/arm/dts/imx6ul.dtsi:149:			reg = <0x00900000 0x20000>;
+/home/builder/husky-uboot-targeted-build-20261209T070546Z/source/arch/arm/dts/imx6ul.dtsi:161:			reg = <0x00a01000 0x1000>,
+/home/builder/husky-uboot-targeted-build-20261209T070546Z/source/arch/arm/dts/imx6ul.dtsi:169:			reg = <0x01804000 0x2000>;
+/home/builder/husky-uboot-targeted-build-20261209T070546Z/source/arch/arm/dts/imx6ul.dtsi:184:			reg = <0x01806000 0x2000>, <0x01808000 0x2000>;
+/home/builder/husky-uboot-targeted-build-20261209T070546Z/source/arch/arm/dts/imx6ul.dtsi:204:			reg = <0x02000000 0x100000>;
+/home/builder/husky-uboot-targeted-build-20261209T070546Z/source/arch/arm/dts/imx6ul.dtsi:211:				reg = <0x02000000 0x40000>;
+/home/builder/husky-uboot-targeted-build-20261209T070546Z/source/arch/arm/dts/imx6ul.dtsi:218:					reg = <0x02008000 0x4000>;
+/home/builder/husky-uboot-targeted-build-20261209T070546Z/source/arch/arm/dts/imx6ul.dtsi:232:					reg = <0x0200c000 0x4000>;
+/home/builder/husky-uboot-targeted-build-20261209T070546Z/source/arch/arm/dts/imx6ul.dtsi:246:					reg = <0x02010000 0x4000>;
+/home/builder/husky-uboot-targeted-build-20261209T070546Z/source/arch/arm/dts/imx6ul.dtsi:260:					reg = <0x02014000 0x4000>;
+/home/builder/husky-uboot-targeted-build-20261209T070546Z/source/arch/arm/dts/imx6ul.dtsi:273:					reg = <0x02018000 0x4000>;
+/home/builder/husky-uboot-targeted-build-20261209T070546Z/source/arch/arm/dts/imx6ul.dtsi:284:					reg = <0x02020000 0x4000>;
+
+===== LOCAL KERNEL DEVICE TREE REFERENCES =====
+TREE=/home/builder/mikethi/linux-omamobile
+/home/builder/mikethi/linux-omamobile/arch/arm64/boot/dts/exynos/google/zumapro-tegu.dts
+/home/builder/mikethi/linux-omamobile/arch/arm64/boot/dts/exynos/google/zuma-pinctrl.dtsi
+/home/builder/mikethi/linux-omamobile/arch/arm64/boot/dts/exynos/google/zumapro.dtsi
+/home/builder/mikethi/linux-omamobile/arch/arm64/boot/dts/exynos/google/zuma-husky.dts
+/home/builder/mikethi/linux-omamobile/arch/arm64/boot/dts/exynos/google/zuma-akita.dts
+/home/builder/mikethi/linux-omamobile/arch/arm64/boot/dts/exynos/google/zuma.dtsi
+/home/builder/mikethi/linux-omamobile/arch/arm64/boot/dts/exynos/google/zumapro-reserved-memory.dtsi
+/home/builder/mikethi/linux-omamobile/arch/arm64/boot/dts/toshiba/tmpv7708-visrobo-vrb.dts:27:	memory@80000000 {
+/home/builder/mikethi/linux-omamobile/arch/arm64/boot/dts/toshiba/tmpv7708-rm-mbrc.dts:27:	memory@80000000 {
+/home/builder/mikethi/linux-omamobile/arch/arm64/boot/dts/apm/apm-mustang.dts:18:	memory@100000000 {
+/home/builder/mikethi/linux-omamobile/arch/arm64/boot/dts/apm/apm-shadowcat.dtsi:221:			     <1 13 0xff08>,	/* Non-secure Phys IRQ */
+/home/builder/mikethi/linux-omamobile/arch/arm64/boot/dts/apm/apm-storm.dtsi:126:			     <1 13 0xff08>,	/* Non-secure Phys IRQ */
+/home/builder/mikethi/linux-omamobile/arch/arm64/boot/dts/apm/apm-merlin.dts:18:	memory@100000000 {
+/home/builder/mikethi/linux-omamobile/arch/arm64/boot/dts/xilinx/zynqmp-zcu100-revC.dts:45:	memory@0 {
+/home/builder/mikethi/linux-omamobile/arch/arm64/boot/dts/xilinx/zynqmp.dtsi:128:	reserved-memory {
+/home/builder/mikethi/linux-omamobile/arch/arm64/boot/dts/xilinx/zynqmp.dtsi:133:		rproc_0_fw_image: memory@3ed00000 {
+/home/builder/mikethi/linux-omamobile/arch/arm64/boot/dts/xilinx/zynqmp.dtsi:134:			no-map;
+/home/builder/mikethi/linux-omamobile/arch/arm64/boot/dts/xilinx/zynqmp.dtsi:138:		rproc_1_fw_image: memory@3ef00000 {
+/home/builder/mikethi/linux-omamobile/arch/arm64/boot/dts/xilinx/zynqmp.dtsi:139:			no-map;
+/home/builder/mikethi/linux-omamobile/arch/arm64/boot/dts/xilinx/zynqmp.dtsi:708:		/* LPDDMA default allows only secured access. inorder to enable
+/home/builder/mikethi/linux-omamobile/arch/arm64/boot/dts/xilinx/zynqmp.dtsi:710:		 * Channels are allowed for non secure access.
+/home/builder/mikethi/linux-omamobile/arch/arm64/boot/dts/xilinx/zynqmp-zc1751-xm018-dc4.dts:37:	memory@0 {
+/home/builder/mikethi/linux-omamobile/arch/arm64/boot/dts/xilinx/zynqmp-zcu104-revA.dts:41:	memory@0 {
+/home/builder/mikethi/linux-omamobile/arch/arm64/boot/dts/xilinx/zynqmp-zcu106-revA.dts:43:	memory@0 {
+/home/builder/mikethi/linux-omamobile/arch/arm64/boot/dts/xilinx/zynqmp-sm-k26-revA.dts:50:	memory@0 {
+/home/builder/mikethi/linux-omamobile/arch/arm64/boot/dts/xilinx/zynqmp-sm-k26-revA.dts:55:	reserved-memory {
+/home/builder/mikethi/linux-omamobile/arch/arm64/boot/dts/xilinx/zynqmp-sm-k26-revA.dts:62:			no-map;
+/home/builder/mikethi/linux-omamobile/arch/arm64/boot/dts/xilinx/zynqmp-zc1254-revA.dts:31:	memory@0 {
+/home/builder/mikethi/linux-omamobile/arch/arm64/boot/dts/xilinx/zynqmp-zc1751-xm015-dc1.dts:39:	memory@0 {
+/home/builder/mikethi/linux-omamobile/arch/arm64/boot/dts/xilinx/zynqmp-sm-k24-revA.dts:19:	memory@0 {
+/home/builder/mikethi/linux-omamobile/arch/arm64/boot/dts/xilinx/zynqmp-zc1751-xm016-dc2.dts:38:	memory@0 {
+/home/builder/mikethi/linux-omamobile/arch/arm64/boot/dts/xilinx/zynqmp-zcu102-revA.dts:43:	memory@0 {
+/home/builder/mikethi/linux-omamobile/arch/arm64/boot/dts/xilinx/zynqmp-zc1751-xm019-dc5.dts:36:	memory@0 {
+/home/builder/mikethi/linux-omamobile/arch/arm64/boot/dts/xilinx/versal-net-vn-x-b2197-01-revA.dts:22:	memory: memory@0 {
+/home/builder/mikethi/linux-omamobile/arch/arm64/boot/dts/xilinx/versal-net-vn-x-b2197-01-revA.dts:27:	memory_hi: memory@800000000 {
+/home/builder/mikethi/linux-omamobile/arch/arm64/boot/dts/xilinx/versal-net-vn-x-b2197-01-revA.dts:32:	memory_hi2: memory@50000000000 {
+/home/builder/mikethi/linux-omamobile/arch/arm64/boot/dts/xilinx/versal-net-vn-x-b2197-01-revA.dts:42:	reserved-memory {
+/home/builder/mikethi/linux-omamobile/arch/arm64/boot/dts/xilinx/versal-net-vn-x-b2197-01-revA.dts:48:			no-map;
+/home/builder/mikethi/linux-omamobile/arch/arm64/boot/dts/xilinx/versal-net-vn-x-b2197-01-revA.dts:52:			no-map;
+/home/builder/mikethi/linux-omamobile/arch/arm64/boot/dts/xilinx/versal-net-vn-x-b2197-01-revA.dts:56:			no-map;
+/home/builder/mikethi/linux-omamobile/arch/arm64/boot/dts/xilinx/versal-net-vn-x-b2197-01-revA.dts:60:			no-map;
+/home/builder/mikethi/linux-omamobile/arch/arm64/boot/dts/xilinx/versal-net-vn-x-b2197-01-revA.dts:64:			no-map;
+/home/builder/mikethi/linux-omamobile/arch/arm64/boot/dts/xilinx/versal-net-vn-x-b2197-01-revA.dts:68:			no-map;
+/home/builder/mikethi/linux-omamobile/arch/arm64/boot/dts/xilinx/versal-net-vn-x-b2197-01-revA.dts:72:			no-map;
+/home/builder/mikethi/linux-omamobile/arch/arm64/boot/dts/xilinx/zynqmp-zc1232-revA.dts:30:	memory@0 {
+/home/builder/mikethi/linux-omamobile/arch/arm64/boot/dts/xilinx/zynqmp-zcu1275-revA.dts:31:	memory@0 {
+/home/builder/mikethi/linux-omamobile/arch/arm64/boot/dts/xilinx/zynqmp-zcu111-revA.dts:42:	memory@0 {
+/home/builder/mikethi/linux-omamobile/arch/arm64/boot/dts/xilinx/zynqmp-zc1751-xm017-dc3.dts:37:	memory@0 {
+/home/builder/mikethi/linux-omamobile/arch/arm64/boot/dts/xilinx/zynqmp-zcu104-revC.dts:41:	memory@0 {
+/home/builder/mikethi/linux-omamobile/arch/arm64/boot/dts/lg/lg1312-ref.dts:25:	memory@0 {
+/home/builder/mikethi/linux-omamobile/arch/arm64/boot/dts/lg/lg1313-ref.dts:25:	memory@0 {
+/home/builder/mikethi/linux-omamobile/arch/arm64/boot/dts/tesla/fsd-evb.dts:28:	memory@80000000 {
+/home/builder/mikethi/linux-omamobile/arch/arm64/boot/dts/tesla/fsd.dtsi:354:	reserved-memory {
+/home/builder/mikethi/linux-omamobile/arch/arm64/boot/dts/tesla/fsd.dtsi:361:			no-map;
+/home/builder/mikethi/linux-omamobile/arch/arm64/boot/dts/tesla/fsd.dtsi:388:			interrupts = <GIC_SPI 438 IRQ_TYPE_LEVEL_HIGH>, /* Global secure fault */
+/home/builder/mikethi/linux-omamobile/arch/arm64/boot/dts/tesla/fsd.dtsi:389:				     <GIC_SPI 439 IRQ_TYPE_LEVEL_HIGH>, /* Global non-secure fault */
+/home/builder/mikethi/linux-omamobile/arch/arm64/boot/dts/tesla/fsd.dtsi:390:				     <GIC_SPI 451 IRQ_TYPE_LEVEL_HIGH>, /* Combined secure interrupt */
+/home/builder/mikethi/linux-omamobile/arch/arm64/boot/dts/tesla/fsd.dtsi:391:				     <GIC_SPI 450 IRQ_TYPE_LEVEL_HIGH>, /* Combined non-secure interrupt */
+/home/builder/mikethi/linux-omamobile/arch/arm64/boot/dts/tesla/fsd.dtsi:396:				     /* Per context non-secure context interrupts, 0-3 interrupts */
+/home/builder/mikethi/linux-omamobile/arch/arm64/boot/dts/tesla/fsd.dtsi:408:			interrupts = <GIC_SPI 321 IRQ_TYPE_LEVEL_HIGH>, /* Global secure fault */
+/home/builder/mikethi/linux-omamobile/arch/arm64/boot/dts/tesla/fsd.dtsi:409:				     <GIC_SPI 322 IRQ_TYPE_LEVEL_HIGH>, /* Global non-secure fault */
+/home/builder/mikethi/linux-omamobile/arch/arm64/boot/dts/tesla/fsd.dtsi:410:				     <GIC_SPI 346 IRQ_TYPE_LEVEL_HIGH>, /* Combined secure interrupt */
+/home/builder/mikethi/linux-omamobile/arch/arm64/boot/dts/tesla/fsd.dtsi:411:				     <GIC_SPI 345 IRQ_TYPE_LEVEL_HIGH>, /* Combined non-secure interrupt */
+/home/builder/mikethi/linux-omamobile/arch/arm64/boot/dts/tesla/fsd.dtsi:420:				     /* Per context non-secure context interrupts, 0-7 interrupts */
+/home/builder/mikethi/linux-omamobile/arch/arm64/boot/dts/tesla/fsd.dtsi:436:			interrupts = <GIC_SPI 197 IRQ_TYPE_LEVEL_HIGH>, /* Global secure fault */
+/home/builder/mikethi/linux-omamobile/arch/arm64/boot/dts/tesla/fsd.dtsi:437:				     <GIC_SPI 196 IRQ_TYPE_LEVEL_HIGH>, /* Global non-secure fault */
+/home/builder/mikethi/linux-omamobile/arch/arm64/boot/dts/tesla/fsd.dtsi:438:				     <GIC_SPI 193 IRQ_TYPE_LEVEL_HIGH>, /* Combined secure interrupt */
+/home/builder/mikethi/linux-omamobile/arch/arm64/boot/dts/tesla/fsd.dtsi:439:				     <GIC_SPI 192 IRQ_TYPE_LEVEL_HIGH>, /* Combined non-secure interrupt */
+/home/builder/mikethi/linux-omamobile/arch/arm64/boot/dts/tesla/fsd.dtsi:442:				     /* Per context non-secure context interrupts, 0-1 interrupts */
+/home/builder/mikethi/linux-omamobile/arch/arm64/boot/dts/tesla/fsd.dtsi:452:			interrupts = <GIC_SPI 100 IRQ_TYPE_LEVEL_HIGH>, /* Global secure fault */
+/home/builder/mikethi/linux-omamobile/arch/arm64/boot/dts/tesla/fsd.dtsi:453:				     <GIC_SPI 99 IRQ_TYPE_LEVEL_HIGH>, /* Global non-secure fault */
+/home/builder/mikethi/linux-omamobile/arch/arm64/boot/dts/tesla/fsd.dtsi:454:				     <GIC_SPI 96 IRQ_TYPE_LEVEL_HIGH>, /* Combined secure interrupt */
+/home/builder/mikethi/linux-omamobile/arch/arm64/boot/dts/tesla/fsd.dtsi:455:				     <GIC_SPI 95 IRQ_TYPE_LEVEL_HIGH>, /* Combined non-secure interrupt */
+/home/builder/mikethi/linux-omamobile/arch/arm64/boot/dts/tesla/fsd.dtsi:458:				     /* Per context non-secure context interrupts, 0-1 interrupts */
+/home/builder/mikethi/linux-omamobile/arch/arm64/boot/dts/synaptics/berlin4ct-dmp.dts:20:	memory@1000000 {
+/home/builder/mikethi/linux-omamobile/arch/arm64/boot/dts/synaptics/berlin4ct-stb.dts:20:	memory@1000000 {
+/home/builder/mikethi/linux-omamobile/arch/arm64/boot/dts/arm/juno-base.dtsi:961:	memory@80000000 {
+/home/builder/mikethi/linux-omamobile/arch/arm64/boot/dts/arm/juno-base.dtsi:963:		/* last 16MB of the first memory area is reserved for secure world use by firmware */
+/home/builder/mikethi/linux-omamobile/arch/arm64/boot/dts/arm/corstone1000.dtsi:24:	memory@88200000 {
+/home/builder/mikethi/linux-omamobile/arch/arm64/boot/dts/arm/corstone1000.dtsi:132:			secure-status = "okay";     /* secure-world-only */
+/home/builder/mikethi/linux-omamobile/arch/arm64/boot/dts/arm/corstone1000.dtsi:144:			secure-status = "okay";     /* secure-world-only */
+/home/builder/mikethi/linux-omamobile/arch/arm64/boot/dts/arm/morello.dtsi:172:	memory@80000000 {
+/home/builder/mikethi/linux-omamobile/arch/arm64/boot/dts/arm/morello.dtsi:178:	memory@8080000000 {
+/home/builder/mikethi/linux-omamobile/arch/arm64/boot/dts/arm/morello.dtsi:194:	reserved-memory {
+/home/builder/mikethi/linux-omamobile/arch/arm64/boot/dts/arm/morello.dtsi:199:		secure-firmware@ff000000 {
+/home/builder/mikethi/linux-omamobile/arch/arm64/boot/dts/arm/morello.dtsi:201:			no-map;
+/home/builder/mikethi/linux-omamobile/arch/arm64/boot/dts/arm/zena-css-fvp.dts:18:	memory@80000000 {
+/home/builder/mikethi/linux-omamobile/arch/arm64/boot/dts/arm/vexpress-v2f-1xv7-ca53x2.dts:65:	memory@80000000 {
+/home/builder/mikethi/linux-omamobile/arch/arm64/boot/dts/arm/vexpress-v2f-1xv7-ca53x2.dts:70:	reserved-memory {
+/home/builder/mikethi/linux-omamobile/arch/arm64/boot/dts/arm/vexpress-v2f-1xv7-ca53x2.dts:80:			no-map;
+/home/builder/mikethi/linux-omamobile/arch/arm64/boot/dts/arm/foundation-v8.dtsi:68:	memory@80000000 {
+/home/builder/mikethi/linux-omamobile/arch/arm64/boot/dts/arm/rtsm_ve-aemv8a.dts:81:	memory@80000000 {
+/home/builder/mikethi/linux-omamobile/arch/arm64/boot/dts/arm/rtsm_ve-aemv8a.dts:87:	reserved-memory {
+/home/builder/mikethi/linux-omamobile/arch/arm64/boot/dts/arm/rtsm_ve-aemv8a.dts:97:			no-map;
+/home/builder/mikethi/linux-omamobile/arch/arm64/boot/dts/arm/fvp-base-revc.dts:202:	memory@80000000 {
+/home/builder/mikethi/linux-omamobile/arch/arm64/boot/dts/arm/fvp-base-revc.dts:208:	reserved-memory {
+/home/builder/mikethi/linux-omamobile/arch/arm64/boot/dts/arm/fvp-base-revc.dts:218:			no-map;
+/home/builder/mikethi/linux-omamobile/arch/arm64/boot/dts/qcom/sm8650.dtsi:775:	memory@a0000000 {
+/home/builder/mikethi/linux-omamobile/arch/arm64/boot/dts/qcom/sm8650.dtsi:1715:	reserved_memory: reserved-memory {
+/home/builder/mikethi/linux-omamobile/arch/arm64/boot/dts/qcom/sm8650.dtsi:1722:			no-map;
+/home/builder/mikethi/linux-omamobile/arch/arm64/boot/dts/qcom/sm8650.dtsi:1727:			no-map;
+/home/builder/mikethi/linux-omamobile/arch/arm64/boot/dts/qcom/sm8650.dtsi:1733:			no-map;
+/home/builder/mikethi/linux-omamobile/arch/arm64/boot/dts/qcom/sm8650.dtsi:1739:			no-map;
+/home/builder/mikethi/linux-omamobile/arch/arm64/boot/dts/qcom/sm8650.dtsi:1745:			no-map;
+/home/builder/mikethi/linux-omamobile/arch/arm64/boot/dts/qcom/sm8650.dtsi:1754:			no-map;
+/home/builder/mikethi/linux-omamobile/arch/arm64/boot/dts/qcom/sm8650.dtsi:1759:			no-map;
+/home/builder/mikethi/linux-omamobile/arch/arm64/boot/dts/qcom/sm8650.dtsi:1764:			no-map;
+/home/builder/mikethi/linux-omamobile/arch/arm64/boot/dts/qcom/sm8650.dtsi:1769:			no-map;
+/home/builder/mikethi/linux-omamobile/arch/arm64/boot/dts/qcom/sm8650.dtsi:1774:			no-map;
+/home/builder/mikethi/linux-omamobile/arch/arm64/boot/dts/qcom/sm8650.dtsi:1779:			no-map;
+/home/builder/mikethi/linux-omamobile/arch/arm64/boot/dts/qcom/sm8650.dtsi:1784:			no-map;
+/home/builder/mikethi/linux-omamobile/arch/arm64/boot/dts/qcom/sm8650.dtsi:1789:			no-map;
+/home/builder/mikethi/linux-omamobile/arch/arm64/boot/dts/qcom/sm8650.dtsi:1794:			no-map;
+/home/builder/mikethi/linux-omamobile/arch/arm64/boot/dts/qcom/sm8650.dtsi:1799:			no-map;
+/home/builder/mikethi/linux-omamobile/arch/arm64/boot/dts/qcom/sm8650.dtsi:1804:			no-map;
+/home/builder/mikethi/linux-omamobile/arch/arm64/boot/dts/qcom/sm8650.dtsi:1809:			no-map;
+/home/builder/mikethi/linux-omamobile/arch/arm64/boot/dts/qcom/sm8650.dtsi:1814:			no-map;
+/home/builder/mikethi/linux-omamobile/arch/arm64/boot/dts/qcom/sm8650.dtsi:1819:			no-map;
+/home/builder/mikethi/linux-omamobile/arch/arm64/boot/dts/qcom/sm8650.dtsi:1824:			no-map;
+/home/builder/mikethi/linux-omamobile/arch/arm64/boot/dts/qcom/sm8650.dtsi:1827:		/* First part of the "SPU secure shared memory" region */
+/home/builder/mikethi/linux-omamobile/arch/arm64/boot/dts/qcom/sm8650.dtsi:1830:			no-map;
+/home/builder/mikethi/linux-omamobile/arch/arm64/boot/dts/qcom/sm8650.dtsi:1833:		/* Second part of the "SPU secure shared memory" region */
+/home/builder/mikethi/linux-omamobile/arch/arm64/boot/dts/qcom/sm8650.dtsi:1836:			no-map;
+/home/builder/mikethi/linux-omamobile/arch/arm64/boot/dts/qcom/sm8650.dtsi:1841:			no-map;
+/home/builder/mikethi/linux-omamobile/arch/arm64/boot/dts/qcom/sm8650.dtsi:1846:			no-map;
+/home/builder/mikethi/linux-omamobile/arch/arm64/boot/dts/qcom/sm8650.dtsi:1851:			no-map;
+/home/builder/mikethi/linux-omamobile/arch/arm64/boot/dts/qcom/sm8650.dtsi:1856:			no-map;
+/home/builder/mikethi/linux-omamobile/arch/arm64/boot/dts/qcom/sm8650.dtsi:1861:			no-map;
+/home/builder/mikethi/linux-omamobile/arch/arm64/boot/dts/qcom/sm8650.dtsi:1866:			no-map;
+/home/builder/mikethi/linux-omamobile/arch/arm64/boot/dts/qcom/sm8650.dtsi:1871:			no-map;
+/home/builder/mikethi/linux-omamobile/arch/arm64/boot/dts/qcom/sm8650.dtsi:1877:			no-map;
+/home/builder/mikethi/linux-omamobile/arch/arm64/boot/dts/qcom/sm8650.dtsi:1886:			no-map;
+/home/builder/mikethi/linux-omamobile/arch/arm64/boot/dts/qcom/sm8650.dtsi:1891:			no-map;
+/home/builder/mikethi/linux-omamobile/arch/arm64/boot/dts/qcom/sm8650.dtsi:1896:			no-map;
+/home/builder/mikethi/linux-omamobile/arch/arm64/boot/dts/qcom/sm8650.dtsi:1901:			no-map;
+/home/builder/mikethi/linux-omamobile/arch/arm64/boot/dts/qcom/sm8650.dtsi:1906:			no-map;
+/home/builder/mikethi/linux-omamobile/arch/arm64/boot/dts/qcom/sm8650.dtsi:4571:					qcom,non-secure-domain;
+/home/builder/mikethi/linux-omamobile/arch/arm64/boot/dts/qcom/sm8650.dtsi:7724:					qcom,non-secure-domain;
+/home/builder/mikethi/linux-omamobile/arch/arm64/boot/dts/qcom/sm8650.dtsi:7809:					/* note: secure cb9 in downstream */
+/home/builder/mikethi/linux-omamobile/arch/arm64/boot/dts/qcom/sm6115p-lenovo-j606f.dts:56:	reserved-memory {
+/home/builder/mikethi/linux-omamobile/arch/arm64/boot/dts/qcom/sm8350-sony-xperia-sagami.dtsi:92:	reserved-memory {
+/home/builder/mikethi/linux-omamobile/arch/arm64/boot/dts/qcom/sm8350-sony-xperia-sagami.dtsi:93:		cont_splash_mem: memory@e1000000 {
+/home/builder/mikethi/linux-omamobile/arch/arm64/boot/dts/qcom/sm8350-sony-xperia-sagami.dtsi:95:			no-map;
+/home/builder/mikethi/linux-omamobile/arch/arm64/boot/dts/qcom/sm8350-sony-xperia-sagami.dtsi:103:			no-map;
+/home/builder/mikethi/linux-omamobile/arch/arm64/boot/dts/qcom/glymur-asus-zenbook-a16-ux3607oa.dts:278:	reserved-memory {
+/home/builder/mikethi/linux-omamobile/arch/arm64/boot/dts/qcom/glymur-asus-zenbook-a16-ux3607oa.dts:279:		linux,cma {
+/home/builder/mikethi/linux-omamobile/arch/arm64/boot/dts/qcom/glymur-asus-zenbook-a16-ux3607oa.dts:282:			reusable;
+/home/builder/mikethi/linux-omamobile/arch/arm64/boot/dts/qcom/glymur-asus-zenbook-a16-ux3607oa.dts:283:			linux,cma-default;
+/home/builder/mikethi/linux-omamobile/arch/arm64/boot/dts/qcom/hamoa.dtsi:366:	memory@80000000 {
+/home/builder/mikethi/linux-omamobile/arch/arm64/boot/dts/qcom/hamoa.dtsi:477:	reserved-memory {
+/home/builder/mikethi/linux-omamobile/arch/arm64/boot/dts/qcom/hamoa.dtsi:484:			no-map;
+/home/builder/mikethi/linux-omamobile/arch/arm64/boot/dts/qcom/hamoa.dtsi:489:			no-map;
+/home/builder/mikethi/linux-omamobile/arch/arm64/boot/dts/qcom/hamoa.dtsi:494:			no-map;
+/home/builder/mikethi/linux-omamobile/arch/arm64/boot/dts/qcom/hamoa.dtsi:499:			no-map;
+/home/builder/mikethi/linux-omamobile/arch/arm64/boot/dts/qcom/hamoa.dtsi:504:			no-map;
+/home/builder/mikethi/linux-omamobile/arch/arm64/boot/dts/qcom/hamoa.dtsi:509:			no-map;
+/home/builder/mikethi/linux-omamobile/arch/arm64/boot/dts/qcom/hamoa.dtsi:514:			no-map;
+/home/builder/mikethi/linux-omamobile/arch/arm64/boot/dts/qcom/hamoa.dtsi:520:			no-map;
+/home/builder/mikethi/linux-omamobile/arch/arm64/boot/dts/qcom/hamoa.dtsi:525:			no-map;
+/home/builder/mikethi/linux-omamobile/arch/arm64/boot/dts/qcom/hamoa.dtsi:530:			no-map;
+/home/builder/mikethi/linux-omamobile/arch/arm64/boot/dts/qcom/hamoa.dtsi:535:			no-map;
+/home/builder/mikethi/linux-omamobile/arch/arm64/boot/dts/qcom/hamoa.dtsi:540:			no-map;
+/home/builder/mikethi/linux-omamobile/arch/arm64/boot/dts/qcom/hamoa.dtsi:545:			no-map;
+/home/builder/mikethi/linux-omamobile/arch/arm64/boot/dts/qcom/hamoa.dtsi:550:			no-map;
+/home/builder/mikethi/linux-omamobile/arch/arm64/boot/dts/qcom/hamoa.dtsi:553:		spu_secure_shared_memory_mem: spu-secure-shared-memory@85300000 {
+/home/builder/mikethi/linux-omamobile/arch/arm64/boot/dts/qcom/hamoa.dtsi:555:			no-map;
+/home/builder/mikethi/linux-omamobile/arch/arm64/boot/dts/qcom/hamoa.dtsi:560:			no-map;
+/home/builder/mikethi/linux-omamobile/arch/arm64/boot/dts/qcom/hamoa.dtsi:565:			no-map;
+/home/builder/mikethi/linux-omamobile/arch/arm64/boot/dts/qcom/hamoa.dtsi:570:			no-map;
+/home/builder/mikethi/linux-omamobile/arch/arm64/boot/dts/qcom/hamoa.dtsi:575:			no-map;
+/home/builder/mikethi/linux-omamobile/arch/arm64/boot/dts/qcom/hamoa.dtsi:580:			no-map;
+/home/builder/mikethi/linux-omamobile/arch/arm64/boot/dts/qcom/hamoa.dtsi:585:			no-map;
+/home/builder/mikethi/linux-omamobile/arch/arm64/boot/dts/qcom/hamoa.dtsi:590:			no-map;
+/home/builder/mikethi/linux-omamobile/arch/arm64/boot/dts/qcom/hamoa.dtsi:595:			no-map;
+/home/builder/mikethi/linux-omamobile/arch/arm64/boot/dts/qcom/hamoa.dtsi:600:			no-map;
+/home/builder/mikethi/linux-omamobile/arch/arm64/boot/dts/qcom/hamoa.dtsi:605:			no-map;
+/home/builder/mikethi/linux-omamobile/arch/arm64/boot/dts/qcom/hamoa.dtsi:610:			no-map;
+/home/builder/mikethi/linux-omamobile/arch/arm64/boot/dts/qcom/hamoa.dtsi:615:			no-map;
+/home/builder/mikethi/linux-omamobile/arch/arm64/boot/dts/qcom/hamoa.dtsi:620:			no-map;
+/home/builder/mikethi/linux-omamobile/arch/arm64/boot/dts/qcom/hamoa.dtsi:625:			no-map;
+/home/builder/mikethi/linux-omamobile/arch/arm64/boot/dts/qcom/hamoa.dtsi:630:			no-map;
+/home/builder/mikethi/linux-omamobile/arch/arm64/boot/dts/qcom/hamoa.dtsi:635:			no-map;
+/home/builder/mikethi/linux-omamobile/arch/arm64/boot/dts/qcom/hamoa.dtsi:640:			no-map;
+/home/builder/mikethi/linux-omamobile/arch/arm64/boot/dts/qcom/hamoa.dtsi:645:			no-map;
+/home/builder/mikethi/linux-omamobile/arch/arm64/boot/dts/qcom/hamoa.dtsi:650:			no-map;
+/home/builder/mikethi/linux-omamobile/arch/arm64/boot/dts/qcom/hamoa.dtsi:655:			no-map;
+/home/builder/mikethi/linux-omamobile/arch/arm64/boot/dts/qcom/hamoa.dtsi:660:			no-map;
+/home/builder/mikethi/linux-omamobile/arch/arm64/boot/dts/qcom/hamoa.dtsi:667:			no-map;
+/home/builder/mikethi/linux-omamobile/arch/arm64/boot/dts/qcom/hamoa.dtsi:4327:					qcom,non-secure-domain;
+/home/builder/mikethi/linux-omamobile/arch/arm64/boot/dts/qcom/hamoa.dtsi:8996:					qcom,non-secure-domain;
+/home/builder/mikethi/linux-omamobile/arch/arm64/boot/dts/qcom/hamoa.dtsi:9056:					/* note: compute-cb@9 is secure */
+/home/builder/mikethi/linux-omamobile/arch/arm64/boot/dts/qcom/sm8450-sony-xperia-nagara.dtsi:66:	reserved-memory {
+/home/builder/mikethi/linux-omamobile/arch/arm64/boot/dts/qcom/sm8450-sony-xperia-nagara.dtsi:67:		adsp_mem: memory@85700000 {
+/home/builder/mikethi/linux-omamobile/arch/arm64/boot/dts/qcom/sm8450-sony-xperia-nagara.dtsi:69:			no-map;
+/home/builder/mikethi/linux-omamobile/arch/arm64/boot/dts/qcom/sm8450-sony-xperia-nagara.dtsi:72:		video_mem: memory@9fd00000 {
+/home/builder/mikethi/linux-omamobile/arch/arm64/boot/dts/qcom/sm8450-sony-xperia-nagara.dtsi:74:			no-map;
+/home/builder/mikethi/linux-omamobile/arch/arm64/boot/dts/qcom/sm8450-sony-xperia-nagara.dtsi:77:		rmtfs_mem: memory@f3300000 {
+/home/builder/mikethi/linux-omamobile/arch/arm64/boot/dts/qcom/sm8450-sony-xperia-nagara.dtsi:80:			no-map;
+/home/builder/mikethi/linux-omamobile/arch/arm64/boot/dts/qcom/sm8450-sony-xperia-nagara.dtsi:92:			no-map;
+/home/builder/mikethi/linux-omamobile/arch/arm64/boot/dts/qcom/x1-asus-zenbook-a14.dtsi:207:	reserved-memory {
+/home/builder/mikethi/linux-omamobile/arch/arm64/boot/dts/qcom/x1-asus-zenbook-a14.dtsi:208:		linux,cma {
+/home/builder/mikethi/linux-omamobile/arch/arm64/boot/dts/qcom/x1-asus-zenbook-a14.dtsi:211:			reusable;
+/home/builder/mikethi/linux-omamobile/arch/arm64/boot/dts/qcom/x1-asus-zenbook-a14.dtsi:212:			linux,cma-default;
+/home/builder/mikethi/linux-omamobile/arch/arm64/boot/dts/qcom/sc8180x-primus.dts:135:	reserved-memory {
+/home/builder/mikethi/linux-omamobile/arch/arm64/boot/dts/qcom/sc8180x-primus.dts:139:			no-map;
+/home/builder/mikethi/linux-omamobile/arch/arm64/boot/dts/qcom/sc8180x-primus.dts:147:			no-map;
+/home/builder/mikethi/linux-omamobile/arch/arm64/boot/dts/qcom/sc8180x-primus.dts:152:			no-map;
+/home/builder/mikethi/linux-omamobile/arch/arm64/boot/dts/qcom/sc8180x-primus.dts:157:			no-map;
+/home/builder/mikethi/linux-omamobile/arch/arm64/boot/dts/qcom/sc8180x-primus.dts:162:			no-map;
+/home/builder/mikethi/linux-omamobile/arch/arm64/boot/dts/qcom/sc8180x-primus.dts:167:			no-map;
+/home/builder/mikethi/linux-omamobile/arch/arm64/boot/dts/qcom/sm8750-qrd.dts:1073:	/* reserved for secure world */
+/home/builder/mikethi/linux-omamobile/arch/arm64/boot/dts/qcom/sm8250-sony-xperia-edo.dtsi:15:/delete-node/ &cdsp_secure_heap;
+/home/builder/mikethi/linux-omamobile/arch/arm64/boot/dts/qcom/sm8250-sony-xperia-edo.dtsi:108:	reserved-memory {
+/home/builder/mikethi/linux-omamobile/arch/arm64/boot/dts/qcom/sm8250-sony-xperia-edo.dtsi:109:		adsp_mem: memory@8a100000 {
+/home/builder/mikethi/linux-omamobile/arch/arm64/boot/dts/qcom/sm8250-sony-xperia-edo.dtsi:111:			no-map;
+/home/builder/mikethi/linux-omamobile/arch/arm64/boot/dts/qcom/sm8250-sony-xperia-edo.dtsi:114:		spss_mem: memory@8c600000 {
+/home/builder/mikethi/linux-omamobile/arch/arm64/boot/dts/qcom/sm8250-sony-xperia-edo.dtsi:116:			no-map;
+/home/builder/mikethi/linux-omamobile/arch/arm64/boot/dts/qcom/sm8250-sony-xperia-edo.dtsi:119:		cdsp_secure_heap: memory@8c700000 {
+/home/builder/mikethi/linux-omamobile/arch/arm64/boot/dts/qcom/sm8250-sony-xperia-edo.dtsi:121:			no-map;
+/home/builder/mikethi/linux-omamobile/arch/arm64/boot/dts/qcom/sm8250-sony-xperia-edo.dtsi:124:		cont_splash_mem: memory@9c000000 {
+/home/builder/mikethi/linux-omamobile/arch/arm64/boot/dts/qcom/sm8250-sony-xperia-edo.dtsi:126:			no-map;
+/home/builder/mikethi/linux-omamobile/arch/arm64/boot/dts/qcom/sm8250-sony-xperia-edo.dtsi:136:			no-map;
+/home/builder/mikethi/linux-omamobile/arch/arm64/boot/dts/qcom/x1-asus-vivobook-s15.dtsi:158:	reserved-memory {
+/home/builder/mikethi/linux-omamobile/arch/arm64/boot/dts/qcom/x1-asus-vivobook-s15.dtsi:159:		linux,cma {
+/home/builder/mikethi/linux-omamobile/arch/arm64/boot/dts/qcom/x1-asus-vivobook-s15.dtsi:162:			reusable;
+/home/builder/mikethi/linux-omamobile/arch/arm64/boot/dts/qcom/x1-asus-vivobook-s15.dtsi:163:			linux,cma-default;
+/home/builder/mikethi/linux-omamobile/arch/arm64/boot/dts/qcom/sdm450-motorola-ali.dts:30:	reserved-memory {
+/home/builder/mikethi/linux-omamobile/arch/arm64/boot/dts/qcom/sdm450-motorola-ali.dts:33:			no-map;
+/home/builder/mikethi/linux-omamobile/arch/arm64/boot/dts/qcom/sm8150.dtsi:617:	memory@80000000 {
+/home/builder/mikethi/linux-omamobile/arch/arm64/boot/dts/qcom/sm8150.dtsi:686:	reserved-memory {
+/home/builder/mikethi/linux-omamobile/arch/arm64/boot/dts/qcom/sm8150.dtsi:691:		hyp_mem: memory@85700000 {
+/home/builder/mikethi/linux-omamobile/arch/arm64/boot/dts/qcom/sm8150.dtsi:693:			no-map;
+/home/builder/mikethi/linux-omamobile/arch/arm64/boot/dts/qcom/sm8150.dtsi:696:		xbl_mem: memory@85d00000 {
+/home/builder/mikethi/linux-omamobile/arch/arm64/boot/dts/qcom/sm8150.dtsi:698:			no-map;
+/home/builder/mikethi/linux-omamobile/arch/arm64/boot/dts/qcom/sm8150.dtsi:701:		aop_mem: memory@85f00000 {
+/home/builder/mikethi/linux-omamobile/arch/arm64/boot/dts/qcom/sm8150.dtsi:703:			no-map;
+/home/builder/mikethi/linux-omamobile/arch/arm64/boot/dts/qcom/sm8150.dtsi:706:		aop_cmd_db: memory@85f20000 {
+/home/builder/mikethi/linux-omamobile/arch/arm64/boot/dts/qcom/sm8150.dtsi:709:			no-map;
+/home/builder/mikethi/linux-omamobile/arch/arm64/boot/dts/qcom/sm8150.dtsi:712:		smem_mem: memory@86000000 {
+/home/builder/mikethi/linux-omamobile/arch/arm64/boot/dts/qcom/sm8150.dtsi:714:			no-map;
+/home/builder/mikethi/linux-omamobile/arch/arm64/boot/dts/qcom/sm8150.dtsi:717:		tz_mem: memory@86200000 {
+/home/builder/mikethi/linux-omamobile/arch/arm64/boot/dts/qcom/sm8150.dtsi:719:			no-map;
+/home/builder/mikethi/linux-omamobile/arch/arm64/boot/dts/qcom/sm8150.dtsi:722:		rmtfs_mem: memory@89b00000 {
+/home/builder/mikethi/linux-omamobile/arch/arm64/boot/dts/qcom/sm8150.dtsi:725:			no-map;
+/home/builder/mikethi/linux-omamobile/arch/arm64/boot/dts/qcom/sm8150.dtsi:731:		camera_mem: memory@8b700000 {
+/home/builder/mikethi/linux-omamobile/arch/arm64/boot/dts/qcom/sm8150.dtsi:733:			no-map;
+/home/builder/mikethi/linux-omamobile/arch/arm64/boot/dts/qcom/sm8150.dtsi:736:		wlan_mem: memory@8bc00000 {
+TREE=/home/builder/derekross/omamobile
+
+===== FIRMWARE DIRECTORY INVENTORY (NAMES AND SIZES ONLY) =====
+24156 /mnt/c/husky_native_runtime/husky_native_runtime/firmware/bcmdhd_clm.blob_NA
+24216 /mnt/c/husky_native_runtime/husky_native_runtime/firmware/bcmdhd_clm.blob_JP
+24216 /mnt/c/husky_native_runtime/husky_native_runtime/firmware/bcmdhd_clm.blob_MMW
+24655 /mnt/c/husky_native_runtime/husky_native_runtime/firmware/bcmdhd_clm.blob_4398_c0
+25536 /mnt/c/husky_native_runtime/husky_native_runtime/firmware/bcmdhd_clm.blob_4398_d0
+25536 /mnt/c/husky_native_runtime/husky_native_runtime/firmware/bcmdhd_clm.blob_ROW
+27112 /mnt/c/husky_native_runtime/husky_native_runtime/firmware/uecapconfig/VHA.binarypb
+27135 /mnt/c/husky_native_runtime/husky_native_runtime/firmware/uecapconfig/USC.binarypb
+30832 /mnt/c/husky_native_runtime/husky_native_runtime/firmware/uecapconfig/TIM_IT.binarypb
+31276 /mnt/c/husky_native_runtime/husky_native_runtime/firmware/uecapconfig/SBM.binarypb
+31976 /mnt/c/husky_native_runtime/husky_native_runtime/firmware/cs35l41-dsp1-spk-diag.wmfw
+34096 /mnt/c/husky_native_runtime/husky_native_runtime/firmware/cs35l41-dsp1-spk-cali.wmfw
+34096 /mnt/c/husky_native_runtime/husky_native_runtime/firmware/cs35l41-dsp1-spk-prot.wmfw
+34327 /mnt/c/husky_native_runtime/husky_native_runtime/firmware/stm_fts_production_limits.csv
+35788 /mnt/c/husky_native_runtime/husky_native_runtime/firmware/uecapconfig/KDDI.binarypb
+38018 /mnt/c/husky_native_runtime/husky_native_runtime/firmware/uecapconfig/FET.binarypb
+39551 /mnt/c/husky_native_runtime/husky_native_runtime/firmware/uecapconfig/DCM.binarypb
+39711 /mnt/c/husky_native_runtime/husky_native_runtime/firmware/uecapconfig/TELIA_NO.binarypb
+39775 /mnt/c/husky_native_runtime/husky_native_runtime/firmware/uecapconfig/TELUS.binarypb
+42634 /mnt/c/husky_native_runtime/husky_native_runtime/firmware/uecapconfig/SFR.binarypb
+44713 /mnt/c/husky_native_runtime/husky_native_runtime/firmware/uecapconfig/WINDTRE.binarypb
+45575 /mnt/c/husky_native_runtime/husky_native_runtime/firmware/uecapconfig/TMO.binarypb
+49739 /mnt/c/husky_native_runtime/husky_native_runtime/firmware/uecapconfig/TELIA_SE.binarypb
+49818 /mnt/c/husky_native_runtime/husky_native_runtime/firmware/uecapconfig/KPN_NL.binarypb
+50604 /mnt/c/husky_native_runtime/husky_native_runtime/firmware/cs40l26-calib.wmfw
+54679 /mnt/c/husky_native_runtime/husky_native_runtime/firmware/uecapconfig/TELIA_DK.binarypb
+57075 /mnt/c/husky_native_runtime/husky_native_runtime/firmware/uecapconfig/BELL.binarypb
+57700 /mnt/c/husky_native_runtime/husky_native_runtime/firmware/uecapconfig/1_1_DE.binarypb
+58057 /mnt/c/husky_native_runtime/husky_native_runtime/firmware/uecapconfig/IN_GEN.binarypb
+58057 /mnt/c/husky_native_runtime/husky_native_runtime/firmware/uecapconfig/IN_GEN2.binarypb
+58315 /mnt/c/husky_native_runtime/husky_native_runtime/firmware/uecapconfig/O2_DE.binarypb
+59960 /mnt/c/husky_native_runtime/husky_native_runtime/firmware/cs40l26.wmfw
+61771 /mnt/c/husky_native_runtime/husky_native_runtime/firmware/uecapconfig/BOUYGUES.binarypb
+63777 /mnt/c/husky_native_runtime/husky_native_runtime/firmware/uecapconfig/ROGERS.binarypb
+65112 /mnt/c/husky_native_runtime/husky_native_runtime/firmware/uecapconfig/EE.binarypb
+65250 /mnt/c/husky_native_runtime/husky_native_runtime/firmware/uecapconfig/O2_UK.binarypb
+67148 /mnt/c/husky_native_runtime/husky_native_runtime/firmware/carrierconfig/confseqs_symbolic_link_mapping
+69008 /mnt/c/husky_native_runtime/husky_native_runtime/firmware/uecapconfig/ORANGE_FR.binarypb
+71572 /mnt/c/husky_native_runtime/husky_native_runtime/firmware/uecapconfig/VF_NL.binarypb
+76196 /mnt/c/husky_native_runtime/husky_native_runtime/firmware/uecapconfig/CSPIRE.binarypb
+94052 /mnt/c/husky_native_runtime/husky_native_runtime/firmware/uecapconfig/VF_UK.binarypb
+99126 /mnt/c/husky_native_runtime/husky_native_runtime/firmware/uecapconfig/OPTUS.binarypb
+100309 /mnt/c/husky_native_runtime/husky_native_runtime/firmware/uecapconfig/VF_DE.binarypb
+100889 /mnt/c/husky_native_runtime/husky_native_runtime/firmware/uecapconfig/VF_IE.binarypb
+102170 /mnt/c/husky_native_runtime/husky_native_runtime/firmware/uecapconfig/APAC_COMMON.binarypb
+104556 /mnt/c/husky_native_runtime/husky_native_runtime/firmware/uecapconfig/TELSTRA.binarypb
+104644 /mnt/c/husky_native_runtime/husky_native_runtime/firmware/uecapconfig/VF_ES.binarypb
+106041 /mnt/c/husky_native_runtime/husky_native_runtime/firmware/uecapconfig/VF_IT.binarypb
+107284 /mnt/c/husky_native_runtime/husky_native_runtime/firmware/uecapconfig/ATT.binarypb
+109141 /mnt/c/husky_native_runtime/husky_native_runtime/firmware/uecapconfig/VZW.binarypb
+129145 /mnt/c/husky_native_runtime/husky_native_runtime/firmware/uecapconfig/TMO_NL.binarypb
+141823 /mnt/c/husky_native_runtime/husky_native_runtime/firmware/uecapconfig/ORANGE_BE.binarypb
+148209 /mnt/c/husky_native_runtime/husky_native_runtime/firmware/uecapconfig/FIRSTNET.binarypb
+166070 /mnt/c/husky_native_runtime/husky_native_runtime/firmware/uecapconfig/EU_COMMON1.binarypb
+168492 /mnt/c/husky_native_runtime/husky_native_runtime/firmware/ftm5_fw.ftb
+173583 /mnt/c/husky_native_runtime/husky_native_runtime/firmware/uecapconfig/TELENOR_NO.binarypb
+198252 /mnt/c/husky_native_runtime/husky_native_runtime/firmware/uecapconfig/MOVISTAR_ES.binarypb
+209487 /mnt/c/husky_native_runtime/husky_native_runtime/firmware/brcm/BCM_174.hcd
+209714 /mnt/c/husky_native_runtime/husky_native_runtime/firmware/uecapconfig/EU_COMMON.binarypb
+214060 /mnt/c/husky_native_runtime/husky_native_runtime/firmware/uecapconfig/DT_PL.binarypb
+215662 /mnt/c/husky_native_runtime/husky_native_runtime/firmware/uecapconfig/DT_DE.binarypb
+261825 /mnt/c/husky_native_runtime/husky_native_runtime/firmware/st54l_fw.bin
+294912 /mnt/c/husky_native_runtime/husky_native_runtime/firmware/mali_csffw-r52p0.bin
+294912 /mnt/c/husky_native_runtime/husky_native_runtime/firmware/mali_csffw-r53p0.bin
+294912 /mnt/c/husky_native_runtime/husky_native_runtime/firmware/mali_csffw-r54p0.bin
+296448 /mnt/c/husky_native_runtime/husky_native_runtime/firmware/gxp_callisto_fw_core0
+296448 /mnt/c/husky_native_runtime/husky_native_runtime/firmware/gxp_callisto_fw_core1
+296448 /mnt/c/husky_native_runtime/husky_native_runtime/firmware/gxp_callisto_fw_core2
+299008 /mnt/c/husky_native_runtime/husky_native_runtime/firmware/mali_csffw-r54p1.bin
+299008 /mnt/c/husky_native_runtime/husky_native_runtime/firmware/mali_csffw-r54p2.bin
+308416 /mnt/c/husky_native_runtime/husky_native_runtime/firmware/google/gxp-callisto.fw
+336212 /mnt/c/husky_native_runtime/husky_native_runtime/firmware/SensorHub.patch
+347129 /mnt/c/husky_native_runtime/husky_native_runtime/firmware/uecapconfig/NA_COMMON.binarypb
+462916 /mnt/c/husky_native_runtime/husky_native_runtime/firmware/qm35_fw_pkg.bin
+462980 /mnt/c/husky_native_runtime/husky_native_runtime/firmware/qm35_fw_pkg_prod.bin
+465124 /mnt/c/husky_native_runtime/husky_native_runtime/firmware/uecapconfig/TEST_FIELD_NA.binarypb
+479455 /mnt/c/husky_native_runtime/husky_native_runtime/firmware/uecapconfig/TEST_FIELD_ROW.binarypb
+496290 /mnt/c/husky_native_runtime/husky_native_runtime/firmware/uecapconfig/WILDCARD.binarypb
+497834 /mnt/c/husky_native_runtime/husky_native_runtime/firmware/brcm/BCM_181.hcd
+531328 /mnt/c/husky_native_runtime/husky_native_runtime/firmware/brcm/BTFW_B.hcd
+535112 /mnt/c/husky_native_runtime/husky_native_runtime/firmware/brcm/BCM.hcd
+722056 /mnt/c/husky_native_runtime/husky_native_runtime/firmware/mfc_fw.bin
+774332 /mnt/c/husky_native_runtime/husky_native_runtime/firmware/SAMSUNGKLUDG4UHGC-B0E13103.img
+1036476 /mnt/c/husky_native_runtime/husky_native_runtime/firmware/MICRONMT128GBCAV2U310103.img
+1036476 /mnt/c/husky_native_runtime/husky_native_runtime/firmware/MICRONMT128GBCAV2U310104.img
+1048576 /mnt/c/husky_native_runtime/husky_native_runtime/firmware/dauntless/d3m2.ec.bin
+1048576 /mnt/c/husky_native_runtime/husky_native_runtime/firmware/dauntless/evt.ec.bin
+1048576 /mnt/c/husky_native_runtime/husky_native_runtime/firmware/dauntless/proto11.ec.bin
+1048764 /mnt/c/husky_native_runtime/husky_native_runtime/firmware/KIOXIATHGJFJT1E45BATPC0100.img
+1048764 /mnt/c/husky_native_runtime/husky_native_runtime/firmware/KIOXIATHGJFJT2T85BAT0C0100.img
+1135488 /mnt/c/husky_native_runtime/husky_native_runtime/firmware/google/edgetpu-rio.fw
+2083627 /mnt/c/husky_native_runtime/husky_native_runtime/firmware/fw_bcmdhd.map_4398_b0
+2114859 /mnt/c/husky_native_runtime/husky_native_runtime/firmware/fw_bcmdhd.bin_4398_d0
+2148375 /mnt/c/husky_native_runtime/husky_native_runtime/firmware/fw_bcmdhd.bin_4398_c0
+2225796 /mnt/c/husky_native_runtime/husky_native_runtime/firmware/fw_bcmdhd.map_4398_c0
+2253893 /mnt/c/husky_native_runtime/husky_native_runtime/firmware/fw_bcmdhd.map_4398_d0
+2372543 /mnt/c/husky_native_runtime/husky_native_runtime/firmware/fw_bcmdhd.bin_4398_b0
+3612672 /mnt/c/husky_native_runtime/husky_native_runtime/firmware/carrierconfig/cfg.db
+15754891 /mnt/c/husky_native_runtime/husky_native_runtime/firmware/firmware.7z
+29076032 /mnt/c/husky_native_runtime/husky_native_runtime/firmware/aoc.bin
+
+===== PRIOR BUILD ARTIFACTS AND FAILURE CONTEXT =====
+1401 /home/builder/husky-uboot-build-20261209T081041Z/u-boot.lds
+7734 /home/builder/husky-uboot-build-20261209T081041Z/make-output.txt
+9324 /home/builder/husky-uboot-build-20261209T081041Z/u-boot.cfg
+186:  AS      arch/arm/lib/crt0_64.o
+188:/home/builder/husky-uboot-targeted-build-20261209T070546Z/source/arch/arm/lib/crt0_64.S:83: Error: constant expression expected at operand 2 -- `ldr x0,=((CFG_SYS_INIT_RAM_ADDR+CFG_SYS_INIT_RAM_SIZE-400))'
+189:make[2]: *** [/home/builder/husky-uboot-targeted-build-20261209T070546Z/source/scripts/Makefile.build:345: arch/arm/lib/crt0_64.o] Error 1
+
+===== RELEVANT SOURCE FILE HASHES =====
+e47bb4ae0c2c07328f6867c0df97db64e5d401bbaa905ad93e364e1da409eb64  /home/builder/husky-uboot-targeted-build-20261209T070546Z/source/include/configs/husky.h
+c2f8b9be5b2168fc40abce9cf247bcb3ae5a5f8e41275cbb39cdcacd0d612a7e  /home/builder/husky-uboot-targeted-build-20261209T070546Z/source/board/google/husky/husky.c
+4740badaa268e8e8f74e847cade60192abadb291e0b65153d603f935320247a8  /home/builder/husky-uboot-targeted-build-20261209T070546Z/source/configs/husky_defconfig
+24745dba5ca9f4c00805811e4026774647a3d86dabb6af97ada13340303221d5  /home/builder/husky-uboot-targeted-build-20261209T070546Z/source/include/system-constants.h
+ff922ceb999ab1e12bee3d7b1db45a94a83ae133c7a8523f5cbde59caa1a4a34  /home/builder/husky-uboot-targeted-build-20261209T070546Z/source/arch/arm/lib/crt0_64.S
+
+===== AUDIT INTERPRETATION LIMITS =====
+A source declaration does not prove that a region is free at runtime.
+A static device tree may not contain ABL-added DRAM banks or reservations.
+A firmware filename/size does not establish its runtime load address.
+No stack address or size is recommended unless entry state, load footprint,
+DRAM availability, secure carveouts, and other reservations can be reconciled.
+Classify each finding as CONFIRMED, SUPPORTED, HYPOTHESIS, or NOT_ESTABLISHED.
+UTC_END=2026-12-09T08:51:56Z
