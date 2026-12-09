@@ -1,0 +1,1328 @@
+===== HUSKY U-BOOT LAUNCH CONTRACT INSPECTION =====
+CANDIDATE=/home/builder/husky-uboot-dram-api-v2-20261208T165736Z/source
+SNAPSHOT=/home/builder/husky-uboot-build-20261208T160633Z/source
+POLICY: READ ONLY; no source edits, builds, device access, or publishing
+
+===== SOURCE IDENTITY: /home/builder/husky-uboot-dram-api-v2-20261208T165736Z/source =====
+fatal: ambiguous argument 'HEAD': unknown revision or path not in the working tree.
+Use '--' to separate paths from revisions, like this:
+'git <command> [<revision>...] -- [<file>...]'
+HEAD
+?? "../../!h\264\034\273\274\340\321*d"
+?? ../../(
+?? ../../-not
+?? ../../-o
+?? ../../-print
+?? ../../.bash_history
+?? ../../.bash_logout
+?? ../../.bashrc
+?? ../../.cache/
+?? ../../.cargo/
+?? ../../.config/
+?? ../../.gitconfig
+?? ../../.gradle/
+?? ../../.grapheneos-husky-gki61176-historical-source-v6-20260923-101827/
+?? ../../.grapheneos-husky-gki61176-historical-source-v7-20260923-102552/
+?? ../../.grapheneos-husky-gki61176-historical-source-v8-20260923-102706/
+?? ../../.grapheneos-husky-gki61176-history-v4-20260923-101342/
+?? ../../.grapheneos-husky-gki61176-history-v5-20260923-101456/
+?? ../../.landscape/
+?? ../../.lesshst
+?? ../../.local/
+?? ../../.motd_shown
+?? ../../.omamobile-docker-wrapper.vEV5K8/
+?? ../../.profile
+?? ../../.python_history
+?? ../../.repo_.gitconfig.json
+?? ../../.repoconfig/
+?? ../../.ssh/
+?? ../../.swp
+?? ../../.viminfo
+?? ../../.wget-hsts
+?? "../../8R\200\004"
+?? "../../8\377\304\325\003\301W\374\031w\277\3137\242\341\300j\352\232"
+?? ../../BASH
+?? ../../Find-NetRoute
+?? ../../Format-List
+?? ../../Format-Table
+?? ../../Get-NetConnectionProfile
+?? ../../Get-Service
+?? ../../Get-WinEvent
+?? "../../I\377\374"
+?? ../../Level
+?? ../../LogName
+?? "../../Q\203\244b\352\034~$\203w#vu\372]h\2548\017\363"
+?? "../../R7\232\262T\355\322x\352j\227J\340\370Z\202$\027\001\315\322"
+?? ../../Section
+?? ../../Select-Object
+?? ../../SensorHubV2.patch
+?? ../../Sort-Object
+?? "../../V#o3=*\346\231"
+?? ../../Write-Host
+?? ../../__pycache__/
+?? ../../a0
+?? ../../acquire-grapheneos-a17-husky-source-v1-live.txt
+?? ../../acquire-grapheneos-a17-husky-source-v1.sh
+?? ../../add-earlgrey-plan-evidence.sh
+?? ../../add-husky-dtb-plan-evidence.sh
+?? ../../add-husky-uwb-research.sh
+?? ../../add-zuma-bazel-real-values-plan.sh
+?? ../../advance-earlgrey-work-planning.sh
+?? ../../android-source-root-locator-v1-20260923-103705.txt
+?? ../../android/
+?? ../../android14-aoc-acpm-metadata-20261201-154833/
+?? ../../android14-aoc-daemon-insmod-20261201-155017/
+?? ../../android14-aoc-init-trace-20261201-154933/
+?? ../../android14-aoc-loader-20261201-155138/
+?? ../../android14-aoc-loader-layout-20261201-155413/
+?? ../../android14-aoc-loader-tight-20261201-155319/
+?? ../../android14-module-forensics-20261201-152405/
+?? ../../android17-grapheneos-husky/
+?? ../../android_kernel_google_tensynos-16.0.0/
+?? ../../aoc-acpm-transport-20261201-154733/
+?? ../../aoc-acpm-transport-20261205-040004/
+?? ../../aoc-acpm-transport-evidence-20261205T040140.txt
+?? ../../aoc-firmware-request-inspect-20261201-160339/
+?? ../../aoc-firmware-request-path-20261201-155450/
+?? ../../aoc-firmware-request-trace-20261201-155752/
+?? ../../aoc-firmware-trigger-20261201-160120/
+?? ../../aosp-husky/
+?? ../../apply-pr1107-nfc-candidate-v2.sh
+
+===== CONFIGURATION FILES =====
+--- /home/builder/husky-uboot-dram-api-v2-20261208T165736Z/source/configs/husky_defconfig
+10:CONFIG_NR_DRAM_BANKS=2
+11:CONFIG_TEXT_BASE=0x80200000
+12:CONFIG_SYS_LOAD_ADDR=0x80080000
+18:CONFIG_OF_BOARD_SETUP=y
+--- /home/builder/husky-uboot-dram-api-v2-20261208T165736Z/source/include/configs/husky.h
+--- /home/builder/husky-uboot-dram-api-v2-20261208T165736Z/source/board/google/husky/Kconfig
+--- /home/builder/husky-uboot-dram-api-v2-20261208T165736Z/source/board/google/husky/Makefile
+
+===== STARTUP AND LINKER DEFINITIONS =====
+/home/builder/husky-uboot-dram-api-v2-20261208T165736Z/source/arch/arm/include/asm/arch-mxs/sys_proto.h:88:#define MXS_SPL_DATA ((struct mxs_spl_data *)(CONFIG_TEXT_BASE - 0x200))
+/home/builder/husky-uboot-dram-api-v2-20261208T165736Z/source/arch/arm/include/asm/arch-mx6/mx6_plugin.S:22:plugin_start:
+/home/builder/husky-uboot-dram-api-v2-20261208T165736Z/source/arch/arm/include/asm/arch-rk3066/boot0.h:81:_start:
+/home/builder/husky-uboot-dram-api-v2-20261208T165736Z/source/arch/arm/include/asm/arch-mx7ulp/mx7ulp_plugin.S:12:plugin_start:
+/home/builder/husky-uboot-dram-api-v2-20261208T165736Z/source/arch/arm/include/asm/arch-aspeed/boot0.h:9:_start:
+/home/builder/husky-uboot-dram-api-v2-20261208T165736Z/source/arch/arm/include/asm/arch-mx7/mx7_plugin.S:12:plugin_start:
+/home/builder/husky-uboot-dram-api-v2-20261208T165736Z/source/arch/arm/include/asm/arch-rockchip/boot0.h:53:_start:
+/home/builder/husky-uboot-dram-api-v2-20261208T165736Z/source/arch/arm/include/asm/arch-sunxi/boot0.h:66:	.word   CONFIG_TEXT_BASE
+/home/builder/husky-uboot-dram-api-v2-20261208T165736Z/source/arch/arm/include/asm/arch-bcm281xx/boot0.h:7:_start:
+/home/builder/husky-uboot-dram-api-v2-20261208T165736Z/source/arch/arm/mach-socfpga/spl_a10.c:44:#define BOOTROM_SHARED_MEM_ADDR		(CFG_SYS_INIT_RAM_ADDR + \
+/home/builder/husky-uboot-dram-api-v2-20261208T165736Z/source/arch/arm/mach-socfpga/include/mach/boot0.h:9:_start:
+/home/builder/husky-uboot-dram-api-v2-20261208T165736Z/source/arch/arm/mach-socfpga/misc.c:333:		set_section_dcache(CFG_SYS_INIT_RAM_ADDR >> MMU_SECTION_SHIFT,
+/home/builder/husky-uboot-dram-api-v2-20261208T165736Z/source/arch/arm/mach-k3/r5/sysfw-loader.c:92:		return (struct legacy_img_hdr *)(CONFIG_TEXT_BASE + offset);
+/home/builder/husky-uboot-dram-api-v2-20261208T165736Z/source/arch/arm/lib/crt0_64.S:44: * 4a.For U-Boot proper (not SPL), call relocate_code(). This function
+/home/builder/husky-uboot-dram-api-v2-20261208T165736Z/source/arch/arm/lib/crt0_64.S:75:#if CONFIG_POSITION_INDEPENDENT
+/home/builder/husky-uboot-dram-api-v2-20261208T165736Z/source/arch/arm/lib/crt0_64.S:83:	ldr	x0, =(SYS_INIT_SP_ADDR)
+/home/builder/husky-uboot-dram-api-v2-20261208T165736Z/source/arch/arm/lib/crt0_64.S:103: * relocate_code(addr_moni). Trick here is that we'll return
+/home/builder/husky-uboot-dram-api-v2-20261208T165736Z/source/arch/arm/lib/crt0_64.S:115:#if CONFIG_POSITION_INDEPENDENT
+/home/builder/husky-uboot-dram-api-v2-20261208T165736Z/source/arch/arm/lib/crt0_64.S:132:	b	relocate_code
+/home/builder/husky-uboot-dram-api-v2-20261208T165736Z/source/arch/arm/lib/crt0_aarch64_efi.S:148:_start:
+/home/builder/husky-uboot-dram-api-v2-20261208T165736Z/source/arch/arm/lib/relocate.S:68: * void relocate_code(addr_moni)
+/home/builder/husky-uboot-dram-api-v2-20261208T165736Z/source/arch/arm/lib/relocate.S:76: * respect to relocate_code, and at run time, add relocate_code back to them.
+/home/builder/husky-uboot-dram-api-v2-20261208T165736Z/source/arch/arm/lib/relocate.S:79:ENTRY(relocate_code)
+/home/builder/husky-uboot-dram-api-v2-20261208T165736Z/source/arch/arm/lib/relocate.S:138:ENDPROC(relocate_code)
+/home/builder/husky-uboot-dram-api-v2-20261208T165736Z/source/arch/arm/lib/relocate.S:141:	.word	__image_copy_start - relocate_code
+/home/builder/husky-uboot-dram-api-v2-20261208T165736Z/source/arch/arm/lib/relocate.S:143:	.word	__image_copy_end - relocate_code
+/home/builder/husky-uboot-dram-api-v2-20261208T165736Z/source/arch/arm/lib/relocate.S:145:	.word	__rel_dyn_start - relocate_code
+/home/builder/husky-uboot-dram-api-v2-20261208T165736Z/source/arch/arm/lib/relocate.S:147:	.word	__rel_dyn_end - relocate_code
+/home/builder/husky-uboot-dram-api-v2-20261208T165736Z/source/arch/arm/lib/relocate.S:150:	.word	__data_start - relocate_code
+/home/builder/husky-uboot-dram-api-v2-20261208T165736Z/source/arch/arm/lib/relocate.S:152:	.word	__data_end - relocate_code
+/home/builder/husky-uboot-dram-api-v2-20261208T165736Z/source/arch/arm/lib/vectors_m.S:39:	.long	SYS_INIT_SP_ADDR		@ 0 - Reset stack pointer
+/home/builder/husky-uboot-dram-api-v2-20261208T165736Z/source/arch/arm/lib/vectors.S:69: *   (1) defines '_start:' as appropriate
+/home/builder/husky-uboot-dram-api-v2-20261208T165736Z/source/arch/arm/lib/vectors.S:85:_start:
+/home/builder/husky-uboot-dram-api-v2-20261208T165736Z/source/arch/arm/lib/relocate_64.S:17: * void relocate_code(addr_moni)
+/home/builder/husky-uboot-dram-api-v2-20261208T165736Z/source/arch/arm/lib/relocate_64.S:22:ENTRY(relocate_code)
+/home/builder/husky-uboot-dram-api-v2-20261208T165736Z/source/arch/arm/lib/relocate_64.S:40:	 * CONFIG_TEXT_BASE, which is stored in _TEXT_BASE, as a non-
+/home/builder/husky-uboot-dram-api-v2-20261208T165736Z/source/arch/arm/lib/relocate_64.S:96:ENDPROC(relocate_code)
+/home/builder/husky-uboot-dram-api-v2-20261208T165736Z/source/arch/arm/lib/crt0.S:40: * 4a.For U-Boot proper (not SPL), call relocate_code(). This function
+/home/builder/husky-uboot-dram-api-v2-20261208T165736Z/source/arch/arm/lib/crt0.S:106:	ldr	r0, =(SYS_INIT_SP_ADDR)
+/home/builder/husky-uboot-dram-api-v2-20261208T165736Z/source/arch/arm/lib/crt0.S:131: * relocate_code(addr_moni). Trick here is that we'll return
+/home/builder/husky-uboot-dram-api-v2-20261208T165736Z/source/arch/arm/lib/crt0.S:141:#if defined(CONFIG_POSITION_INDEPENDENT)
+/home/builder/husky-uboot-dram-api-v2-20261208T165736Z/source/arch/arm/lib/crt0.S:145:	ldr	r1, =CONFIG_TEXT_BASE
+/home/builder/husky-uboot-dram-api-v2-20261208T165736Z/source/arch/arm/lib/crt0.S:161:	bl	relocate_code
+/home/builder/husky-uboot-dram-api-v2-20261208T165736Z/source/arch/arm/lib/crt0.S:163:	b	relocate_code
+/home/builder/husky-uboot-dram-api-v2-20261208T165736Z/source/arch/arm/lib/crt0_arm_efi.S:147:_start:
+/home/builder/husky-uboot-dram-api-v2-20261208T165736Z/source/arch/arm/mach-sunxi/board.c:394:	u32 *buffer = (void *)(uintptr_t)CONFIG_TEXT_BASE;
+/home/builder/husky-uboot-dram-api-v2-20261208T165736Z/source/arch/arm/mach-sunxi/spl_spi_sunxi.c:377:	header = (struct legacy_img_hdr *)CONFIG_TEXT_BASE;
+/home/builder/husky-uboot-dram-api-v2-20261208T165736Z/source/arch/arm/mach-sunxi/rmr_switch.S:77:	ldr	r0, =CONFIG_TEXT_BASE
+/home/builder/husky-uboot-dram-api-v2-20261208T165736Z/source/arch/arm/mach-octeontx/cpu.c:48:	u32 dram_start = CONFIG_TEXT_BASE;
+/home/builder/husky-uboot-dram-api-v2-20261208T165736Z/source/arch/arm/mach-aspeed/ast2600/u-boot-spl.lds:56:	 * These platforms enable CONFIG_POSITION_INDEPENDENT and so need
+/home/builder/husky-uboot-dram-api-v2-20261208T165736Z/source/arch/arm/mach-aspeed/ast2600/spl.c:56:	return (struct legacy_img_hdr *)(CONFIG_SYS_LOAD_ADDR);
+/home/builder/husky-uboot-dram-api-v2-20261208T165736Z/source/arch/arm/cpu/armv7/lowlevel_init.S:32:	ldr	sp, =SYS_INIT_SP_ADDR
+/home/builder/husky-uboot-dram-api-v2-20261208T165736Z/source/arch/arm/cpu/armv7/ls102xa/fdt.c:136:	off = fdt_add_mem_rsv(blob, CONFIG_TEXT_BASE - UBOOT_HEAD_LEN,
+/home/builder/husky-uboot-dram-api-v2-20261208T165736Z/source/arch/arm/cpu/armv7/start.S:43:#ifdef CONFIG_POSITION_INDEPENDENT
+/home/builder/husky-uboot-dram-api-v2-20261208T165736Z/source/arch/arm/cpu/armv7/start.S:293:	ldr	r0, =(SYS_INIT_SP_ADDR)
+/home/builder/husky-uboot-dram-api-v2-20261208T165736Z/source/arch/arm/cpu/armv7/start.S:425:#if CONFIG_POSITION_INDEPENDENT
+/home/builder/husky-uboot-dram-api-v2-20261208T165736Z/source/arch/arm/cpu/arm926ejs/mxs/start.S:47:	ldreq	sp, =SYS_INIT_SP_ADDR
+/home/builder/husky-uboot-dram-api-v2-20261208T165736Z/source/arch/arm/cpu/arm1176/start.S:87:	sub	r2, r2, #(CFG_SYS_UBOOT_BASE - CONFIG_TEXT_BASE)
+/home/builder/husky-uboot-dram-api-v2-20261208T165736Z/source/arch/arm/cpu/armv8/linux-kernel-image-header-vars.h:72:#define TEXT_OFFSET (CONFIG_TEXT_BASE - \
+/home/builder/husky-uboot-dram-api-v2-20261208T165736Z/source/arch/arm/cpu/armv8/acpi_park_v8.S:81:__secondary_pp_code_start:
+/home/builder/husky-uboot-dram-api-v2-20261208T165736Z/source/arch/arm/cpu/armv8/fsl-layerscape/spintable.S:19:secondary_boot_code_start:
+/home/builder/husky-uboot-dram-api-v2-20261208T165736Z/source/arch/arm/cpu/armv8/fsl-layerscape/spintable.S:29:__secondary_boot_code_start:
+/home/builder/husky-uboot-dram-api-v2-20261208T165736Z/source/arch/arm/cpu/armv8/start.S:20:_start:
+/home/builder/husky-uboot-dram-api-v2-20261208T165736Z/source/arch/arm/cpu/armv8/start.S:38:	.quad	CONFIG_TEXT_BASE
+/home/builder/husky-uboot-dram-api-v2-20261208T165736Z/source/arch/arm/cpu/armv8/start.S:61:#if CONFIG_POSITION_INDEPENDENT && !defined(CONFIG_XPL_BUILD)
+/home/builder/husky-uboot-dram-api-v2-20261208T165736Z/source/arch/arm/mach-meson/spl.c:46:	return (void *)CONFIG_TEXT_BASE + 0x4000000;
+/home/builder/husky-uboot-dram-api-v2-20261208T165736Z/source/arch/arm/mach-uniphier/arm32/late_lowlevel_init.S:12:	ldr	sp, = SYS_INIT_SP_ADDR
+/home/builder/husky-uboot-dram-api-v2-20261208T165736Z/source/arch/arm/mach-stm32mp/stm32mp2/cpu.c:81:		if (mem->phys == CONFIG_TEXT_BASE) {
+/home/builder/husky-uboot-dram-api-v2-20261208T165736Z/source/arch/arm/mach-stm32mp/stm32mp2/arm64-mmu.c:12:#if (CONFIG_TEXT_BASE < STM32_DDR_BASE) || \
+/home/builder/husky-uboot-dram-api-v2-20261208T165736Z/source/arch/arm/mach-stm32mp/stm32mp2/arm64-mmu.c:13:	(CONFIG_TEXT_BASE > (STM32_DDR_BASE + STM32_DDR_SIZE))
+/home/builder/husky-uboot-dram-api-v2-20261208T165736Z/source/arch/arm/mach-stm32mp/stm32mp2/arm64-mmu.c:14:#error "invalid CONFIG_TEXT_BASE value"
+/home/builder/husky-uboot-dram-api-v2-20261208T165736Z/source/arch/arm/mach-stm32mp/stm32mp2/arm64-mmu.c:55:		 * the beginning of DDR (before CONFIG_TEXT_BASE) is not
+/home/builder/husky-uboot-dram-api-v2-20261208T165736Z/source/arch/arm/mach-stm32mp/stm32mp2/arm64-mmu.c:59:		.virt = CONFIG_TEXT_BASE,
+/home/builder/husky-uboot-dram-api-v2-20261208T165736Z/source/arch/arm/mach-stm32mp/stm32mp2/arm64-mmu.c:60:		.phys = CONFIG_TEXT_BASE,
+/home/builder/husky-uboot-dram-api-v2-20261208T165736Z/source/arch/arm/mach-stm32mp/stm32mp2/arm64-mmu.c:61:		.size = STM32_DDR_SIZE - (CONFIG_TEXT_BASE - STM32_DDR_BASE),
+/home/builder/husky-uboot-dram-api-v2-20261208T165736Z/source/arch/arm/mach-stm32mp/cmd_stm32prog/cmd_stm32prog.c:66:	addr = CONFIG_SYS_LOAD_ADDR;
+/home/builder/husky-uboot-dram-api-v2-20261208T165736Z/source/arch/arm/mach-stm32mp/cmd_stm32prog/stm32prog_serial.c:466:		destination = CONFIG_SYS_LOAD_ADDR;
+/home/builder/husky-uboot-dram-api-v2-20261208T165736Z/source/arch/arm/mach-stm32mp/cmd_stm32prog/stm32prog.c:1408:			PHASE_FLASHLAYOUT, CONFIG_SYS_LOAD_ADDR);
+/home/builder/husky-uboot-dram-api-v2-20261208T165736Z/source/arch/arm/mach-stm32mp/cmd_stm32prog/stm32prog.c:1722:		if (genimg_get_format((void *)CONFIG_SYS_LOAD_ADDR) == IMAGE_FORMAT_LEGACY) {
+/home/builder/husky-uboot-dram-api-v2-20261208T165736Z/source/arch/arm/mach-stm32mp/cmd_stm32prog/stm32prog.c:1723:			data->script = CONFIG_SYS_LOAD_ADDR;
+/home/builder/husky-uboot-dram-api-v2-20261208T165736Z/source/arch/arm/mach-stm32mp/cmd_stm32prog/stm32prog.c:1730:		if (parse_flash_layout(data, CONFIG_SYS_LOAD_ADDR, offset))
+/home/builder/husky-uboot-dram-api-v2-20261208T165736Z/source/arch/arm/mach-stm32mp/cmd_stm32prog/stm32prog_usb.c:93:		destination = CONFIG_SYS_LOAD_ADDR;
+/home/builder/husky-uboot-dram-api-v2-20261208T165736Z/source/arch/arm/mach-imx/imx8/cpu.c:542:			    (start <= CONFIG_TEXT_BASE &&
+/home/builder/husky-uboot-dram-api-v2-20261208T165736Z/source/arch/arm/mach-imx/imx8/cpu.c:543:			    end >= CONFIG_TEXT_BASE)) {
+/home/builder/husky-uboot-dram-api-v2-20261208T165736Z/source/arch/arm/mach-imx/imx9/scmi/soc.c:656:	 * memory to cover u-boot, early malloc and stack (CFG_SYS_INIT_RAM_ADDR).
+/home/builder/husky-uboot-dram-api-v2-20261208T165736Z/source/arch/arm/mach-imx/imx9/misc.c:52:	info = (struct ele_get_info_data *)(CONFIG_TEXT_BASE + SZ_2M -
+/home/builder/husky-uboot-dram-api-v2-20261208T165736Z/source/arch/arm/mach-imx/spl.c:350:	return (void *)(CONFIG_TEXT_BASE + CONFIG_SYS_BOOTM_LEN);
+/home/builder/husky-uboot-dram-api-v2-20261208T165736Z/source/arch/arm/mach-nexell/include/mach/boot0.h:8: * 0x400 must be added to CONFIG_TEXT_BASE to have the actual load and
+/home/builder/husky-uboot-dram-api-v2-20261208T165736Z/source/arch/arm/mach-nexell/include/mach/boot0.h:26:	.word	CONFIG_TEXT_BASE + 0x400	/* 0x58: load address */
+/home/builder/husky-uboot-dram-api-v2-20261208T165736Z/source/arch/arm/mach-nexell/include/mach/boot0.h:28:	.word	CONFIG_TEXT_BASE + 0x400	/* 0x60: start address */
+/home/builder/husky-uboot-dram-api-v2-20261208T165736Z/source/arch/arm/mach-nexell/include/mach/boot0.h:37:_start:
+/home/builder/husky-uboot-dram-api-v2-20261208T165736Z/source/arch/arm/mach-at91/arm926ejs/lowlevel_init.S:35:	sub	r5, r5, r0	/* r0 = CONFIG_TEXT_BASE-1 */
+/home/builder/husky-uboot-dram-api-v2-20261208T165736Z/source/arch/arm/mach-at91/arm920t/lowlevel_init.S:25:	.word	CONFIG_TEXT_BASE-PHYS_FLASH_1
+/home/builder/husky-uboot-dram-api-v2-20261208T165736Z/source/arch/arm/mach-at91/arm920t/lowlevel_init.S:27:	.word	CONFIG_TEXT_BASE
+/home/builder/husky-uboot-dram-api-v2-20261208T165736Z/source/arch/arm/mach-octeontx2/cpu.c:53:	u32 dram_start = CONFIG_TEXT_BASE;
+/home/builder/husky-uboot-dram-api-v2-20261208T165736Z/source/arch/arm/mach-renesas/include/mach/boot0.h:10:_start:
+/home/builder/husky-uboot-dram-api-v2-20261208T165736Z/source/arch/arm/mach-renesas/lowlevel_init_ca15.S:79:	ldr	r3, =(SYS_INIT_SP_ADDR)
+/home/builder/husky-uboot-dram-api-v2-20261208T165736Z/source/arch/arm/mach-exynos/spl_boot.c:253:		exynos_spi_copy(param->uboot_size, CONFIG_TEXT_BASE);
+/home/builder/husky-uboot-dram-api-v2-20261208T165736Z/source/arch/arm/mach-exynos/spl_boot.c:269:		copy_bl2_from_emmc(BL2_SIZE_BLOC_COUNT, CONFIG_TEXT_BASE);
+/home/builder/husky-uboot-dram-api-v2-20261208T165736Z/source/arch/arm/mach-exynos/spl_boot.c:281:		usb_copy(0, (u32 *)CONFIG_TEXT_BASE);
+/home/builder/husky-uboot-dram-api-v2-20261208T165736Z/source/arch/arm/mach-exynos/spl_boot.c:290:		copy_bl2(offset, size, CONFIG_TEXT_BASE);
+/home/builder/husky-uboot-dram-api-v2-20261208T165736Z/source/arch/arm/mach-exynos/spl_boot.c:331:	uboot = (void *)CONFIG_TEXT_BASE;
+/home/builder/husky-uboot-dram-api-v2-20261208T165736Z/source/include/spl_load.h:43:			buf = map_sysmem(CONFIG_SYS_LOAD_ADDR, size);
+/home/builder/husky-uboot-dram-api-v2-20261208T165736Z/source/include/init.h:378:void relocate_code(ulong addr_moni);
+/home/builder/husky-uboot-dram-api-v2-20261208T165736Z/source/include/init.h:380:void relocate_code(ulong start_addr_sp, struct global_data *new_gd,
+/home/builder/husky-uboot-dram-api-v2-20261208T165736Z/source/include/configs/imx8mp_evk.h:22:#define CFG_SYS_INIT_RAM_ADDR	0x40000000
+/home/builder/husky-uboot-dram-api-v2-20261208T165736Z/source/include/configs/imx8mp_evk.h:23:#define CFG_SYS_INIT_RAM_SIZE	0x80000
+/home/builder/husky-uboot-dram-api-v2-20261208T165736Z/source/include/configs/eb_cpu5282.h:57:#define CFG_SYS_INIT_RAM_ADDR	0x20000000
+/home/builder/husky-uboot-dram-api-v2-20261208T165736Z/source/include/configs/eb_cpu5282.h:58:#define CFG_SYS_INIT_RAM_SIZE	0x10000
+/home/builder/husky-uboot-dram-api-v2-20261208T165736Z/source/include/configs/eb_cpu5282.h:94:#define ICACHE_STATUS			(CFG_SYS_INIT_RAM_ADDR + \
+/home/builder/husky-uboot-dram-api-v2-20261208T165736Z/source/include/configs/eb_cpu5282.h:95:					 CFG_SYS_INIT_RAM_SIZE - 8)
+/home/builder/husky-uboot-dram-api-v2-20261208T165736Z/source/include/configs/eb_cpu5282.h:96:#define DCACHE_STATUS			(CFG_SYS_INIT_RAM_ADDR + \
+/home/builder/husky-uboot-dram-api-v2-20261208T165736Z/source/include/configs/eb_cpu5282.h:97:					 CFG_SYS_INIT_RAM_SIZE - 4)
+/home/builder/husky-uboot-dram-api-v2-20261208T165736Z/source/include/configs/librem5-devkit.h:25:#define CFG_SYS_INIT_RAM_ADDR		0x40000000
+/home/builder/husky-uboot-dram-api-v2-20261208T165736Z/source/include/configs/librem5-devkit.h:26:#define CFG_SYS_INIT_RAM_SIZE		0x80000
+/home/builder/husky-uboot-dram-api-v2-20261208T165736Z/source/include/configs/imx8mq_reform2.h:38:	"scriptaddr=" __stringify(CONFIG_SYS_LOAD_ADDR) "\0" \
+/home/builder/husky-uboot-dram-api-v2-20261208T165736Z/source/include/configs/imx8mq_reform2.h:39:	"kernel_addr_r=" __stringify(CONFIG_SYS_LOAD_ADDR) "\0" \
+/home/builder/husky-uboot-dram-api-v2-20261208T165736Z/source/include/configs/imx8mq_reform2.h:54:#define CFG_SYS_INIT_RAM_ADDR		0x40000000
+/home/builder/husky-uboot-dram-api-v2-20261208T165736Z/source/include/configs/imx8mq_reform2.h:55:#define CFG_SYS_INIT_RAM_SIZE		0x80000
+/home/builder/husky-uboot-dram-api-v2-20261208T165736Z/source/include/configs/nitrogen6x.h:66:	"kernel_addr_r=" __stringify(CONFIG_SYS_LOAD_ADDR) "\0"  \
+/home/builder/husky-uboot-dram-api-v2-20261208T165736Z/source/include/configs/nitrogen6x.h:67:	"pxefile_addr_r=" __stringify(CONFIG_SYS_LOAD_ADDR) "\0" \
+/home/builder/husky-uboot-dram-api-v2-20261208T165736Z/source/include/configs/nitrogen6x.h:68:	"scriptaddr=" __stringify(CONFIG_SYS_LOAD_ADDR) "\0" \
+/home/builder/husky-uboot-dram-api-v2-20261208T165736Z/source/include/configs/nitrogen6x.h:81:#define CFG_SYS_INIT_RAM_ADDR       IRAM_BASE_ADDR
+/home/builder/husky-uboot-dram-api-v2-20261208T165736Z/source/include/configs/nitrogen6x.h:82:#define CFG_SYS_INIT_RAM_SIZE       IRAM_SIZE
+/home/builder/husky-uboot-dram-api-v2-20261208T165736Z/source/include/configs/zynq_cse.h:17:#undef CFG_SYS_INIT_RAM_ADDR
+/home/builder/husky-uboot-dram-api-v2-20261208T165736Z/source/include/configs/zynq_cse.h:18:#undef CFG_SYS_INIT_RAM_SIZE
+/home/builder/husky-uboot-dram-api-v2-20261208T165736Z/source/include/configs/zynq_cse.h:19:#define CFG_SYS_INIT_RAM_ADDR	0xFFFDE000
+/home/builder/husky-uboot-dram-api-v2-20261208T165736Z/source/include/configs/zynq_cse.h:20:#define CFG_SYS_INIT_RAM_SIZE	0x1000
+/home/builder/husky-uboot-dram-api-v2-20261208T165736Z/source/include/configs/bk4r1.h:200:#define CFG_SYS_INIT_RAM_ADDR	IRAM_BASE_ADDR
+/home/builder/husky-uboot-dram-api-v2-20261208T165736Z/source/include/configs/bk4r1.h:201:#define CFG_SYS_INIT_RAM_SIZE	IRAM_SIZE
+/home/builder/husky-uboot-dram-api-v2-20261208T165736Z/source/include/configs/ls1046aqds.h:35: * CONFIG_TEXT_BASE is linked to 0x60000000 for booting
+/home/builder/husky-uboot-dram-api-v2-20261208T165736Z/source/include/configs/msc_sm2s_imx8mp.h:34:	"scriptaddr=" __stringify(CONFIG_SYS_LOAD_ADDR) "\0" \
+/home/builder/husky-uboot-dram-api-v2-20261208T165736Z/source/include/configs/msc_sm2s_imx8mp.h:35:	"kernel_addr_r=" __stringify(CONFIG_SYS_LOAD_ADDR) "\0" \
+/home/builder/husky-uboot-dram-api-v2-20261208T165736Z/source/include/configs/msc_sm2s_imx8mp.h:48:#define CFG_SYS_INIT_RAM_ADDR	0x40000000
+/home/builder/husky-uboot-dram-api-v2-20261208T165736Z/source/include/configs/msc_sm2s_imx8mp.h:49:#define CFG_SYS_INIT_RAM_SIZE	0x80000
+/home/builder/husky-uboot-dram-api-v2-20261208T165736Z/source/include/configs/qemu-m68k.h:16:#define CFG_SYS_INIT_SP_ADDR     (CFG_SYS_SDRAM_BASE + 0x400000)
+/home/builder/husky-uboot-dram-api-v2-20261208T165736Z/source/include/configs/mcr3000.h:15:#define CFG_SYS_INIT_RAM_ADDR	(CONFIG_SYS_IMMR + 0x2800)
+/home/builder/husky-uboot-dram-api-v2-20261208T165736Z/source/include/configs/mcr3000.h:16:#define	CFG_SYS_INIT_RAM_SIZE	(0x2e00 - 0x2800)
+/home/builder/husky-uboot-dram-api-v2-20261208T165736Z/source/include/configs/mcr3000.h:23:#define CFG_SYS_FLASH_BASE		CONFIG_TEXT_BASE
+/home/builder/husky-uboot-dram-api-v2-20261208T165736Z/source/include/configs/brzynq.h:18:#define CFG_SYS_INIT_RAM_ADDR	0xFFFF0000
+/home/builder/husky-uboot-dram-api-v2-20261208T165736Z/source/include/configs/brzynq.h:19:#define CFG_SYS_INIT_RAM_SIZE	0x2000
+/home/builder/husky-uboot-dram-api-v2-20261208T165736Z/source/include/configs/toradex-smarc-imx95.h:17:#define CFG_SYS_INIT_RAM_ADDR	PHYS_SDRAM
+/home/builder/husky-uboot-dram-api-v2-20261208T165736Z/source/include/configs/toradex-smarc-imx95.h:18:#define CFG_SYS_INIT_RAM_SIZE	SZ_2M
+/home/builder/husky-uboot-dram-api-v2-20261208T165736Z/source/include/configs/blanche.h:17:		(SYS_INIT_SP_ADDR + STACK_AREA_SIZE - 4)
+/home/builder/husky-uboot-dram-api-v2-20261208T165736Z/source/include/configs/cobra5272.h:113:#define CFG_SYS_INIT_RAM_ADDR	0x20000000
+/home/builder/husky-uboot-dram-api-v2-20261208T165736Z/source/include/configs/cobra5272.h:114:#define CFG_SYS_INIT_RAM_SIZE	0x1000	/* Size of used area in internal SRAM	*/
+/home/builder/husky-uboot-dram-api-v2-20261208T165736Z/source/include/configs/cobra5272.h:148:#define ICACHE_STATUS			(CFG_SYS_INIT_RAM_ADDR + \
+/home/builder/husky-uboot-dram-api-v2-20261208T165736Z/source/include/configs/cobra5272.h:149:					 CFG_SYS_INIT_RAM_SIZE - 8)
+/home/builder/husky-uboot-dram-api-v2-20261208T165736Z/source/include/configs/cobra5272.h:150:#define DCACHE_STATUS			(CFG_SYS_INIT_RAM_ADDR + \
+/home/builder/husky-uboot-dram-api-v2-20261208T165736Z/source/include/configs/cobra5272.h:151:					 CFG_SYS_INIT_RAM_SIZE - 4)
+/home/builder/husky-uboot-dram-api-v2-20261208T165736Z/source/include/configs/aristainetos2.h:407:#define CFG_SYS_INIT_RAM_ADDR	IRAM_BASE_ADDR
+/home/builder/husky-uboot-dram-api-v2-20261208T165736Z/source/include/configs/aristainetos2.h:408:#define CFG_SYS_INIT_RAM_SIZE	IRAM_SIZE
+/home/builder/husky-uboot-dram-api-v2-20261208T165736Z/source/include/configs/vexpress_common.h:138:#define CFG_SYS_INIT_RAM_SIZE		0x1000
+/home/builder/husky-uboot-dram-api-v2-20261208T165736Z/source/include/configs/ti_armv7_common.h:127:#define CFG_SYS_NAND_U_BOOT_START	CONFIG_TEXT_BASE
+/home/builder/husky-uboot-dram-api-v2-20261208T165736Z/source/include/configs/evb_ast2500.h:14:#define CFG_SYS_UBOOT_BASE		CONFIG_TEXT_BASE
+/home/builder/husky-uboot-dram-api-v2-20261208T165736Z/source/include/configs/imx8mp_venice.h:26:#define CFG_SYS_INIT_RAM_ADDR        0x40000000
+/home/builder/husky-uboot-dram-api-v2-20261208T165736Z/source/include/configs/imx8mp_venice.h:27:#define CFG_SYS_INIT_RAM_SIZE        SZ_2M
+/home/builder/husky-uboot-dram-api-v2-20261208T165736Z/source/include/configs/MPC837XERDB.h:121:#define CFG_SYS_INIT_RAM_ADDR	0xE6000000 /* Initial RAM address */
+/home/builder/husky-uboot-dram-api-v2-20261208T165736Z/source/include/configs/MPC837XERDB.h:122:#define CFG_SYS_INIT_RAM_SIZE	0x1000 /* Size of used area in RAM */
+/home/builder/husky-uboot-dram-api-v2-20261208T165736Z/source/include/configs/MPC837XERDB.h:196:		"protect off " __stringify(CONFIG_TEXT_BASE)	\
+/home/builder/husky-uboot-dram-api-v2-20261208T165736Z/source/include/configs/MPC837XERDB.h:198:		"erase " __stringify(CONFIG_TEXT_BASE)		\
+/home/builder/husky-uboot-dram-api-v2-20261208T165736Z/source/include/configs/MPC837XERDB.h:200:		"cp.b $loadaddr " __stringify(CONFIG_TEXT_BASE)	\
+/home/builder/husky-uboot-dram-api-v2-20261208T165736Z/source/include/configs/MPC837XERDB.h:202:		"protect on " __stringify(CONFIG_TEXT_BASE)		\
+/home/builder/husky-uboot-dram-api-v2-20261208T165736Z/source/include/configs/MPC837XERDB.h:204:		"cmp.b $loadaddr " __stringify(CONFIG_TEXT_BASE)	\
+/home/builder/husky-uboot-dram-api-v2-20261208T165736Z/source/include/configs/P1010RDB.h:285:#define CFG_SYS_INIT_RAM_ADDR	0xffd00000 /* stack in RAM */
+/home/builder/husky-uboot-dram-api-v2-20261208T165736Z/source/include/configs/P1010RDB.h:286:#define CFG_SYS_INIT_RAM_SIZE	0x00004000 /* End of used area in RAM */
+/home/builder/husky-uboot-dram-api-v2-20261208T165736Z/source/include/configs/P1010RDB.h:288:#define CFG_SYS_INIT_SP_OFFSET	(CFG_SYS_INIT_RAM_SIZE - GENERATED_GBL_DATA_SIZE)
+/home/builder/husky-uboot-dram-api-v2-20261208T165736Z/source/include/configs/M5249EVB.h:43:#define CFG_SYS_INIT_RAM_ADDR	0x20000000
+/home/builder/husky-uboot-dram-api-v2-20261208T165736Z/source/include/configs/M5249EVB.h:44:#define CFG_SYS_INIT_RAM_SIZE	0x1000	/* Size of used area in internal SRAM	*/
+/home/builder/husky-uboot-dram-api-v2-20261208T165736Z/source/include/configs/M5249EVB.h:83:#define ICACHE_STATUS			(CFG_SYS_INIT_RAM_ADDR + \
+/home/builder/husky-uboot-dram-api-v2-20261208T165736Z/source/include/configs/M5249EVB.h:84:					 CFG_SYS_INIT_RAM_SIZE - 8)
+/home/builder/husky-uboot-dram-api-v2-20261208T165736Z/source/include/configs/M5249EVB.h:85:#define DCACHE_STATUS			(CFG_SYS_INIT_RAM_ADDR + \
+/home/builder/husky-uboot-dram-api-v2-20261208T165736Z/source/include/configs/M5249EVB.h:86:					 CFG_SYS_INIT_RAM_SIZE - 4)
+/home/builder/husky-uboot-dram-api-v2-20261208T165736Z/source/include/configs/imx8mn_evk.h:18:#define CFG_SYS_INIT_RAM_ADDR        0x40000000
+/home/builder/husky-uboot-dram-api-v2-20261208T165736Z/source/include/configs/imx8mn_evk.h:19:#define CFG_SYS_INIT_RAM_SIZE        0x200000
+/home/builder/husky-uboot-dram-api-v2-20261208T165736Z/source/include/configs/T208xQDS.h:52:#define CFG_SYS_SRIO_PCIE_BOOT_SLAVE_ADDR (CONFIG_TEXT_BASE & 0xfff00000)
+/home/builder/husky-uboot-dram-api-v2-20261208T165736Z/source/include/configs/T208xQDS.h:240:#define CFG_SYS_INIT_RAM_ADDR	0xfdd00000 /* Initial L1 address */
+/home/builder/husky-uboot-dram-api-v2-20261208T165736Z/source/include/configs/T208xQDS.h:241:#define CFG_SYS_INIT_RAM_ADDR_PHYS_HIGH	0xf
+/home/builder/husky-uboot-dram-api-v2-20261208T165736Z/source/include/configs/T208xQDS.h:242:#define CFG_SYS_INIT_RAM_ADDR_PHYS_LOW	0xfe03c000
+/home/builder/husky-uboot-dram-api-v2-20261208T165736Z/source/include/configs/T208xQDS.h:244:#define CFG_SYS_INIT_RAM_ADDR_PHYS \
+/home/builder/husky-uboot-dram-api-v2-20261208T165736Z/source/include/configs/T208xQDS.h:245:			((CFG_SYS_INIT_RAM_ADDR_PHYS_HIGH * 1ull << 32) | \
+/home/builder/husky-uboot-dram-api-v2-20261208T165736Z/source/include/configs/T208xQDS.h:246:			CFG_SYS_INIT_RAM_ADDR_PHYS_LOW)
+/home/builder/husky-uboot-dram-api-v2-20261208T165736Z/source/include/configs/T208xQDS.h:247:#define CFG_SYS_INIT_RAM_SIZE	0x00004000
+/home/builder/husky-uboot-dram-api-v2-20261208T165736Z/source/include/configs/T208xQDS.h:248:#define CFG_SYS_INIT_SP_OFFSET	(CFG_SYS_INIT_RAM_SIZE - GENERATED_GBL_DATA_SIZE)
+/home/builder/husky-uboot-dram-api-v2-20261208T165736Z/source/include/configs/T208xQDS.h:422:	"ubootaddr=" __stringify(CONFIG_TEXT_BASE) "\0"	\
+/home/builder/husky-uboot-dram-api-v2-20261208T165736Z/source/include/configs/evb_ast2600.h:11:#define CFG_SYS_UBOOT_BASE		CONFIG_TEXT_BASE
+/home/builder/husky-uboot-dram-api-v2-20261208T165736Z/source/include/configs/evb_ast2600.h:18:	"loadaddr=" STR(CONFIG_SYS_LOAD_ADDR) "\0" \
+/home/builder/husky-uboot-dram-api-v2-20261208T165736Z/source/include/configs/pico-imx8mq.h:64:#define CFG_SYS_INIT_RAM_ADDR	0x40000000
+/home/builder/husky-uboot-dram-api-v2-20261208T165736Z/source/include/configs/pico-imx8mq.h:65:#define CFG_SYS_INIT_RAM_SIZE	0x80000
+/home/builder/husky-uboot-dram-api-v2-20261208T165736Z/source/include/configs/pcl063.h:38:#define CFG_SYS_INIT_RAM_ADDR	IRAM_BASE_ADDR
+/home/builder/husky-uboot-dram-api-v2-20261208T165736Z/source/include/configs/pcl063.h:39:#define CFG_SYS_INIT_RAM_SIZE	IRAM_SIZE
+/home/builder/husky-uboot-dram-api-v2-20261208T165736Z/source/include/configs/kp_imx53.h:69:#define CFG_SYS_INIT_RAM_ADDR	(IRAM_BASE_ADDR)
+/home/builder/husky-uboot-dram-api-v2-20261208T165736Z/source/include/configs/kp_imx53.h:70:#define CFG_SYS_INIT_RAM_SIZE	(IRAM_SIZE)
+/home/builder/husky-uboot-dram-api-v2-20261208T165736Z/source/include/configs/mx6sxsabresd.h:109:#define CFG_SYS_INIT_RAM_ADDR	IRAM_BASE_ADDR
+/home/builder/husky-uboot-dram-api-v2-20261208T165736Z/source/include/configs/mx6sxsabresd.h:110:#define CFG_SYS_INIT_RAM_SIZE	IRAM_SIZE
+/home/builder/husky-uboot-dram-api-v2-20261208T165736Z/source/include/configs/ls1046a_common.h:45:#define CFG_SYS_NAND_U_BOOT_DST	CONFIG_TEXT_BASE
+/home/builder/husky-uboot-dram-api-v2-20261208T165736Z/source/include/configs/ls1046a_common.h:46:#define CFG_SYS_NAND_U_BOOT_START	CONFIG_TEXT_BASE
+/home/builder/husky-uboot-dram-api-v2-20261208T165736Z/source/include/configs/gazerbeam.h:31:#define CFG_SYS_INIT_RAM_ADDR	0xE6000000 /* Initial RAM address */
+/home/builder/husky-uboot-dram-api-v2-20261208T165736Z/source/include/configs/gazerbeam.h:32:#define CFG_SYS_INIT_RAM_SIZE	0x1000 /* Size of used area in RAM */
+/home/builder/husky-uboot-dram-api-v2-20261208T165736Z/source/include/configs/ls1021atsn.h:9:#define CFG_SYS_INIT_RAM_ADDR	OCRAM_BASE_ADDR
+/home/builder/husky-uboot-dram-api-v2-20261208T165736Z/source/include/configs/ls1021atsn.h:10:#define CFG_SYS_INIT_RAM_SIZE	OCRAM_SIZE
+/home/builder/husky-uboot-dram-api-v2-20261208T165736Z/source/include/configs/somlabs_visionsom_6ull.h:57:#define CFG_SYS_INIT_RAM_ADDR	IRAM_BASE_ADDR
+/home/builder/husky-uboot-dram-api-v2-20261208T165736Z/source/include/configs/somlabs_visionsom_6ull.h:58:#define CFG_SYS_INIT_RAM_SIZE	IRAM_SIZE
+/home/builder/husky-uboot-dram-api-v2-20261208T165736Z/source/include/configs/mx6slevk.h:85:#define CFG_SYS_INIT_RAM_ADDR	IRAM_BASE_ADDR
+/home/builder/husky-uboot-dram-api-v2-20261208T165736Z/source/include/configs/mx6slevk.h:86:#define CFG_SYS_INIT_RAM_SIZE	IRAM_SIZE
+/home/builder/husky-uboot-dram-api-v2-20261208T165736Z/source/include/configs/tplink_wdr4300.h:11:#define CFG_SYS_INIT_RAM_ADDR	0xbd000000
+/home/builder/husky-uboot-dram-api-v2-20261208T165736Z/source/include/configs/tplink_wdr4300.h:12:#define CFG_SYS_INIT_RAM_SIZE	0x8000
+/home/builder/husky-uboot-dram-api-v2-20261208T165736Z/source/include/configs/o4-imx6ull-nano.h:11:#define CFG_SYS_INIT_RAM_ADDR	IRAM_BASE_ADDR
+/home/builder/husky-uboot-dram-api-v2-20261208T165736Z/source/include/configs/o4-imx6ull-nano.h:12:#define CFG_SYS_INIT_RAM_SIZE	IRAM_SIZE
+/home/builder/husky-uboot-dram-api-v2-20261208T165736Z/source/include/configs/iot_devkit.h:33: *   :          Specified explicitly by CONFIG_CUSTOM_SYS_INIT_SP_ADDR
+/home/builder/husky-uboot-dram-api-v2-20261208T165736Z/source/include/configs/iot_devkit.h:38: *    - Stack starts from CONFIG_CUSTOM_SYS_INIT_SP_ADDR and grows down,
+/home/builder/husky-uboot-dram-api-v2-20261208T165736Z/source/include/configs/iot_devkit.h:59:#define RAM_DATA_BASE			SYS_INIT_SP_ADDR
+/home/builder/husky-uboot-dram-api-v2-20261208T165736Z/source/include/configs/iot_devkit.h:61:					(SYS_INIT_SP_ADDR - \
+/home/builder/husky-uboot-dram-api-v2-20261208T165736Z/source/include/configs/usb_a9263.h:31:#define CFG_SYS_INIT_RAM_SIZE	(16 * 1024)
+/home/builder/husky-uboot-dram-api-v2-20261208T165736Z/source/include/configs/usb_a9263.h:32:#define CFG_SYS_INIT_RAM_ADDR	ATMEL_BASE_SRAM1
+/home/builder/husky-uboot-dram-api-v2-20261208T165736Z/source/include/configs/phycore_imx91_93.h:18:#define CFG_SYS_INIT_RAM_ADDR        0x80000000
+/home/builder/husky-uboot-dram-api-v2-20261208T165736Z/source/include/configs/phycore_imx91_93.h:19:#define CFG_SYS_INIT_RAM_SIZE        0x200000
+/home/builder/husky-uboot-dram-api-v2-20261208T165736Z/source/include/configs/kmcent2.h:299:#define CFG_SYS_INIT_RAM_ADDR	0xfdd00000	/* Initial L1 address */
+/home/builder/husky-uboot-dram-api-v2-20261208T165736Z/source/include/configs/kmcent2.h:300:#define CFG_SYS_INIT_RAM_ADDR_PHYS_HIGH	0xf
+/home/builder/husky-uboot-dram-api-v2-20261208T165736Z/source/include/configs/kmcent2.h:301:#define CFG_SYS_INIT_RAM_ADDR_PHYS_LOW	0xfe03c000
+
+===== HUSKY IMAGE AND BOOT TARGET DEFINITIONS =====
+/home/builder/husky-uboot-dram-api-v2-20261208T165736Z/source/include/configs/husky.h:35:/* U-Boot link address is configured by CONFIG_TEXT_BASE. */
+/home/builder/husky-uboot-dram-api-v2-20261208T165736Z/source/include/configs/husky.h:38:#define KERNEL_LOAD_ADDR         0x80080000      /* text_offset from abl format str */
+/home/builder/husky-uboot-dram-api-v2-20261208T165736Z/source/include/configs/husky.h:39:#define DTB_LOAD_ADDR            0x81000000
+/home/builder/husky-uboot-dram-api-v2-20261208T165736Z/source/include/configs/husky.h:40:#define INITRD_LOAD_ADDR         0x84000000
+/home/builder/husky-uboot-dram-api-v2-20261208T165736Z/source/include/configs/husky.h:50:#define USB_PID_FASTBOOT         0x4EE7
+/home/builder/husky-uboot-dram-api-v2-20261208T165736Z/source/arch/arm/mach-mediatek/Kconfig:35:	select SPL
+/home/builder/husky-uboot-dram-api-v2-20261208T165736Z/source/arch/arm/mach-mediatek/Kconfig:224:config SPL_MTK_FIRMWARE_AB
+/home/builder/husky-uboot-dram-api-v2-20261208T165736Z/source/arch/arm/mach-mediatek/Kconfig:225:	bool "MediaTek firmware A/B boot in SPL"
+/home/builder/husky-uboot-dram-api-v2-20261208T165736Z/source/arch/arm/mach-mediatek/Kconfig:226:	depends on TARGET_MT8188 && SPL_MMC && SPL_LOAD_FIT && SPL_BLK
+/home/builder/husky-uboot-dram-api-v2-20261208T165736Z/source/arch/arm/mach-mediatek/Kconfig:227:	depends on !SPL_RAW_IMAGE_SUPPORT && !SPL_LEGACY_IMAGE_FORMAT
+/home/builder/husky-uboot-dram-api-v2-20261208T165736Z/source/arch/arm/mach-mediatek/Kconfig:228:	depends on SPL_EFI_PARTITION
+/home/builder/husky-uboot-dram-api-v2-20261208T165736Z/source/arch/arm/mach-mediatek/Kconfig:230:	depends on !SPL_OS_BOOT && !SPL_FS_FAT && !SPL_FS_EXT4
+/home/builder/husky-uboot-dram-api-v2-20261208T165736Z/source/arch/arm/mach-mediatek/Kconfig:231:	depends on !SPL_FS_SQUASHFS && !SPL_RAM_SUPPORT && !SUPPORT_EMMC_BOOT
+/home/builder/husky-uboot-dram-api-v2-20261208T165736Z/source/arch/arm/mach-mediatek/Kconfig:232:	select SPL_CRC32
+/home/builder/husky-uboot-dram-api-v2-20261208T165736Z/source/arch/arm/mach-mediatek/Kconfig:233:	select SPL_MMC_WRITE
+/home/builder/husky-uboot-dram-api-v2-20261208T165736Z/source/arch/arm/mach-mediatek/Kconfig:235:	  Select firmware FITs from the bootloaders and bootloaders_b GPT
+/home/builder/husky-uboot-dram-api-v2-20261208T165736Z/source/arch/arm/mach-mediatek/Kconfig:243:	depends on TARGET_MT8188 && SPL
+/home/builder/husky-uboot-dram-api-v2-20261208T165736Z/source/arch/arm/mach-mediatek/Kconfig:248:	  FIT from U-Boot and external platform firmware components.
+/home/builder/husky-uboot-dram-api-v2-20261208T165736Z/source/arch/arm/mach-mediatek/Kconfig:255:config MTK_GENIO_BROM_LOAD_ADDR
+/home/builder/husky-uboot-dram-api-v2-20261208T165736Z/source/arch/arm/mach-mediatek/Kconfig:267:	  BootROM payload. This is also the offset of U-Boot SPL and must match
+/home/builder/husky-uboot-dram-api-v2-20261208T165736Z/source/arch/arm/mach-mediatek/Kconfig:268:	  the offset used by the loader when copying SPL to DRAM.
+/home/builder/husky-uboot-dram-api-v2-20261208T165736Z/source/arch/arm/mach-mediatek/Kconfig:270:config MTK_GENIO_BL31_LOAD_ADDR
+/home/builder/husky-uboot-dram-api-v2-20261208T165736Z/source/arch/arm/mach-mediatek/Kconfig:274:	  Address at which SPL loads and enters BL31. This must match the
+/home/builder/husky-uboot-dram-api-v2-20261208T165736Z/source/arch/arm/mach-stm32/Kconfig:32:	select SUPPORT_SPL
+/home/builder/husky-uboot-dram-api-v2-20261208T165736Z/source/arch/arm/mach-stm32/Kconfig:35:	imply SPL_OS_BOOT
+/home/builder/husky-uboot-dram-api-v2-20261208T165736Z/source/arch/arm/include/asm/arch-mxs/sys_proto.h:88:#define MXS_SPL_DATA ((struct mxs_spl_data *)(CONFIG_TEXT_BASE - 0x200))
+/home/builder/husky-uboot-dram-api-v2-20261208T165736Z/source/arch/arm/include/asm/bootm.h:8:#ifndef ARM_BOOTM_H
+/home/builder/husky-uboot-dram-api-v2-20261208T165736Z/source/arch/arm/include/asm/bootm.h:9:#define ARM_BOOTM_H
+/home/builder/husky-uboot-dram-api-v2-20261208T165736Z/source/arch/arm/include/asm/bootm.h:12:# define BOOTM_ENABLE_TAGS		1
+/home/builder/husky-uboot-dram-api-v2-20261208T165736Z/source/arch/arm/include/asm/bootm.h:14:# define BOOTM_ENABLE_TAGS		0
+/home/builder/husky-uboot-dram-api-v2-20261208T165736Z/source/arch/arm/include/asm/bootm.h:18:# define BOOTM_ENABLE_MEMORY_TAGS	1
+/home/builder/husky-uboot-dram-api-v2-20261208T165736Z/source/arch/arm/include/asm/bootm.h:20:# define BOOTM_ENABLE_MEMORY_TAGS	0
+/home/builder/husky-uboot-dram-api-v2-20261208T165736Z/source/arch/arm/include/asm/bootm.h:24: #define BOOTM_ENABLE_CMDLINE_TAG	1
+/home/builder/husky-uboot-dram-api-v2-20261208T165736Z/source/arch/arm/include/asm/bootm.h:26: #define BOOTM_ENABLE_CMDLINE_TAG	0
+/home/builder/husky-uboot-dram-api-v2-20261208T165736Z/source/arch/arm/include/asm/bootm.h:30: #define BOOTM_ENABLE_INITRD_TAG	1
+/home/builder/husky-uboot-dram-api-v2-20261208T165736Z/source/arch/arm/include/asm/bootm.h:32: #define BOOTM_ENABLE_INITRD_TAG	0
+/home/builder/husky-uboot-dram-api-v2-20261208T165736Z/source/arch/arm/include/asm/bootm.h:37: #define BOOTM_ENABLE_SERIAL_TAG	1
+/home/builder/husky-uboot-dram-api-v2-20261208T165736Z/source/arch/arm/include/asm/bootm.h:39: #define BOOTM_ENABLE_SERIAL_TAG	0
+/home/builder/husky-uboot-dram-api-v2-20261208T165736Z/source/arch/arm/include/asm/bootm.h:50: #define BOOTM_ENABLE_REVISION_TAG	1
+/home/builder/husky-uboot-dram-api-v2-20261208T165736Z/source/arch/arm/include/asm/bootm.h:53: #define BOOTM_ENABLE_REVISION_TAG	0
+/home/builder/husky-uboot-dram-api-v2-20261208T165736Z/source/arch/arm/include/asm/arch-fsl-layerscape/config.h:21:#define SPL_TLB_SETBACK	0x1000000	/* 16MB under effective memory top */
+/home/builder/husky-uboot-dram-api-v2-20261208T165736Z/source/arch/arm/include/asm/omap_mmc.h:16: * MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.  See the
+/home/builder/husky-uboot-dram-api-v2-20261208T165736Z/source/arch/arm/include/asm/mach-types.h:3243:#define MACH_TYPE_SPLENDOR             3296
+/home/builder/husky-uboot-dram-api-v2-20261208T165736Z/source/arch/arm/include/asm/mach-types.h:3477:#define MACH_TYPE_FIT                  3532
+/home/builder/husky-uboot-dram-api-v2-20261208T165736Z/source/arch/arm/include/asm/arch-imx8/boot0.h:9:	 * When running SPL on iMX8, the A core starts at address 0, a alias to OCRAM 0x100000,
+/home/builder/husky-uboot-dram-api-v2-20261208T165736Z/source/arch/arm/include/asm/arch-imx8/boot0.h:10:	 * our linker address for SPL is from 0x100000. So using absolute address can jump to
+/home/builder/husky-uboot-dram-api-v2-20261208T165736Z/source/arch/arm/include/asm/arch-imx8/boot0.h:12:	 * The alias only map first 96KB of OCRAM, so this require the SPL size can't beyond 96KB.
+/home/builder/husky-uboot-dram-api-v2-20261208T165736Z/source/arch/arm/include/asm/arch-imx8/boot0.h:13:	 * But when using SPL DM, the size increase significantly and may exceed 96KB.
+/home/builder/husky-uboot-dram-api-v2-20261208T165736Z/source/arch/arm/include/asm/arch-mx6/imx-regs.h:650:#define IOMUXC_GPR2_SPLIT_MODE_EN_OFFSET		4
+/home/builder/husky-uboot-dram-api-v2-20261208T165736Z/source/arch/arm/include/asm/arch-mx6/imx-regs.h:651:#define IOMUXC_GPR2_SPLIT_MODE_EN_MASK			(1<<IOMUXC_GPR2_SPLIT_MODE_EN_OFFSET)
+/home/builder/husky-uboot-dram-api-v2-20261208T165736Z/source/arch/arm/include/asm/arch-mx6/mxc_hdmi.h:947:	HDMI_AHB_DMA_RETRY_SPLIT = 0x40,
+/home/builder/husky-uboot-dram-api-v2-20261208T165736Z/source/arch/arm/include/asm/arch-qemu-sbsa/boot0.h:4: * to DRAM which is already up. Instead of using SPL this simple loader
+/home/builder/husky-uboot-dram-api-v2-20261208T165736Z/source/arch/arm/include/asm/arch-qemu-sbsa/boot0.h:10:	ldr	x2, _TEXT_BASE		/* x2 <- Linked value of _start */
+/home/builder/husky-uboot-dram-api-v2-20261208T165736Z/source/arch/arm/include/asm/arch-qemu-sbsa/boot0.h:27:	ldr	x2, _TEXT_BASE		/* x2 <- Linked value of _start */
+/home/builder/husky-uboot-dram-api-v2-20261208T165736Z/source/arch/arm/include/asm/handoff.h:3: * Architecture-specific SPL handoff information for ARM
+/home/builder/husky-uboot-dram-api-v2-20261208T165736Z/source/arch/arm/include/asm/handoff.h:15: * @usable_ram_top: Value returned by board_get_usable_ram_top() in SPL
+/home/builder/husky-uboot-dram-api-v2-20261208T165736Z/source/arch/arm/include/asm/arch-omap5/mmc_host_def.h:16: * MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE. See the
+/home/builder/husky-uboot-dram-api-v2-20261208T165736Z/source/arch/arm/include/asm/arch-omap5/spl.h:6:#ifndef	_ASM_ARCH_SPL_H_
+/home/builder/husky-uboot-dram-api-v2-20261208T165736Z/source/arch/arm/include/asm/arch-omap5/spl.h:7:#define	_ASM_ARCH_SPL_H_
+/home/builder/husky-uboot-dram-api-v2-20261208T165736Z/source/arch/arm/include/asm/omap_common.h:673:#ifdef CONFIG_FASTBOOT_FLASH
+/home/builder/husky-uboot-dram-api-v2-20261208T165736Z/source/arch/arm/include/asm/spl.h:6:#ifndef	_ASM_SPL_H_
+/home/builder/husky-uboot-dram-api-v2-20261208T165736Z/source/arch/arm/include/asm/spl.h:7:#define	_ASM_SPL_H_
+/home/builder/husky-uboot-dram-api-v2-20261208T165736Z/source/arch/arm/include/asm/arch-vf610/imx-regs.h:192:#define DDRMC_CR76_W2R_SPLT_EN				(1 << 8)
+/home/builder/husky-uboot-dram-api-v2-20261208T165736Z/source/arch/arm/include/asm/arch-mx27/imx-regs.h:248:#define CSCR_SPLL_RESTART	(1 << 19)
+/home/builder/husky-uboot-dram-api-v2-20261208T165736Z/source/arch/arm/include/asm/arch-mx7ulp/scg.h:138:#define SCG_SPLL_CSR_SPLLVLD_SHIFT      (24)
+/home/builder/husky-uboot-dram-api-v2-20261208T165736Z/source/arch/arm/include/asm/arch-mx7ulp/scg.h:139:#define SCG_SPLL_CSR_SPLLVLD_MASK       ((0x1UL) << SCG_SPLL_CSR_SPLLVLD_SHIFT)
+/home/builder/husky-uboot-dram-api-v2-20261208T165736Z/source/arch/arm/include/asm/arch-mx7ulp/scg.h:140:#define SCG_SPLL_CSR_SPLLEN_SHIFT       (0)
+/home/builder/husky-uboot-dram-api-v2-20261208T165736Z/source/arch/arm/include/asm/arch-mx7ulp/scg.h:141:#define SCG_SPLL_CSR_SPLLEN_MASK        ((0x1UL) << SCG_SPLL_CSR_SPLLEN_SHIFT)
+/home/builder/husky-uboot-dram-api-v2-20261208T165736Z/source/arch/arm/include/asm/arch-mx7ulp/scg.h:171:#define SCG1_SPLL_CFG_MULT_MASK         ((0x7FUL) << SCG_PLL_CFG_MULT_SHIFT)
+/home/builder/husky-uboot-dram-api-v2-20261208T165736Z/source/arch/arm/include/asm/arch-mx7ulp/scg.h:178:/* 0: SPLL, 1: bypass */
+/home/builder/husky-uboot-dram-api-v2-20261208T165736Z/source/arch/arm/include/asm/arch-mx7ulp/scg.h:186:#define SCG0_SPLL_CFG_MULT_SHIFT        (17)
+/home/builder/husky-uboot-dram-api-v2-20261208T165736Z/source/arch/arm/include/asm/arch-mx7ulp/scg.h:188:#define SCG0_SPLL_CFG_MULT_MASK         ((0x1UL) << SCG0_SPLL_CFG_MULT_SHIFT)
+/home/builder/husky-uboot-dram-api-v2-20261208T165736Z/source/arch/arm/include/asm/arch-mx7ulp/scg.h:214:	SCG_SPLL_PFD0_CLK,
+/home/builder/husky-uboot-dram-api-v2-20261208T165736Z/source/arch/arm/include/asm/arch-mx7ulp/scg.h:215:	SCG_SPLL_PFD1_CLK,
+/home/builder/husky-uboot-dram-api-v2-20261208T165736Z/source/arch/arm/include/asm/arch-mx7ulp/scg.h:216:	SCG_SPLL_PFD2_CLK,
+/home/builder/husky-uboot-dram-api-v2-20261208T165736Z/source/arch/arm/include/asm/arch-mx7ulp/scg.h:217:	SCG_SPLL_PFD3_CLK,
+/home/builder/husky-uboot-dram-api-v2-20261208T165736Z/source/arch/arm/include/asm/arch-mx7ulp/scg.h:244:	PLL_M4_SPLL,	/* M4 SPLL */
+/home/builder/husky-uboot-dram-api-v2-20261208T165736Z/source/arch/arm/include/asm/arch-mx7ulp/scg.h:246:	PLL_A7_SPLL,	/* A7 SPLL */
+/home/builder/husky-uboot-dram-api-v2-20261208T165736Z/source/arch/arm/include/asm/arch-sc5xx/spl.h:8:#ifndef ARCH_ADI_SC5XX_SPL_H
+/home/builder/husky-uboot-dram-api-v2-20261208T165736Z/source/arch/arm/include/asm/arch-sc5xx/spl.h:9:#define ARCH_ADI_SC5XX_SPL_H
+/home/builder/husky-uboot-dram-api-v2-20261208T165736Z/source/arch/arm/include/asm/arch-sc5xx/spl.h:31: * from the boot rom while going from SPL to proper u-boot
+/home/builder/husky-uboot-dram-api-v2-20261208T165736Z/source/arch/arm/include/asm/arch-omap4/spl.h:6:#ifndef	_ASM_ARCH_SPL_H_
+/home/builder/husky-uboot-dram-api-v2-20261208T165736Z/source/arch/arm/include/asm/arch-omap4/spl.h:7:#define	_ASM_ARCH_SPL_H_
+/home/builder/husky-uboot-dram-api-v2-20261208T165736Z/source/arch/arm/include/asm/arch-meson/sm.h:91:	REBOOT_REASON_FASTBOOT = 4,
+/home/builder/husky-uboot-dram-api-v2-20261208T165736Z/source/arch/arm/include/asm/arch-meson/clock-gx.h:118:#if defined(CONFIG_SPL_BUILD)
+/home/builder/husky-uboot-dram-api-v2-20261208T165736Z/source/arch/arm/include/asm/arch-meson/gx.h:81:#if !CONFIG_IS_ENABLED(WDT_MESON_GXBB) && defined(CONFIG_SPL_BUILD)
+/home/builder/husky-uboot-dram-api-v2-20261208T165736Z/source/arch/arm/include/asm/arch-tegra124/ahb.h:81:#define GIZ_ENABLE_SPLIT	(1 << 0)
+/home/builder/husky-uboot-dram-api-v2-20261208T165736Z/source/arch/arm/include/asm/arch-tegra124/ahb.h:83:#define GIZ_DONT_SPLIT_AHB_WR	(1 << 7)
+/home/builder/husky-uboot-dram-api-v2-20261208T165736Z/source/arch/arm/include/asm/ti-common/sys_proto.h:17:#define OMAP_INIT_CONTEXT_SPL			0
+/home/builder/husky-uboot-dram-api-v2-20261208T165736Z/source/arch/arm/include/asm/ti-common/sys_proto.h:19:#define OMAP_INIT_CONTEXT_UBOOT_AFTER_SPL	2
+/home/builder/husky-uboot-dram-api-v2-20261208T165736Z/source/arch/arm/include/asm/ti-common/sys_proto.h:34:	 * Header or by SPL. If because of CH, then the romcode sets the
+/home/builder/husky-uboot-dram-api-v2-20261208T165736Z/source/arch/arm/include/asm/ti-common/sys_proto.h:37:	 * variable by both SPL and u-boot.Check out for CHSETTINGS, which is a
+/home/builder/husky-uboot-dram-api-v2-20261208T165736Z/source/arch/arm/include/asm/ti-common/sys_proto.h:49: *  1. SPL running from SRAM
+/home/builder/husky-uboot-dram-api-v2-20261208T165736Z/source/arch/arm/include/asm/ti-common/sys_proto.h:51: *  3. Non-XIP U-Boot loaded to SDRAM by SPL
+/home/builder/husky-uboot-dram-api-v2-20261208T165736Z/source/arch/arm/include/asm/ti-common/sys_proto.h:56: * Defining as inline may help in compiling out unused functions in SPL
+/home/builder/husky-uboot-dram-api-v2-20261208T165736Z/source/arch/arm/include/asm/ti-common/sys_proto.h:61:	return OMAP_INIT_CONTEXT_SPL;
+/home/builder/husky-uboot-dram-api-v2-20261208T165736Z/source/arch/arm/include/asm/ti-common/sys_proto.h:64:		return OMAP_INIT_CONTEXT_UBOOT_AFTER_SPL;
+/home/builder/husky-uboot-dram-api-v2-20261208T165736Z/source/arch/arm/include/asm/psci.h:11: * MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.  See the
+/home/builder/husky-uboot-dram-api-v2-20261208T165736Z/source/arch/arm/include/asm/arch-ls102xa/spl.h:6:#ifndef __ASM_ARCH_SPL_H__
+/home/builder/husky-uboot-dram-api-v2-20261208T165736Z/source/arch/arm/include/asm/arch-ls102xa/spl.h:7:#define __ASM_ARCH_SPL_H__
+/home/builder/husky-uboot-dram-api-v2-20261208T165736Z/source/arch/arm/include/asm/arch-ls102xa/spl.h:19:#endif	/* __ASM_ARCH_SPL_H__ */
+/home/builder/husky-uboot-dram-api-v2-20261208T165736Z/source/arch/arm/include/asm/arch-tegra210/ahb.h:81:#define GIZ_ENABLE_SPLIT	(1 << 0)
+/home/builder/husky-uboot-dram-api-v2-20261208T165736Z/source/arch/arm/include/asm/arch-tegra210/ahb.h:83:#define GIZ_DONT_SPLIT_AHB_WR	(1 << 7)
+/home/builder/husky-uboot-dram-api-v2-20261208T165736Z/source/arch/arm/include/asm/arch-orion5x/spl.h:6:#ifndef	_ASM_ARCH_SPL_H_
+/home/builder/husky-uboot-dram-api-v2-20261208T165736Z/source/arch/arm/include/asm/arch-orion5x/spl.h:7:#define	_ASM_ARCH_SPL_H_
+/home/builder/husky-uboot-dram-api-v2-20261208T165736Z/source/arch/arm/include/asm/arch-armv7/generictimer.h:13: * MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.  See the
+/home/builder/husky-uboot-dram-api-v2-20261208T165736Z/source/arch/arm/include/asm/system.h:704: * both for SPL and U-Boot proper.
+/home/builder/husky-uboot-dram-api-v2-20261208T165736Z/source/arch/arm/include/asm/arch-rockchip/cru_rk3568.h:26:	VPLL,
+/home/builder/husky-uboot-dram-api-v2-20261208T165736Z/source/arch/arm/include/asm/arch-rockchip/cru_rk3568.h:328:	ACLK_VOP_PRE_SEL_VPLL,
+/home/builder/husky-uboot-dram-api-v2-20261208T165736Z/source/arch/arm/include/asm/arch-rockchip/cru_rk3568.h:336:	DCLK_VOP_SEL_VPLL,
+/home/builder/husky-uboot-dram-api-v2-20261208T165736Z/source/arch/arm/include/asm/arch-rockchip/cru_rk3568.h:375:	CLK_RKVDEC_CORE_SEL_VPLL,
+/home/builder/husky-uboot-dram-api-v2-20261208T165736Z/source/arch/arm/include/asm/arch-rockchip/boot_mode.h:13:#define BOOT_FASTBOOT		(REBOOT_FLAG + 9)
+/home/builder/husky-uboot-dram-api-v2-20261208T165736Z/source/arch/arm/include/asm/arch-rockchip/bootrom.h:19: * back_to_bootrom() - return to bootrom (for TPL/SPL), passing a
+/home/builder/husky-uboot-dram-api-v2-20261208T165736Z/source/arch/arm/include/asm/arch-rockchip/sdram_rv1126.h:192:#define SPLIT_MODE_32_L16_VALID		(0)
+/home/builder/husky-uboot-dram-api-v2-20261208T165736Z/source/arch/arm/include/asm/arch-rockchip/sdram_rv1126.h:193:#define SPLIT_MODE_32_H16_VALID		(1)
+/home/builder/husky-uboot-dram-api-v2-20261208T165736Z/source/arch/arm/include/asm/arch-rockchip/sdram_rv1126.h:194:#define SPLIT_MODE_16_L8_VALID		(2)
+/home/builder/husky-uboot-dram-api-v2-20261208T165736Z/source/arch/arm/include/asm/arch-rockchip/sdram_rv1126.h:195:#define SPLIT_MODE_16_H8_VALID		(3)
+/home/builder/husky-uboot-dram-api-v2-20261208T165736Z/source/arch/arm/include/asm/arch-rockchip/sdram_rv1126.h:197:#define DDR_GRF_SPLIT_CON		(0x10)
+/home/builder/husky-uboot-dram-api-v2-20261208T165736Z/source/arch/arm/include/asm/arch-rockchip/sdram_rv1126.h:198:#define SPLIT_MODE_MASK			(0x3)
+/home/builder/husky-uboot-dram-api-v2-20261208T165736Z/source/arch/arm/include/asm/arch-rockchip/sdram_rv1126.h:199:#define SPLIT_MODE_OFFSET		(9)
+/home/builder/husky-uboot-dram-api-v2-20261208T165736Z/source/arch/arm/include/asm/arch-rockchip/sdram_rv1126.h:200:#define SPLIT_BYPASS_MASK		(1)
+/home/builder/husky-uboot-dram-api-v2-20261208T165736Z/source/arch/arm/include/asm/arch-rockchip/sdram_rv1126.h:201:#define SPLIT_BYPASS_OFFSET		(8)
+/home/builder/husky-uboot-dram-api-v2-20261208T165736Z/source/arch/arm/include/asm/arch-rockchip/sdram_rv1126.h:202:#define SPLIT_SIZE_MASK			(0xff)
+/home/builder/husky-uboot-dram-api-v2-20261208T165736Z/source/arch/arm/include/asm/arch-rockchip/sdram_rv1126.h:203:#define SPLIT_SIZE_OFFSET		(0)
+/home/builder/husky-uboot-dram-api-v2-20261208T165736Z/source/arch/arm/include/asm/arch-rockchip/cru_rk3576.h:29:	VPLL,
+/home/builder/husky-uboot-dram-api-v2-20261208T165736Z/source/arch/arm/include/asm/arch-rockchip/cru_rk3576.h:31:	SPLL,
+/home/builder/husky-uboot-dram-api-v2-20261208T165736Z/source/arch/arm/include/asm/arch-rockchip/cru_rk3576.h:218:	REF_CLK0_OUT_PLL_SEL_SPLL,
+/home/builder/husky-uboot-dram-api-v2-20261208T165736Z/source/arch/arm/include/asm/arch-rockchip/cru_rk3576.h:334:	DCLK_DECOM_SEL_SPLL,
+/home/builder/husky-uboot-dram-api-v2-20261208T165736Z/source/arch/arm/include/asm/arch-rockchip/cru_rk3576.h:403:	DCLK_EBC_SEL_VPLL,
+/home/builder/husky-uboot-dram-api-v2-20261208T165736Z/source/arch/arm/include/asm/arch-rockchip/cru_rk3576.h:414:	DCLK_EBC_FRAC_SRC_SEL_VPLL,
+/home/builder/husky-uboot-dram-api-v2-20261208T165736Z/source/arch/arm/include/asm/arch-rockchip/cru_rk3576.h:435:	ACLK_VOP_ROOT_SEL_SPLL,
+/home/builder/husky-uboot-dram-api-v2-20261208T165736Z/source/arch/arm/include/asm/arch-rockchip/cru_rk3576.h:445:	DCLK_VOP_SRC_SEL_VPLL,
+/home/builder/husky-uboot-dram-api-v2-20261208T165736Z/source/arch/arm/include/asm/arch-rockchip/cru_rk3576.h:474:	CLK_DSIHOST0_SEL_SPLL,
+/home/builder/husky-uboot-dram-api-v2-20261208T165736Z/source/arch/arm/include/asm/arch-rockchip/cru_rk3576.h:475:	CLK_DSIHOST0_SEL_VPLL,
+/home/builder/husky-uboot-dram-api-v2-20261208T165736Z/source/arch/arm/include/asm/arch-rockchip/sdram_px30.h:27:#define SPLIT_MODE_32_L16_VALID		(0)
+/home/builder/husky-uboot-dram-api-v2-20261208T165736Z/source/arch/arm/include/asm/arch-rockchip/sdram_px30.h:28:#define SPLIT_MODE_32_H16_VALID		(1)
+/home/builder/husky-uboot-dram-api-v2-20261208T165736Z/source/arch/arm/include/asm/arch-rockchip/sdram_px30.h:29:#define SPLIT_MODE_16_L8_VALID		(2)
+/home/builder/husky-uboot-dram-api-v2-20261208T165736Z/source/arch/arm/include/asm/arch-rockchip/sdram_px30.h:30:#define SPLIT_MODE_16_H8_VALID		(3)
+/home/builder/husky-uboot-dram-api-v2-20261208T165736Z/source/arch/arm/include/asm/arch-rockchip/sdram_px30.h:32:#define DDR_GRF_SPLIT_CON		(0x8)
+/home/builder/husky-uboot-dram-api-v2-20261208T165736Z/source/arch/arm/include/asm/arch-rockchip/sdram_px30.h:33:#define SPLIT_MODE_MASK			(0x3)
+/home/builder/husky-uboot-dram-api-v2-20261208T165736Z/source/arch/arm/include/asm/arch-rockchip/sdram_px30.h:34:#define SPLIT_MODE_OFFSET		(9)
+/home/builder/husky-uboot-dram-api-v2-20261208T165736Z/source/arch/arm/include/asm/arch-rockchip/sdram_px30.h:35:#define SPLIT_BYPASS_MASK		(1)
+/home/builder/husky-uboot-dram-api-v2-20261208T165736Z/source/arch/arm/include/asm/arch-rockchip/sdram_px30.h:36:#define SPLIT_BYPASS_OFFSET		(8)
+/home/builder/husky-uboot-dram-api-v2-20261208T165736Z/source/arch/arm/include/asm/arch-rockchip/sdram_px30.h:37:#define SPLIT_SIZE_MASK			(0xff)
+/home/builder/husky-uboot-dram-api-v2-20261208T165736Z/source/arch/arm/include/asm/arch-rockchip/sdram_px30.h:38:#define SPLIT_SIZE_OFFSET		(0)
+/home/builder/husky-uboot-dram-api-v2-20261208T165736Z/source/arch/arm/include/asm/arch-rockchip/boot0.h:12: * To make life easier for everyone, we build the SPL binary with
+/home/builder/husky-uboot-dram-api-v2-20261208T165736Z/source/arch/arm/include/asm/arch-rockchip/boot0.h:20:	 * the RK3368 (TPL needs this, SPL doesn't) or the RK3399 (no
+/home/builder/husky-uboot-dram-api-v2-20261208T165736Z/source/arch/arm/include/asm/arch-rockchip/boot0.h:21:	 * TPL, but extra space needed in the SPL), we simply insert
+/home/builder/husky-uboot-dram-api-v2-20261208T165736Z/source/arch/arm/include/asm/arch-rockchip/boot0.h:57:#if !defined(CONFIG_TPL_BUILD) && defined(CONFIG_XPL_BUILD) && \
+/home/builder/husky-uboot-dram-api-v2-20261208T165736Z/source/arch/arm/include/asm/arch-rockchip/boot0.h:58:	(CONFIG_ROCKCHIP_SPL_RESERVE_IRAM > 0)
+/home/builder/husky-uboot-dram-api-v2-20261208T165736Z/source/arch/arm/include/asm/arch-rockchip/boot0.h:59:	.space CONFIG_ROCKCHIP_SPL_RESERVE_IRAM	/* space for the ATF data */
+/home/builder/husky-uboot-dram-api-v2-20261208T165736Z/source/arch/arm/include/asm/arch-rockchip/cru_rk3588.h:19:#define SPLL_HZ		(702 * MHz)
+/home/builder/husky-uboot-dram-api-v2-20261208T165736Z/source/arch/arm/include/asm/arch-rockchip/cru_rk3588.h:32:	SPLL,
+/home/builder/husky-uboot-dram-api-v2-20261208T165736Z/source/arch/arm/include/asm/arch-rockchip/cru_rk3588.h:156:#define RK3588_SBUSCRU_SPLL_CON(x)	((x) * 0x4 + 0x220)
+/home/builder/husky-uboot-dram-api-v2-20261208T165736Z/source/arch/arm/include/asm/arch-rockchip/cru_rk3588.h:279:	DCLK_DECOM_SEL_SPLL,
+/home/builder/husky-uboot-dram-api-v2-20261208T165736Z/source/arch/arm/include/asm/arch-rockchip/cru_rk3588.h:354:	ACLK_VOP_ROOT_SEL_SPLL,
+/home/builder/husky-uboot-dram-api-v2-20261208T165736Z/source/arch/arm/include/asm/arch-rockchip/cru_rk3588.h:471:	SCMI_CCLK_SD_SEL_SPLL,
+/home/builder/husky-uboot-dram-api-v2-20261208T165736Z/source/arch/arm/include/asm/arch-rockchip/cru_rv1126.h:14:#if defined(CONFIG_XPL_BUILD) && defined(CONFIG_SPL_KERNEL_BOOT)
+/home/builder/husky-uboot-dram-api-v2-20261208T165736Z/source/arch/arm/include/asm/arch-rockchip/cru_rv1126.h:23:#if defined(CONFIG_XPL_BUILD) && defined(CONFIG_SPL_KERNEL_BOOT)
+/home/builder/husky-uboot-dram-api-v2-20261208T165736Z/source/arch/arm/include/asm/arch-rockchip/cru_rv1126.h:35:#if defined(CONFIG_XPL_BUILD) && defined(CONFIG_SPL_KERNEL_BOOT)
+/home/builder/husky-uboot-dram-api-v2-20261208T165736Z/source/arch/arm/include/asm/arch-rockchip/cru_rv1126.h:327:#if defined(CONFIG_XPL_BUILD) && defined(CONFIG_SPL_KERNEL_BOOT)
+/home/builder/husky-uboot-dram-api-v2-20261208T165736Z/source/arch/arm/include/asm/arch-rockchip/cru_rv1126.h:400:#if defined(CONFIG_XPL_BUILD) && defined(CONFIG_SPL_KERNEL_BOOT)
+/home/builder/husky-uboot-dram-api-v2-20261208T165736Z/source/arch/arm/include/asm/arch-rockchip/cru_rk3308.h:34:	VPLL0,
+/home/builder/husky-uboot-dram-api-v2-20261208T165736Z/source/arch/arm/include/asm/arch-rockchip/cru_rk3308.h:35:	VPLL1,
+/home/builder/husky-uboot-dram-api-v2-20261208T165736Z/source/arch/arm/include/asm/arch-rockchip/cru_rk3308.h:128:	VPLL1_MODE_SHIFT		= 6,
+/home/builder/husky-uboot-dram-api-v2-20261208T165736Z/source/arch/arm/include/asm/arch-rockchip/cru_rk3308.h:129:	VPLL1_MODE_MASK		= 3 << VPLL1_MODE_SHIFT,
+/home/builder/husky-uboot-dram-api-v2-20261208T165736Z/source/arch/arm/include/asm/arch-rockchip/cru_rk3308.h:130:	VPLL0_MODE_SHIFT		= 4,
+/home/builder/husky-uboot-dram-api-v2-20261208T165736Z/source/arch/arm/include/asm/arch-rockchip/cru_rk3308.h:131:	VPLL0_MODE_MASK		= 3 << VPLL0_MODE_SHIFT,
+/home/builder/husky-uboot-dram-api-v2-20261208T165736Z/source/arch/arm/include/asm/arch-rockchip/cru_rk3308.h:145:	CORE_CLK_PLL_SEL_VPLL0,
+/home/builder/husky-uboot-dram-api-v2-20261208T165736Z/source/arch/arm/include/asm/arch-rockchip/cru_rk3308.h:146:	CORE_CLK_PLL_SEL_VPLL1,
+/home/builder/husky-uboot-dram-api-v2-20261208T165736Z/source/arch/arm/include/asm/arch-rockchip/cru_rk3308.h:168:	BUS_PLL_SEL_VPLL0,
+/home/builder/husky-uboot-dram-api-v2-20261208T165736Z/source/arch/arm/include/asm/arch-rockchip/cru_rk3308.h:169:	BUS_PLL_SEL_VPLL1,
+/home/builder/husky-uboot-dram-api-v2-20261208T165736Z/source/arch/arm/include/asm/arch-rockchip/cru_rk3308.h:183:	CRYPTO_PLL_SEL_VPLL0,
+/home/builder/husky-uboot-dram-api-v2-20261208T165736Z/source/arch/arm/include/asm/arch-rockchip/cru_rk3308.h:184:	CRYPTO_PLL_SEL_VPLL1	= 0,
+/home/builder/husky-uboot-dram-api-v2-20261208T165736Z/source/arch/arm/include/asm/arch-rockchip/cru_rk3308.h:201:	DCLK_VOP_PLL_SEL_VPLL0,
+/home/builder/husky-uboot-dram-api-v2-20261208T165736Z/source/arch/arm/include/asm/arch-rockchip/cru_rk3308.h:202:	DCLK_VOP_PLL_SEL_VPLL1,
+/home/builder/husky-uboot-dram-api-v2-20261208T165736Z/source/arch/arm/include/asm/arch-rockchip/cru_rk3308.h:214:	CLK_UART_PLL_SEL_VPLL0,
+/home/builder/husky-uboot-dram-api-v2-20261208T165736Z/source/arch/arm/include/asm/arch-rockchip/cru_rk3308.h:215:	CLK_UART_PLL_SEL_VPLL1,
+/home/builder/husky-uboot-dram-api-v2-20261208T165736Z/source/arch/arm/include/asm/arch-rockchip/cru_rk3308.h:228:	CLK_I2C_PLL_SEL_VPLL0,
+/home/builder/husky-uboot-dram-api-v2-20261208T165736Z/source/arch/arm/include/asm/arch-rockchip/cru_rk3308.h:237:	CLK_PWM_PLL_SEL_VPLL0,
+
+===== GENERATED IMAGE ARTIFACTS =====
+
+===== SOURCE IDENTITY: /home/builder/husky-uboot-build-20261208T160633Z/source =====
+fatal: ambiguous argument 'HEAD': unknown revision or path not in the working tree.
+Use '--' to separate paths from revisions, like this:
+'git <command> [<revision>...] -- [<file>...]'
+HEAD
+?? "../../!h\264\034\273\274\340\321*d"
+?? ../../(
+?? ../../-not
+?? ../../-o
+?? ../../-print
+?? ../../.bash_history
+?? ../../.bash_logout
+?? ../../.bashrc
+?? ../../.cache/
+?? ../../.cargo/
+?? ../../.config/
+?? ../../.gitconfig
+?? ../../.gradle/
+?? ../../.grapheneos-husky-gki61176-historical-source-v6-20260923-101827/
+?? ../../.grapheneos-husky-gki61176-historical-source-v7-20260923-102552/
+?? ../../.grapheneos-husky-gki61176-historical-source-v8-20260923-102706/
+?? ../../.grapheneos-husky-gki61176-history-v4-20260923-101342/
+?? ../../.grapheneos-husky-gki61176-history-v5-20260923-101456/
+?? ../../.landscape/
+?? ../../.lesshst
+?? ../../.local/
+?? ../../.motd_shown
+?? ../../.omamobile-docker-wrapper.vEV5K8/
+?? ../../.profile
+?? ../../.python_history
+?? ../../.repo_.gitconfig.json
+?? ../../.repoconfig/
+?? ../../.ssh/
+?? ../../.swp
+?? ../../.viminfo
+?? ../../.wget-hsts
+?? "../../8R\200\004"
+?? "../../8\377\304\325\003\301W\374\031w\277\3137\242\341\300j\352\232"
+?? ../../BASH
+?? ../../Find-NetRoute
+?? ../../Format-List
+?? ../../Format-Table
+?? ../../Get-NetConnectionProfile
+?? ../../Get-Service
+?? ../../Get-WinEvent
+?? "../../I\377\374"
+?? ../../Level
+?? ../../LogName
+?? "../../Q\203\244b\352\034~$\203w#vu\372]h\2548\017\363"
+?? "../../R7\232\262T\355\322x\352j\227J\340\370Z\202$\027\001\315\322"
+?? ../../Section
+?? ../../Select-Object
+?? ../../SensorHubV2.patch
+?? ../../Sort-Object
+?? "../../V#o3=*\346\231"
+?? ../../Write-Host
+?? ../../__pycache__/
+?? ../../a0
+?? ../../acquire-grapheneos-a17-husky-source-v1-live.txt
+?? ../../acquire-grapheneos-a17-husky-source-v1.sh
+?? ../../add-earlgrey-plan-evidence.sh
+?? ../../add-husky-dtb-plan-evidence.sh
+?? ../../add-husky-uwb-research.sh
+?? ../../add-zuma-bazel-real-values-plan.sh
+?? ../../advance-earlgrey-work-planning.sh
+?? ../../android-source-root-locator-v1-20260923-103705.txt
+?? ../../android/
+?? ../../android14-aoc-acpm-metadata-20261201-154833/
+?? ../../android14-aoc-daemon-insmod-20261201-155017/
+?? ../../android14-aoc-init-trace-20261201-154933/
+?? ../../android14-aoc-loader-20261201-155138/
+?? ../../android14-aoc-loader-layout-20261201-155413/
+?? ../../android14-aoc-loader-tight-20261201-155319/
+?? ../../android14-module-forensics-20261201-152405/
+?? ../../android17-grapheneos-husky/
+?? ../../android_kernel_google_tensynos-16.0.0/
+?? ../../aoc-acpm-transport-20261201-154733/
+?? ../../aoc-acpm-transport-20261205-040004/
+?? ../../aoc-acpm-transport-evidence-20261205T040140.txt
+?? ../../aoc-firmware-request-inspect-20261201-160339/
+?? ../../aoc-firmware-request-path-20261201-155450/
+?? ../../aoc-firmware-request-trace-20261201-155752/
+?? ../../aoc-firmware-trigger-20261201-160120/
+?? ../../aosp-husky/
+?? ../../apply-pr1107-nfc-candidate-v2.sh
+
+===== CONFIGURATION FILES =====
+--- /home/builder/husky-uboot-build-20261208T160633Z/source/configs/husky_defconfig
+10:CONFIG_NR_DRAM_BANKS=2
+11:CONFIG_TEXT_BASE=0x80200000
+12:CONFIG_SYS_LOAD_ADDR=0x80080000
+18:CONFIG_OF_BOARD_SETUP=y
+--- /home/builder/husky-uboot-build-20261208T160633Z/source/include/configs/husky.h
+--- /home/builder/husky-uboot-build-20261208T160633Z/source/board/google/husky/Kconfig
+--- /home/builder/husky-uboot-build-20261208T160633Z/source/board/google/husky/Makefile
+
+===== STARTUP AND LINKER DEFINITIONS =====
+/home/builder/husky-uboot-build-20261208T160633Z/source/arch/arm/include/asm/arch-mxs/sys_proto.h:88:#define MXS_SPL_DATA ((struct mxs_spl_data *)(CONFIG_TEXT_BASE - 0x200))
+/home/builder/husky-uboot-build-20261208T160633Z/source/arch/arm/include/asm/arch-mx6/mx6_plugin.S:22:plugin_start:
+/home/builder/husky-uboot-build-20261208T160633Z/source/arch/arm/include/asm/arch-rk3066/boot0.h:81:_start:
+/home/builder/husky-uboot-build-20261208T160633Z/source/arch/arm/include/asm/arch-mx7ulp/mx7ulp_plugin.S:12:plugin_start:
+/home/builder/husky-uboot-build-20261208T160633Z/source/arch/arm/include/asm/arch-aspeed/boot0.h:9:_start:
+/home/builder/husky-uboot-build-20261208T160633Z/source/arch/arm/include/asm/arch-mx7/mx7_plugin.S:12:plugin_start:
+/home/builder/husky-uboot-build-20261208T160633Z/source/arch/arm/include/asm/arch-rockchip/boot0.h:53:_start:
+/home/builder/husky-uboot-build-20261208T160633Z/source/arch/arm/include/asm/arch-sunxi/boot0.h:66:	.word   CONFIG_TEXT_BASE
+/home/builder/husky-uboot-build-20261208T160633Z/source/arch/arm/include/asm/arch-bcm281xx/boot0.h:7:_start:
+/home/builder/husky-uboot-build-20261208T160633Z/source/arch/arm/mach-socfpga/spl_a10.c:44:#define BOOTROM_SHARED_MEM_ADDR		(CFG_SYS_INIT_RAM_ADDR + \
+/home/builder/husky-uboot-build-20261208T160633Z/source/arch/arm/mach-socfpga/include/mach/boot0.h:9:_start:
+/home/builder/husky-uboot-build-20261208T160633Z/source/arch/arm/mach-socfpga/misc.c:333:		set_section_dcache(CFG_SYS_INIT_RAM_ADDR >> MMU_SECTION_SHIFT,
+/home/builder/husky-uboot-build-20261208T160633Z/source/arch/arm/mach-k3/r5/sysfw-loader.c:92:		return (struct legacy_img_hdr *)(CONFIG_TEXT_BASE + offset);
+/home/builder/husky-uboot-build-20261208T160633Z/source/arch/arm/lib/crt0_64.S:44: * 4a.For U-Boot proper (not SPL), call relocate_code(). This function
+/home/builder/husky-uboot-build-20261208T160633Z/source/arch/arm/lib/crt0_64.S:75:#if CONFIG_POSITION_INDEPENDENT
+/home/builder/husky-uboot-build-20261208T160633Z/source/arch/arm/lib/crt0_64.S:83:	ldr	x0, =(SYS_INIT_SP_ADDR)
+/home/builder/husky-uboot-build-20261208T160633Z/source/arch/arm/lib/crt0_64.S:103: * relocate_code(addr_moni). Trick here is that we'll return
+/home/builder/husky-uboot-build-20261208T160633Z/source/arch/arm/lib/crt0_64.S:115:#if CONFIG_POSITION_INDEPENDENT
+/home/builder/husky-uboot-build-20261208T160633Z/source/arch/arm/lib/crt0_64.S:132:	b	relocate_code
+/home/builder/husky-uboot-build-20261208T160633Z/source/arch/arm/lib/crt0_aarch64_efi.S:148:_start:
+/home/builder/husky-uboot-build-20261208T160633Z/source/arch/arm/lib/relocate.S:68: * void relocate_code(addr_moni)
+/home/builder/husky-uboot-build-20261208T160633Z/source/arch/arm/lib/relocate.S:76: * respect to relocate_code, and at run time, add relocate_code back to them.
+/home/builder/husky-uboot-build-20261208T160633Z/source/arch/arm/lib/relocate.S:79:ENTRY(relocate_code)
+/home/builder/husky-uboot-build-20261208T160633Z/source/arch/arm/lib/relocate.S:138:ENDPROC(relocate_code)
+/home/builder/husky-uboot-build-20261208T160633Z/source/arch/arm/lib/relocate.S:141:	.word	__image_copy_start - relocate_code
+/home/builder/husky-uboot-build-20261208T160633Z/source/arch/arm/lib/relocate.S:143:	.word	__image_copy_end - relocate_code
+/home/builder/husky-uboot-build-20261208T160633Z/source/arch/arm/lib/relocate.S:145:	.word	__rel_dyn_start - relocate_code
+/home/builder/husky-uboot-build-20261208T160633Z/source/arch/arm/lib/relocate.S:147:	.word	__rel_dyn_end - relocate_code
+/home/builder/husky-uboot-build-20261208T160633Z/source/arch/arm/lib/relocate.S:150:	.word	__data_start - relocate_code
+/home/builder/husky-uboot-build-20261208T160633Z/source/arch/arm/lib/relocate.S:152:	.word	__data_end - relocate_code
+/home/builder/husky-uboot-build-20261208T160633Z/source/arch/arm/lib/vectors_m.S:39:	.long	SYS_INIT_SP_ADDR		@ 0 - Reset stack pointer
+/home/builder/husky-uboot-build-20261208T160633Z/source/arch/arm/lib/vectors.S:69: *   (1) defines '_start:' as appropriate
+/home/builder/husky-uboot-build-20261208T160633Z/source/arch/arm/lib/vectors.S:85:_start:
+/home/builder/husky-uboot-build-20261208T160633Z/source/arch/arm/lib/relocate_64.S:17: * void relocate_code(addr_moni)
+/home/builder/husky-uboot-build-20261208T160633Z/source/arch/arm/lib/relocate_64.S:22:ENTRY(relocate_code)
+/home/builder/husky-uboot-build-20261208T160633Z/source/arch/arm/lib/relocate_64.S:40:	 * CONFIG_TEXT_BASE, which is stored in _TEXT_BASE, as a non-
+/home/builder/husky-uboot-build-20261208T160633Z/source/arch/arm/lib/relocate_64.S:96:ENDPROC(relocate_code)
+/home/builder/husky-uboot-build-20261208T160633Z/source/arch/arm/lib/crt0.S:40: * 4a.For U-Boot proper (not SPL), call relocate_code(). This function
+/home/builder/husky-uboot-build-20261208T160633Z/source/arch/arm/lib/crt0.S:106:	ldr	r0, =(SYS_INIT_SP_ADDR)
+/home/builder/husky-uboot-build-20261208T160633Z/source/arch/arm/lib/crt0.S:131: * relocate_code(addr_moni). Trick here is that we'll return
+/home/builder/husky-uboot-build-20261208T160633Z/source/arch/arm/lib/crt0.S:141:#if defined(CONFIG_POSITION_INDEPENDENT)
+/home/builder/husky-uboot-build-20261208T160633Z/source/arch/arm/lib/crt0.S:145:	ldr	r1, =CONFIG_TEXT_BASE
+/home/builder/husky-uboot-build-20261208T160633Z/source/arch/arm/lib/crt0.S:161:	bl	relocate_code
+/home/builder/husky-uboot-build-20261208T160633Z/source/arch/arm/lib/crt0.S:163:	b	relocate_code
+/home/builder/husky-uboot-build-20261208T160633Z/source/arch/arm/lib/crt0_arm_efi.S:147:_start:
+/home/builder/husky-uboot-build-20261208T160633Z/source/arch/arm/mach-sunxi/board.c:394:	u32 *buffer = (void *)(uintptr_t)CONFIG_TEXT_BASE;
+/home/builder/husky-uboot-build-20261208T160633Z/source/arch/arm/mach-sunxi/spl_spi_sunxi.c:377:	header = (struct legacy_img_hdr *)CONFIG_TEXT_BASE;
+/home/builder/husky-uboot-build-20261208T160633Z/source/arch/arm/mach-sunxi/rmr_switch.S:77:	ldr	r0, =CONFIG_TEXT_BASE
+/home/builder/husky-uboot-build-20261208T160633Z/source/arch/arm/mach-octeontx/cpu.c:48:	u32 dram_start = CONFIG_TEXT_BASE;
+/home/builder/husky-uboot-build-20261208T160633Z/source/arch/arm/mach-aspeed/ast2600/u-boot-spl.lds:56:	 * These platforms enable CONFIG_POSITION_INDEPENDENT and so need
+/home/builder/husky-uboot-build-20261208T160633Z/source/arch/arm/mach-aspeed/ast2600/spl.c:56:	return (struct legacy_img_hdr *)(CONFIG_SYS_LOAD_ADDR);
+/home/builder/husky-uboot-build-20261208T160633Z/source/arch/arm/cpu/armv7/lowlevel_init.S:32:	ldr	sp, =SYS_INIT_SP_ADDR
+/home/builder/husky-uboot-build-20261208T160633Z/source/arch/arm/cpu/armv7/ls102xa/fdt.c:136:	off = fdt_add_mem_rsv(blob, CONFIG_TEXT_BASE - UBOOT_HEAD_LEN,
+/home/builder/husky-uboot-build-20261208T160633Z/source/arch/arm/cpu/armv7/start.S:43:#ifdef CONFIG_POSITION_INDEPENDENT
+/home/builder/husky-uboot-build-20261208T160633Z/source/arch/arm/cpu/armv7/start.S:293:	ldr	r0, =(SYS_INIT_SP_ADDR)
+/home/builder/husky-uboot-build-20261208T160633Z/source/arch/arm/cpu/armv7/start.S:425:#if CONFIG_POSITION_INDEPENDENT
+/home/builder/husky-uboot-build-20261208T160633Z/source/arch/arm/cpu/arm926ejs/mxs/start.S:47:	ldreq	sp, =SYS_INIT_SP_ADDR
+/home/builder/husky-uboot-build-20261208T160633Z/source/arch/arm/cpu/arm1176/start.S:87:	sub	r2, r2, #(CFG_SYS_UBOOT_BASE - CONFIG_TEXT_BASE)
+/home/builder/husky-uboot-build-20261208T160633Z/source/arch/arm/cpu/armv8/linux-kernel-image-header-vars.h:72:#define TEXT_OFFSET (CONFIG_TEXT_BASE - \
+/home/builder/husky-uboot-build-20261208T160633Z/source/arch/arm/cpu/armv8/acpi_park_v8.S:81:__secondary_pp_code_start:
+/home/builder/husky-uboot-build-20261208T160633Z/source/arch/arm/cpu/armv8/fsl-layerscape/spintable.S:19:secondary_boot_code_start:
+/home/builder/husky-uboot-build-20261208T160633Z/source/arch/arm/cpu/armv8/fsl-layerscape/spintable.S:29:__secondary_boot_code_start:
+/home/builder/husky-uboot-build-20261208T160633Z/source/arch/arm/cpu/armv8/start.S:20:_start:
+/home/builder/husky-uboot-build-20261208T160633Z/source/arch/arm/cpu/armv8/start.S:38:	.quad	CONFIG_TEXT_BASE
+/home/builder/husky-uboot-build-20261208T160633Z/source/arch/arm/cpu/armv8/start.S:61:#if CONFIG_POSITION_INDEPENDENT && !defined(CONFIG_XPL_BUILD)
+/home/builder/husky-uboot-build-20261208T160633Z/source/arch/arm/mach-meson/spl.c:46:	return (void *)CONFIG_TEXT_BASE + 0x4000000;
+/home/builder/husky-uboot-build-20261208T160633Z/source/arch/arm/mach-uniphier/arm32/late_lowlevel_init.S:12:	ldr	sp, = SYS_INIT_SP_ADDR
+/home/builder/husky-uboot-build-20261208T160633Z/source/arch/arm/mach-stm32mp/stm32mp2/cpu.c:81:		if (mem->phys == CONFIG_TEXT_BASE) {
+/home/builder/husky-uboot-build-20261208T160633Z/source/arch/arm/mach-stm32mp/stm32mp2/arm64-mmu.c:12:#if (CONFIG_TEXT_BASE < STM32_DDR_BASE) || \
+/home/builder/husky-uboot-build-20261208T160633Z/source/arch/arm/mach-stm32mp/stm32mp2/arm64-mmu.c:13:	(CONFIG_TEXT_BASE > (STM32_DDR_BASE + STM32_DDR_SIZE))
+/home/builder/husky-uboot-build-20261208T160633Z/source/arch/arm/mach-stm32mp/stm32mp2/arm64-mmu.c:14:#error "invalid CONFIG_TEXT_BASE value"
+/home/builder/husky-uboot-build-20261208T160633Z/source/arch/arm/mach-stm32mp/stm32mp2/arm64-mmu.c:55:		 * the beginning of DDR (before CONFIG_TEXT_BASE) is not
+/home/builder/husky-uboot-build-20261208T160633Z/source/arch/arm/mach-stm32mp/stm32mp2/arm64-mmu.c:59:		.virt = CONFIG_TEXT_BASE,
+/home/builder/husky-uboot-build-20261208T160633Z/source/arch/arm/mach-stm32mp/stm32mp2/arm64-mmu.c:60:		.phys = CONFIG_TEXT_BASE,
+/home/builder/husky-uboot-build-20261208T160633Z/source/arch/arm/mach-stm32mp/stm32mp2/arm64-mmu.c:61:		.size = STM32_DDR_SIZE - (CONFIG_TEXT_BASE - STM32_DDR_BASE),
+/home/builder/husky-uboot-build-20261208T160633Z/source/arch/arm/mach-stm32mp/cmd_stm32prog/cmd_stm32prog.c:66:	addr = CONFIG_SYS_LOAD_ADDR;
+/home/builder/husky-uboot-build-20261208T160633Z/source/arch/arm/mach-stm32mp/cmd_stm32prog/stm32prog_serial.c:466:		destination = CONFIG_SYS_LOAD_ADDR;
+/home/builder/husky-uboot-build-20261208T160633Z/source/arch/arm/mach-stm32mp/cmd_stm32prog/stm32prog.c:1408:			PHASE_FLASHLAYOUT, CONFIG_SYS_LOAD_ADDR);
+/home/builder/husky-uboot-build-20261208T160633Z/source/arch/arm/mach-stm32mp/cmd_stm32prog/stm32prog.c:1722:		if (genimg_get_format((void *)CONFIG_SYS_LOAD_ADDR) == IMAGE_FORMAT_LEGACY) {
+/home/builder/husky-uboot-build-20261208T160633Z/source/arch/arm/mach-stm32mp/cmd_stm32prog/stm32prog.c:1723:			data->script = CONFIG_SYS_LOAD_ADDR;
+/home/builder/husky-uboot-build-20261208T160633Z/source/arch/arm/mach-stm32mp/cmd_stm32prog/stm32prog.c:1730:		if (parse_flash_layout(data, CONFIG_SYS_LOAD_ADDR, offset))
+/home/builder/husky-uboot-build-20261208T160633Z/source/arch/arm/mach-stm32mp/cmd_stm32prog/stm32prog_usb.c:93:		destination = CONFIG_SYS_LOAD_ADDR;
+/home/builder/husky-uboot-build-20261208T160633Z/source/arch/arm/mach-imx/imx8/cpu.c:542:			    (start <= CONFIG_TEXT_BASE &&
+/home/builder/husky-uboot-build-20261208T160633Z/source/arch/arm/mach-imx/imx8/cpu.c:543:			    end >= CONFIG_TEXT_BASE)) {
+/home/builder/husky-uboot-build-20261208T160633Z/source/arch/arm/mach-imx/imx9/scmi/soc.c:656:	 * memory to cover u-boot, early malloc and stack (CFG_SYS_INIT_RAM_ADDR).
+/home/builder/husky-uboot-build-20261208T160633Z/source/arch/arm/mach-imx/imx9/misc.c:52:	info = (struct ele_get_info_data *)(CONFIG_TEXT_BASE + SZ_2M -
+/home/builder/husky-uboot-build-20261208T160633Z/source/arch/arm/mach-imx/spl.c:350:	return (void *)(CONFIG_TEXT_BASE + CONFIG_SYS_BOOTM_LEN);
+/home/builder/husky-uboot-build-20261208T160633Z/source/arch/arm/mach-nexell/include/mach/boot0.h:8: * 0x400 must be added to CONFIG_TEXT_BASE to have the actual load and
+/home/builder/husky-uboot-build-20261208T160633Z/source/arch/arm/mach-nexell/include/mach/boot0.h:26:	.word	CONFIG_TEXT_BASE + 0x400	/* 0x58: load address */
+/home/builder/husky-uboot-build-20261208T160633Z/source/arch/arm/mach-nexell/include/mach/boot0.h:28:	.word	CONFIG_TEXT_BASE + 0x400	/* 0x60: start address */
+/home/builder/husky-uboot-build-20261208T160633Z/source/arch/arm/mach-nexell/include/mach/boot0.h:37:_start:
+/home/builder/husky-uboot-build-20261208T160633Z/source/arch/arm/mach-at91/arm926ejs/lowlevel_init.S:35:	sub	r5, r5, r0	/* r0 = CONFIG_TEXT_BASE-1 */
+/home/builder/husky-uboot-build-20261208T160633Z/source/arch/arm/mach-at91/arm920t/lowlevel_init.S:25:	.word	CONFIG_TEXT_BASE-PHYS_FLASH_1
+/home/builder/husky-uboot-build-20261208T160633Z/source/arch/arm/mach-at91/arm920t/lowlevel_init.S:27:	.word	CONFIG_TEXT_BASE
+/home/builder/husky-uboot-build-20261208T160633Z/source/arch/arm/mach-octeontx2/cpu.c:53:	u32 dram_start = CONFIG_TEXT_BASE;
+/home/builder/husky-uboot-build-20261208T160633Z/source/arch/arm/mach-renesas/include/mach/boot0.h:10:_start:
+/home/builder/husky-uboot-build-20261208T160633Z/source/arch/arm/mach-renesas/lowlevel_init_ca15.S:79:	ldr	r3, =(SYS_INIT_SP_ADDR)
+/home/builder/husky-uboot-build-20261208T160633Z/source/arch/arm/mach-exynos/spl_boot.c:253:		exynos_spi_copy(param->uboot_size, CONFIG_TEXT_BASE);
+/home/builder/husky-uboot-build-20261208T160633Z/source/arch/arm/mach-exynos/spl_boot.c:269:		copy_bl2_from_emmc(BL2_SIZE_BLOC_COUNT, CONFIG_TEXT_BASE);
+/home/builder/husky-uboot-build-20261208T160633Z/source/arch/arm/mach-exynos/spl_boot.c:281:		usb_copy(0, (u32 *)CONFIG_TEXT_BASE);
+/home/builder/husky-uboot-build-20261208T160633Z/source/arch/arm/mach-exynos/spl_boot.c:290:		copy_bl2(offset, size, CONFIG_TEXT_BASE);
+/home/builder/husky-uboot-build-20261208T160633Z/source/arch/arm/mach-exynos/spl_boot.c:331:	uboot = (void *)CONFIG_TEXT_BASE;
+/home/builder/husky-uboot-build-20261208T160633Z/source/include/spl_load.h:43:			buf = map_sysmem(CONFIG_SYS_LOAD_ADDR, size);
+/home/builder/husky-uboot-build-20261208T160633Z/source/include/init.h:378:void relocate_code(ulong addr_moni);
+/home/builder/husky-uboot-build-20261208T160633Z/source/include/init.h:380:void relocate_code(ulong start_addr_sp, struct global_data *new_gd,
+/home/builder/husky-uboot-build-20261208T160633Z/source/include/configs/imx8mp_evk.h:22:#define CFG_SYS_INIT_RAM_ADDR	0x40000000
+/home/builder/husky-uboot-build-20261208T160633Z/source/include/configs/imx8mp_evk.h:23:#define CFG_SYS_INIT_RAM_SIZE	0x80000
+/home/builder/husky-uboot-build-20261208T160633Z/source/include/configs/eb_cpu5282.h:57:#define CFG_SYS_INIT_RAM_ADDR	0x20000000
+/home/builder/husky-uboot-build-20261208T160633Z/source/include/configs/eb_cpu5282.h:58:#define CFG_SYS_INIT_RAM_SIZE	0x10000
+/home/builder/husky-uboot-build-20261208T160633Z/source/include/configs/eb_cpu5282.h:94:#define ICACHE_STATUS			(CFG_SYS_INIT_RAM_ADDR + \
+/home/builder/husky-uboot-build-20261208T160633Z/source/include/configs/eb_cpu5282.h:95:					 CFG_SYS_INIT_RAM_SIZE - 8)
+/home/builder/husky-uboot-build-20261208T160633Z/source/include/configs/eb_cpu5282.h:96:#define DCACHE_STATUS			(CFG_SYS_INIT_RAM_ADDR + \
+/home/builder/husky-uboot-build-20261208T160633Z/source/include/configs/eb_cpu5282.h:97:					 CFG_SYS_INIT_RAM_SIZE - 4)
+/home/builder/husky-uboot-build-20261208T160633Z/source/include/configs/librem5-devkit.h:25:#define CFG_SYS_INIT_RAM_ADDR		0x40000000
+/home/builder/husky-uboot-build-20261208T160633Z/source/include/configs/librem5-devkit.h:26:#define CFG_SYS_INIT_RAM_SIZE		0x80000
+/home/builder/husky-uboot-build-20261208T160633Z/source/include/configs/imx8mq_reform2.h:38:	"scriptaddr=" __stringify(CONFIG_SYS_LOAD_ADDR) "\0" \
+/home/builder/husky-uboot-build-20261208T160633Z/source/include/configs/imx8mq_reform2.h:39:	"kernel_addr_r=" __stringify(CONFIG_SYS_LOAD_ADDR) "\0" \
+/home/builder/husky-uboot-build-20261208T160633Z/source/include/configs/imx8mq_reform2.h:54:#define CFG_SYS_INIT_RAM_ADDR		0x40000000
+/home/builder/husky-uboot-build-20261208T160633Z/source/include/configs/imx8mq_reform2.h:55:#define CFG_SYS_INIT_RAM_SIZE		0x80000
+/home/builder/husky-uboot-build-20261208T160633Z/source/include/configs/nitrogen6x.h:66:	"kernel_addr_r=" __stringify(CONFIG_SYS_LOAD_ADDR) "\0"  \
+/home/builder/husky-uboot-build-20261208T160633Z/source/include/configs/nitrogen6x.h:67:	"pxefile_addr_r=" __stringify(CONFIG_SYS_LOAD_ADDR) "\0" \
+/home/builder/husky-uboot-build-20261208T160633Z/source/include/configs/nitrogen6x.h:68:	"scriptaddr=" __stringify(CONFIG_SYS_LOAD_ADDR) "\0" \
+/home/builder/husky-uboot-build-20261208T160633Z/source/include/configs/nitrogen6x.h:81:#define CFG_SYS_INIT_RAM_ADDR       IRAM_BASE_ADDR
+/home/builder/husky-uboot-build-20261208T160633Z/source/include/configs/nitrogen6x.h:82:#define CFG_SYS_INIT_RAM_SIZE       IRAM_SIZE
+/home/builder/husky-uboot-build-20261208T160633Z/source/include/configs/zynq_cse.h:17:#undef CFG_SYS_INIT_RAM_ADDR
+/home/builder/husky-uboot-build-20261208T160633Z/source/include/configs/zynq_cse.h:18:#undef CFG_SYS_INIT_RAM_SIZE
+/home/builder/husky-uboot-build-20261208T160633Z/source/include/configs/zynq_cse.h:19:#define CFG_SYS_INIT_RAM_ADDR	0xFFFDE000
+/home/builder/husky-uboot-build-20261208T160633Z/source/include/configs/zynq_cse.h:20:#define CFG_SYS_INIT_RAM_SIZE	0x1000
+/home/builder/husky-uboot-build-20261208T160633Z/source/include/configs/bk4r1.h:200:#define CFG_SYS_INIT_RAM_ADDR	IRAM_BASE_ADDR
+/home/builder/husky-uboot-build-20261208T160633Z/source/include/configs/bk4r1.h:201:#define CFG_SYS_INIT_RAM_SIZE	IRAM_SIZE
+/home/builder/husky-uboot-build-20261208T160633Z/source/include/configs/ls1046aqds.h:35: * CONFIG_TEXT_BASE is linked to 0x60000000 for booting
+/home/builder/husky-uboot-build-20261208T160633Z/source/include/configs/msc_sm2s_imx8mp.h:34:	"scriptaddr=" __stringify(CONFIG_SYS_LOAD_ADDR) "\0" \
+/home/builder/husky-uboot-build-20261208T160633Z/source/include/configs/msc_sm2s_imx8mp.h:35:	"kernel_addr_r=" __stringify(CONFIG_SYS_LOAD_ADDR) "\0" \
+/home/builder/husky-uboot-build-20261208T160633Z/source/include/configs/msc_sm2s_imx8mp.h:48:#define CFG_SYS_INIT_RAM_ADDR	0x40000000
+/home/builder/husky-uboot-build-20261208T160633Z/source/include/configs/msc_sm2s_imx8mp.h:49:#define CFG_SYS_INIT_RAM_SIZE	0x80000
+/home/builder/husky-uboot-build-20261208T160633Z/source/include/configs/qemu-m68k.h:16:#define CFG_SYS_INIT_SP_ADDR     (CFG_SYS_SDRAM_BASE + 0x400000)
+/home/builder/husky-uboot-build-20261208T160633Z/source/include/configs/mcr3000.h:15:#define CFG_SYS_INIT_RAM_ADDR	(CONFIG_SYS_IMMR + 0x2800)
+/home/builder/husky-uboot-build-20261208T160633Z/source/include/configs/mcr3000.h:16:#define	CFG_SYS_INIT_RAM_SIZE	(0x2e00 - 0x2800)
+/home/builder/husky-uboot-build-20261208T160633Z/source/include/configs/mcr3000.h:23:#define CFG_SYS_FLASH_BASE		CONFIG_TEXT_BASE
+/home/builder/husky-uboot-build-20261208T160633Z/source/include/configs/brzynq.h:18:#define CFG_SYS_INIT_RAM_ADDR	0xFFFF0000
+/home/builder/husky-uboot-build-20261208T160633Z/source/include/configs/brzynq.h:19:#define CFG_SYS_INIT_RAM_SIZE	0x2000
+/home/builder/husky-uboot-build-20261208T160633Z/source/include/configs/toradex-smarc-imx95.h:17:#define CFG_SYS_INIT_RAM_ADDR	PHYS_SDRAM
+/home/builder/husky-uboot-build-20261208T160633Z/source/include/configs/toradex-smarc-imx95.h:18:#define CFG_SYS_INIT_RAM_SIZE	SZ_2M
+/home/builder/husky-uboot-build-20261208T160633Z/source/include/configs/blanche.h:17:		(SYS_INIT_SP_ADDR + STACK_AREA_SIZE - 4)
+/home/builder/husky-uboot-build-20261208T160633Z/source/include/configs/cobra5272.h:113:#define CFG_SYS_INIT_RAM_ADDR	0x20000000
+/home/builder/husky-uboot-build-20261208T160633Z/source/include/configs/cobra5272.h:114:#define CFG_SYS_INIT_RAM_SIZE	0x1000	/* Size of used area in internal SRAM	*/
+/home/builder/husky-uboot-build-20261208T160633Z/source/include/configs/cobra5272.h:148:#define ICACHE_STATUS			(CFG_SYS_INIT_RAM_ADDR + \
+/home/builder/husky-uboot-build-20261208T160633Z/source/include/configs/cobra5272.h:149:					 CFG_SYS_INIT_RAM_SIZE - 8)
+/home/builder/husky-uboot-build-20261208T160633Z/source/include/configs/cobra5272.h:150:#define DCACHE_STATUS			(CFG_SYS_INIT_RAM_ADDR + \
+/home/builder/husky-uboot-build-20261208T160633Z/source/include/configs/cobra5272.h:151:					 CFG_SYS_INIT_RAM_SIZE - 4)
+/home/builder/husky-uboot-build-20261208T160633Z/source/include/configs/aristainetos2.h:407:#define CFG_SYS_INIT_RAM_ADDR	IRAM_BASE_ADDR
+/home/builder/husky-uboot-build-20261208T160633Z/source/include/configs/aristainetos2.h:408:#define CFG_SYS_INIT_RAM_SIZE	IRAM_SIZE
+/home/builder/husky-uboot-build-20261208T160633Z/source/include/configs/vexpress_common.h:138:#define CFG_SYS_INIT_RAM_SIZE		0x1000
+/home/builder/husky-uboot-build-20261208T160633Z/source/include/configs/ti_armv7_common.h:127:#define CFG_SYS_NAND_U_BOOT_START	CONFIG_TEXT_BASE
+/home/builder/husky-uboot-build-20261208T160633Z/source/include/configs/evb_ast2500.h:14:#define CFG_SYS_UBOOT_BASE		CONFIG_TEXT_BASE
+/home/builder/husky-uboot-build-20261208T160633Z/source/include/configs/imx8mp_venice.h:26:#define CFG_SYS_INIT_RAM_ADDR        0x40000000
+/home/builder/husky-uboot-build-20261208T160633Z/source/include/configs/imx8mp_venice.h:27:#define CFG_SYS_INIT_RAM_SIZE        SZ_2M
+/home/builder/husky-uboot-build-20261208T160633Z/source/include/configs/MPC837XERDB.h:121:#define CFG_SYS_INIT_RAM_ADDR	0xE6000000 /* Initial RAM address */
+/home/builder/husky-uboot-build-20261208T160633Z/source/include/configs/MPC837XERDB.h:122:#define CFG_SYS_INIT_RAM_SIZE	0x1000 /* Size of used area in RAM */
+/home/builder/husky-uboot-build-20261208T160633Z/source/include/configs/MPC837XERDB.h:196:		"protect off " __stringify(CONFIG_TEXT_BASE)	\
+/home/builder/husky-uboot-build-20261208T160633Z/source/include/configs/MPC837XERDB.h:198:		"erase " __stringify(CONFIG_TEXT_BASE)		\
+/home/builder/husky-uboot-build-20261208T160633Z/source/include/configs/MPC837XERDB.h:200:		"cp.b $loadaddr " __stringify(CONFIG_TEXT_BASE)	\
+/home/builder/husky-uboot-build-20261208T160633Z/source/include/configs/MPC837XERDB.h:202:		"protect on " __stringify(CONFIG_TEXT_BASE)		\
+/home/builder/husky-uboot-build-20261208T160633Z/source/include/configs/MPC837XERDB.h:204:		"cmp.b $loadaddr " __stringify(CONFIG_TEXT_BASE)	\
+/home/builder/husky-uboot-build-20261208T160633Z/source/include/configs/P1010RDB.h:285:#define CFG_SYS_INIT_RAM_ADDR	0xffd00000 /* stack in RAM */
+/home/builder/husky-uboot-build-20261208T160633Z/source/include/configs/P1010RDB.h:286:#define CFG_SYS_INIT_RAM_SIZE	0x00004000 /* End of used area in RAM */
+/home/builder/husky-uboot-build-20261208T160633Z/source/include/configs/P1010RDB.h:288:#define CFG_SYS_INIT_SP_OFFSET	(CFG_SYS_INIT_RAM_SIZE - GENERATED_GBL_DATA_SIZE)
+/home/builder/husky-uboot-build-20261208T160633Z/source/include/configs/M5249EVB.h:43:#define CFG_SYS_INIT_RAM_ADDR	0x20000000
+/home/builder/husky-uboot-build-20261208T160633Z/source/include/configs/M5249EVB.h:44:#define CFG_SYS_INIT_RAM_SIZE	0x1000	/* Size of used area in internal SRAM	*/
+/home/builder/husky-uboot-build-20261208T160633Z/source/include/configs/M5249EVB.h:83:#define ICACHE_STATUS			(CFG_SYS_INIT_RAM_ADDR + \
+/home/builder/husky-uboot-build-20261208T160633Z/source/include/configs/M5249EVB.h:84:					 CFG_SYS_INIT_RAM_SIZE - 8)
+/home/builder/husky-uboot-build-20261208T160633Z/source/include/configs/M5249EVB.h:85:#define DCACHE_STATUS			(CFG_SYS_INIT_RAM_ADDR + \
+/home/builder/husky-uboot-build-20261208T160633Z/source/include/configs/M5249EVB.h:86:					 CFG_SYS_INIT_RAM_SIZE - 4)
+/home/builder/husky-uboot-build-20261208T160633Z/source/include/configs/imx8mn_evk.h:18:#define CFG_SYS_INIT_RAM_ADDR        0x40000000
+/home/builder/husky-uboot-build-20261208T160633Z/source/include/configs/imx8mn_evk.h:19:#define CFG_SYS_INIT_RAM_SIZE        0x200000
+/home/builder/husky-uboot-build-20261208T160633Z/source/include/configs/T208xQDS.h:52:#define CFG_SYS_SRIO_PCIE_BOOT_SLAVE_ADDR (CONFIG_TEXT_BASE & 0xfff00000)
+/home/builder/husky-uboot-build-20261208T160633Z/source/include/configs/T208xQDS.h:240:#define CFG_SYS_INIT_RAM_ADDR	0xfdd00000 /* Initial L1 address */
+/home/builder/husky-uboot-build-20261208T160633Z/source/include/configs/T208xQDS.h:241:#define CFG_SYS_INIT_RAM_ADDR_PHYS_HIGH	0xf
+/home/builder/husky-uboot-build-20261208T160633Z/source/include/configs/T208xQDS.h:242:#define CFG_SYS_INIT_RAM_ADDR_PHYS_LOW	0xfe03c000
+/home/builder/husky-uboot-build-20261208T160633Z/source/include/configs/T208xQDS.h:244:#define CFG_SYS_INIT_RAM_ADDR_PHYS \
+/home/builder/husky-uboot-build-20261208T160633Z/source/include/configs/T208xQDS.h:245:			((CFG_SYS_INIT_RAM_ADDR_PHYS_HIGH * 1ull << 32) | \
+/home/builder/husky-uboot-build-20261208T160633Z/source/include/configs/T208xQDS.h:246:			CFG_SYS_INIT_RAM_ADDR_PHYS_LOW)
+/home/builder/husky-uboot-build-20261208T160633Z/source/include/configs/T208xQDS.h:247:#define CFG_SYS_INIT_RAM_SIZE	0x00004000
+/home/builder/husky-uboot-build-20261208T160633Z/source/include/configs/T208xQDS.h:248:#define CFG_SYS_INIT_SP_OFFSET	(CFG_SYS_INIT_RAM_SIZE - GENERATED_GBL_DATA_SIZE)
+/home/builder/husky-uboot-build-20261208T160633Z/source/include/configs/T208xQDS.h:422:	"ubootaddr=" __stringify(CONFIG_TEXT_BASE) "\0"	\
+/home/builder/husky-uboot-build-20261208T160633Z/source/include/configs/evb_ast2600.h:11:#define CFG_SYS_UBOOT_BASE		CONFIG_TEXT_BASE
+/home/builder/husky-uboot-build-20261208T160633Z/source/include/configs/evb_ast2600.h:18:	"loadaddr=" STR(CONFIG_SYS_LOAD_ADDR) "\0" \
+/home/builder/husky-uboot-build-20261208T160633Z/source/include/configs/pico-imx8mq.h:64:#define CFG_SYS_INIT_RAM_ADDR	0x40000000
+/home/builder/husky-uboot-build-20261208T160633Z/source/include/configs/pico-imx8mq.h:65:#define CFG_SYS_INIT_RAM_SIZE	0x80000
+/home/builder/husky-uboot-build-20261208T160633Z/source/include/configs/pcl063.h:38:#define CFG_SYS_INIT_RAM_ADDR	IRAM_BASE_ADDR
+/home/builder/husky-uboot-build-20261208T160633Z/source/include/configs/pcl063.h:39:#define CFG_SYS_INIT_RAM_SIZE	IRAM_SIZE
+/home/builder/husky-uboot-build-20261208T160633Z/source/include/configs/kp_imx53.h:69:#define CFG_SYS_INIT_RAM_ADDR	(IRAM_BASE_ADDR)
+/home/builder/husky-uboot-build-20261208T160633Z/source/include/configs/kp_imx53.h:70:#define CFG_SYS_INIT_RAM_SIZE	(IRAM_SIZE)
+/home/builder/husky-uboot-build-20261208T160633Z/source/include/configs/mx6sxsabresd.h:109:#define CFG_SYS_INIT_RAM_ADDR	IRAM_BASE_ADDR
+/home/builder/husky-uboot-build-20261208T160633Z/source/include/configs/mx6sxsabresd.h:110:#define CFG_SYS_INIT_RAM_SIZE	IRAM_SIZE
+/home/builder/husky-uboot-build-20261208T160633Z/source/include/configs/ls1046a_common.h:45:#define CFG_SYS_NAND_U_BOOT_DST	CONFIG_TEXT_BASE
+/home/builder/husky-uboot-build-20261208T160633Z/source/include/configs/ls1046a_common.h:46:#define CFG_SYS_NAND_U_BOOT_START	CONFIG_TEXT_BASE
+/home/builder/husky-uboot-build-20261208T160633Z/source/include/configs/gazerbeam.h:31:#define CFG_SYS_INIT_RAM_ADDR	0xE6000000 /* Initial RAM address */
+/home/builder/husky-uboot-build-20261208T160633Z/source/include/configs/gazerbeam.h:32:#define CFG_SYS_INIT_RAM_SIZE	0x1000 /* Size of used area in RAM */
+/home/builder/husky-uboot-build-20261208T160633Z/source/include/configs/ls1021atsn.h:9:#define CFG_SYS_INIT_RAM_ADDR	OCRAM_BASE_ADDR
+/home/builder/husky-uboot-build-20261208T160633Z/source/include/configs/ls1021atsn.h:10:#define CFG_SYS_INIT_RAM_SIZE	OCRAM_SIZE
+/home/builder/husky-uboot-build-20261208T160633Z/source/include/configs/somlabs_visionsom_6ull.h:57:#define CFG_SYS_INIT_RAM_ADDR	IRAM_BASE_ADDR
+/home/builder/husky-uboot-build-20261208T160633Z/source/include/configs/somlabs_visionsom_6ull.h:58:#define CFG_SYS_INIT_RAM_SIZE	IRAM_SIZE
+/home/builder/husky-uboot-build-20261208T160633Z/source/include/configs/mx6slevk.h:85:#define CFG_SYS_INIT_RAM_ADDR	IRAM_BASE_ADDR
+/home/builder/husky-uboot-build-20261208T160633Z/source/include/configs/mx6slevk.h:86:#define CFG_SYS_INIT_RAM_SIZE	IRAM_SIZE
+/home/builder/husky-uboot-build-20261208T160633Z/source/include/configs/tplink_wdr4300.h:11:#define CFG_SYS_INIT_RAM_ADDR	0xbd000000
+/home/builder/husky-uboot-build-20261208T160633Z/source/include/configs/tplink_wdr4300.h:12:#define CFG_SYS_INIT_RAM_SIZE	0x8000
+/home/builder/husky-uboot-build-20261208T160633Z/source/include/configs/o4-imx6ull-nano.h:11:#define CFG_SYS_INIT_RAM_ADDR	IRAM_BASE_ADDR
+/home/builder/husky-uboot-build-20261208T160633Z/source/include/configs/o4-imx6ull-nano.h:12:#define CFG_SYS_INIT_RAM_SIZE	IRAM_SIZE
+/home/builder/husky-uboot-build-20261208T160633Z/source/include/configs/iot_devkit.h:33: *   :          Specified explicitly by CONFIG_CUSTOM_SYS_INIT_SP_ADDR
+/home/builder/husky-uboot-build-20261208T160633Z/source/include/configs/iot_devkit.h:38: *    - Stack starts from CONFIG_CUSTOM_SYS_INIT_SP_ADDR and grows down,
+/home/builder/husky-uboot-build-20261208T160633Z/source/include/configs/iot_devkit.h:59:#define RAM_DATA_BASE			SYS_INIT_SP_ADDR
+/home/builder/husky-uboot-build-20261208T160633Z/source/include/configs/iot_devkit.h:61:					(SYS_INIT_SP_ADDR - \
+/home/builder/husky-uboot-build-20261208T160633Z/source/include/configs/usb_a9263.h:31:#define CFG_SYS_INIT_RAM_SIZE	(16 * 1024)
+/home/builder/husky-uboot-build-20261208T160633Z/source/include/configs/usb_a9263.h:32:#define CFG_SYS_INIT_RAM_ADDR	ATMEL_BASE_SRAM1
+/home/builder/husky-uboot-build-20261208T160633Z/source/include/configs/phycore_imx91_93.h:18:#define CFG_SYS_INIT_RAM_ADDR        0x80000000
+/home/builder/husky-uboot-build-20261208T160633Z/source/include/configs/phycore_imx91_93.h:19:#define CFG_SYS_INIT_RAM_SIZE        0x200000
+/home/builder/husky-uboot-build-20261208T160633Z/source/include/configs/kmcent2.h:299:#define CFG_SYS_INIT_RAM_ADDR	0xfdd00000	/* Initial L1 address */
+/home/builder/husky-uboot-build-20261208T160633Z/source/include/configs/kmcent2.h:300:#define CFG_SYS_INIT_RAM_ADDR_PHYS_HIGH	0xf
+/home/builder/husky-uboot-build-20261208T160633Z/source/include/configs/kmcent2.h:301:#define CFG_SYS_INIT_RAM_ADDR_PHYS_LOW	0xfe03c000
+
+===== HUSKY IMAGE AND BOOT TARGET DEFINITIONS =====
+/home/builder/husky-uboot-build-20261208T160633Z/source/include/configs/husky.h:35:/* U-Boot link address is configured by CONFIG_TEXT_BASE. */
+/home/builder/husky-uboot-build-20261208T160633Z/source/include/configs/husky.h:38:#define KERNEL_LOAD_ADDR         0x80080000      /* text_offset from abl format str */
+/home/builder/husky-uboot-build-20261208T160633Z/source/include/configs/husky.h:39:#define DTB_LOAD_ADDR            0x81000000
+/home/builder/husky-uboot-build-20261208T160633Z/source/include/configs/husky.h:40:#define INITRD_LOAD_ADDR         0x84000000
+/home/builder/husky-uboot-build-20261208T160633Z/source/include/configs/husky.h:55:#define USB_PID_FASTBOOT         0x4EE7
+/home/builder/husky-uboot-build-20261208T160633Z/source/include/configs/husky.h:58: * We stringify KERNEL_LOAD_ADDR at compile time rather than using $loadaddr
+/home/builder/husky-uboot-build-20261208T160633Z/source/include/configs/husky.h:62:    "abootimg addr " __HUSKY_STR(KERNEL_LOAD_ADDR) "; bootm " __HUSKY_STR(KERNEL_LOAD_ADDR)
+/home/builder/husky-uboot-build-20261208T160633Z/source/arch/arm/mach-mediatek/Kconfig:35:	select SPL
+/home/builder/husky-uboot-build-20261208T160633Z/source/arch/arm/mach-mediatek/Kconfig:224:config SPL_MTK_FIRMWARE_AB
+/home/builder/husky-uboot-build-20261208T160633Z/source/arch/arm/mach-mediatek/Kconfig:225:	bool "MediaTek firmware A/B boot in SPL"
+/home/builder/husky-uboot-build-20261208T160633Z/source/arch/arm/mach-mediatek/Kconfig:226:	depends on TARGET_MT8188 && SPL_MMC && SPL_LOAD_FIT && SPL_BLK
+/home/builder/husky-uboot-build-20261208T160633Z/source/arch/arm/mach-mediatek/Kconfig:227:	depends on !SPL_RAW_IMAGE_SUPPORT && !SPL_LEGACY_IMAGE_FORMAT
+/home/builder/husky-uboot-build-20261208T160633Z/source/arch/arm/mach-mediatek/Kconfig:228:	depends on SPL_EFI_PARTITION
+/home/builder/husky-uboot-build-20261208T160633Z/source/arch/arm/mach-mediatek/Kconfig:230:	depends on !SPL_OS_BOOT && !SPL_FS_FAT && !SPL_FS_EXT4
+/home/builder/husky-uboot-build-20261208T160633Z/source/arch/arm/mach-mediatek/Kconfig:231:	depends on !SPL_FS_SQUASHFS && !SPL_RAM_SUPPORT && !SUPPORT_EMMC_BOOT
+/home/builder/husky-uboot-build-20261208T160633Z/source/arch/arm/mach-mediatek/Kconfig:232:	select SPL_CRC32
+/home/builder/husky-uboot-build-20261208T160633Z/source/arch/arm/mach-mediatek/Kconfig:233:	select SPL_MMC_WRITE
+/home/builder/husky-uboot-build-20261208T160633Z/source/arch/arm/mach-mediatek/Kconfig:235:	  Select firmware FITs from the bootloaders and bootloaders_b GPT
+/home/builder/husky-uboot-build-20261208T160633Z/source/arch/arm/mach-mediatek/Kconfig:243:	depends on TARGET_MT8188 && SPL
+/home/builder/husky-uboot-build-20261208T160633Z/source/arch/arm/mach-mediatek/Kconfig:248:	  FIT from U-Boot and external platform firmware components.
+/home/builder/husky-uboot-build-20261208T160633Z/source/arch/arm/mach-mediatek/Kconfig:255:config MTK_GENIO_BROM_LOAD_ADDR
+/home/builder/husky-uboot-build-20261208T160633Z/source/arch/arm/mach-mediatek/Kconfig:267:	  BootROM payload. This is also the offset of U-Boot SPL and must match
+/home/builder/husky-uboot-build-20261208T160633Z/source/arch/arm/mach-mediatek/Kconfig:268:	  the offset used by the loader when copying SPL to DRAM.
+/home/builder/husky-uboot-build-20261208T160633Z/source/arch/arm/mach-mediatek/Kconfig:270:config MTK_GENIO_BL31_LOAD_ADDR
+/home/builder/husky-uboot-build-20261208T160633Z/source/arch/arm/mach-mediatek/Kconfig:274:	  Address at which SPL loads and enters BL31. This must match the
+/home/builder/husky-uboot-build-20261208T160633Z/source/arch/arm/mach-stm32/Kconfig:32:	select SUPPORT_SPL
+/home/builder/husky-uboot-build-20261208T160633Z/source/arch/arm/mach-stm32/Kconfig:35:	imply SPL_OS_BOOT
+/home/builder/husky-uboot-build-20261208T160633Z/source/arch/arm/include/asm/arch-mxs/sys_proto.h:88:#define MXS_SPL_DATA ((struct mxs_spl_data *)(CONFIG_TEXT_BASE - 0x200))
+/home/builder/husky-uboot-build-20261208T160633Z/source/arch/arm/include/asm/bootm.h:8:#ifndef ARM_BOOTM_H
+/home/builder/husky-uboot-build-20261208T160633Z/source/arch/arm/include/asm/bootm.h:9:#define ARM_BOOTM_H
+/home/builder/husky-uboot-build-20261208T160633Z/source/arch/arm/include/asm/bootm.h:12:# define BOOTM_ENABLE_TAGS		1
+/home/builder/husky-uboot-build-20261208T160633Z/source/arch/arm/include/asm/bootm.h:14:# define BOOTM_ENABLE_TAGS		0
+/home/builder/husky-uboot-build-20261208T160633Z/source/arch/arm/include/asm/bootm.h:18:# define BOOTM_ENABLE_MEMORY_TAGS	1
+/home/builder/husky-uboot-build-20261208T160633Z/source/arch/arm/include/asm/bootm.h:20:# define BOOTM_ENABLE_MEMORY_TAGS	0
+/home/builder/husky-uboot-build-20261208T160633Z/source/arch/arm/include/asm/bootm.h:24: #define BOOTM_ENABLE_CMDLINE_TAG	1
+/home/builder/husky-uboot-build-20261208T160633Z/source/arch/arm/include/asm/bootm.h:26: #define BOOTM_ENABLE_CMDLINE_TAG	0
+/home/builder/husky-uboot-build-20261208T160633Z/source/arch/arm/include/asm/bootm.h:30: #define BOOTM_ENABLE_INITRD_TAG	1
+/home/builder/husky-uboot-build-20261208T160633Z/source/arch/arm/include/asm/bootm.h:32: #define BOOTM_ENABLE_INITRD_TAG	0
+/home/builder/husky-uboot-build-20261208T160633Z/source/arch/arm/include/asm/bootm.h:37: #define BOOTM_ENABLE_SERIAL_TAG	1
+/home/builder/husky-uboot-build-20261208T160633Z/source/arch/arm/include/asm/bootm.h:39: #define BOOTM_ENABLE_SERIAL_TAG	0
+/home/builder/husky-uboot-build-20261208T160633Z/source/arch/arm/include/asm/bootm.h:50: #define BOOTM_ENABLE_REVISION_TAG	1
+/home/builder/husky-uboot-build-20261208T160633Z/source/arch/arm/include/asm/bootm.h:53: #define BOOTM_ENABLE_REVISION_TAG	0
+/home/builder/husky-uboot-build-20261208T160633Z/source/arch/arm/include/asm/arch-fsl-layerscape/config.h:21:#define SPL_TLB_SETBACK	0x1000000	/* 16MB under effective memory top */
+/home/builder/husky-uboot-build-20261208T160633Z/source/arch/arm/include/asm/omap_mmc.h:16: * MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.  See the
+/home/builder/husky-uboot-build-20261208T160633Z/source/arch/arm/include/asm/mach-types.h:3243:#define MACH_TYPE_SPLENDOR             3296
+/home/builder/husky-uboot-build-20261208T160633Z/source/arch/arm/include/asm/mach-types.h:3477:#define MACH_TYPE_FIT                  3532
+/home/builder/husky-uboot-build-20261208T160633Z/source/arch/arm/include/asm/arch-imx8/boot0.h:9:	 * When running SPL on iMX8, the A core starts at address 0, a alias to OCRAM 0x100000,
+/home/builder/husky-uboot-build-20261208T160633Z/source/arch/arm/include/asm/arch-imx8/boot0.h:10:	 * our linker address for SPL is from 0x100000. So using absolute address can jump to
+/home/builder/husky-uboot-build-20261208T160633Z/source/arch/arm/include/asm/arch-imx8/boot0.h:12:	 * The alias only map first 96KB of OCRAM, so this require the SPL size can't beyond 96KB.
+/home/builder/husky-uboot-build-20261208T160633Z/source/arch/arm/include/asm/arch-imx8/boot0.h:13:	 * But when using SPL DM, the size increase significantly and may exceed 96KB.
+/home/builder/husky-uboot-build-20261208T160633Z/source/arch/arm/include/asm/arch-mx6/imx-regs.h:650:#define IOMUXC_GPR2_SPLIT_MODE_EN_OFFSET		4
+/home/builder/husky-uboot-build-20261208T160633Z/source/arch/arm/include/asm/arch-mx6/imx-regs.h:651:#define IOMUXC_GPR2_SPLIT_MODE_EN_MASK			(1<<IOMUXC_GPR2_SPLIT_MODE_EN_OFFSET)
+/home/builder/husky-uboot-build-20261208T160633Z/source/arch/arm/include/asm/arch-mx6/mxc_hdmi.h:947:	HDMI_AHB_DMA_RETRY_SPLIT = 0x40,
+/home/builder/husky-uboot-build-20261208T160633Z/source/arch/arm/include/asm/arch-qemu-sbsa/boot0.h:4: * to DRAM which is already up. Instead of using SPL this simple loader
+/home/builder/husky-uboot-build-20261208T160633Z/source/arch/arm/include/asm/arch-qemu-sbsa/boot0.h:10:	ldr	x2, _TEXT_BASE		/* x2 <- Linked value of _start */
+/home/builder/husky-uboot-build-20261208T160633Z/source/arch/arm/include/asm/arch-qemu-sbsa/boot0.h:27:	ldr	x2, _TEXT_BASE		/* x2 <- Linked value of _start */
+/home/builder/husky-uboot-build-20261208T160633Z/source/arch/arm/include/asm/handoff.h:3: * Architecture-specific SPL handoff information for ARM
+/home/builder/husky-uboot-build-20261208T160633Z/source/arch/arm/include/asm/handoff.h:15: * @usable_ram_top: Value returned by board_get_usable_ram_top() in SPL
+/home/builder/husky-uboot-build-20261208T160633Z/source/arch/arm/include/asm/arch-omap5/mmc_host_def.h:16: * MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE. See the
+/home/builder/husky-uboot-build-20261208T160633Z/source/arch/arm/include/asm/arch-omap5/spl.h:6:#ifndef	_ASM_ARCH_SPL_H_
+/home/builder/husky-uboot-build-20261208T160633Z/source/arch/arm/include/asm/arch-omap5/spl.h:7:#define	_ASM_ARCH_SPL_H_
+/home/builder/husky-uboot-build-20261208T160633Z/source/arch/arm/include/asm/omap_common.h:673:#ifdef CONFIG_FASTBOOT_FLASH
+/home/builder/husky-uboot-build-20261208T160633Z/source/arch/arm/include/asm/spl.h:6:#ifndef	_ASM_SPL_H_
+/home/builder/husky-uboot-build-20261208T160633Z/source/arch/arm/include/asm/spl.h:7:#define	_ASM_SPL_H_
+/home/builder/husky-uboot-build-20261208T160633Z/source/arch/arm/include/asm/arch-vf610/imx-regs.h:192:#define DDRMC_CR76_W2R_SPLT_EN				(1 << 8)
+/home/builder/husky-uboot-build-20261208T160633Z/source/arch/arm/include/asm/arch-mx27/imx-regs.h:248:#define CSCR_SPLL_RESTART	(1 << 19)
+/home/builder/husky-uboot-build-20261208T160633Z/source/arch/arm/include/asm/arch-mx7ulp/scg.h:138:#define SCG_SPLL_CSR_SPLLVLD_SHIFT      (24)
+/home/builder/husky-uboot-build-20261208T160633Z/source/arch/arm/include/asm/arch-mx7ulp/scg.h:139:#define SCG_SPLL_CSR_SPLLVLD_MASK       ((0x1UL) << SCG_SPLL_CSR_SPLLVLD_SHIFT)
+/home/builder/husky-uboot-build-20261208T160633Z/source/arch/arm/include/asm/arch-mx7ulp/scg.h:140:#define SCG_SPLL_CSR_SPLLEN_SHIFT       (0)
+/home/builder/husky-uboot-build-20261208T160633Z/source/arch/arm/include/asm/arch-mx7ulp/scg.h:141:#define SCG_SPLL_CSR_SPLLEN_MASK        ((0x1UL) << SCG_SPLL_CSR_SPLLEN_SHIFT)
+/home/builder/husky-uboot-build-20261208T160633Z/source/arch/arm/include/asm/arch-mx7ulp/scg.h:171:#define SCG1_SPLL_CFG_MULT_MASK         ((0x7FUL) << SCG_PLL_CFG_MULT_SHIFT)
+/home/builder/husky-uboot-build-20261208T160633Z/source/arch/arm/include/asm/arch-mx7ulp/scg.h:178:/* 0: SPLL, 1: bypass */
+/home/builder/husky-uboot-build-20261208T160633Z/source/arch/arm/include/asm/arch-mx7ulp/scg.h:186:#define SCG0_SPLL_CFG_MULT_SHIFT        (17)
+/home/builder/husky-uboot-build-20261208T160633Z/source/arch/arm/include/asm/arch-mx7ulp/scg.h:188:#define SCG0_SPLL_CFG_MULT_MASK         ((0x1UL) << SCG0_SPLL_CFG_MULT_SHIFT)
+/home/builder/husky-uboot-build-20261208T160633Z/source/arch/arm/include/asm/arch-mx7ulp/scg.h:214:	SCG_SPLL_PFD0_CLK,
+/home/builder/husky-uboot-build-20261208T160633Z/source/arch/arm/include/asm/arch-mx7ulp/scg.h:215:	SCG_SPLL_PFD1_CLK,
+/home/builder/husky-uboot-build-20261208T160633Z/source/arch/arm/include/asm/arch-mx7ulp/scg.h:216:	SCG_SPLL_PFD2_CLK,
+/home/builder/husky-uboot-build-20261208T160633Z/source/arch/arm/include/asm/arch-mx7ulp/scg.h:217:	SCG_SPLL_PFD3_CLK,
+/home/builder/husky-uboot-build-20261208T160633Z/source/arch/arm/include/asm/arch-mx7ulp/scg.h:244:	PLL_M4_SPLL,	/* M4 SPLL */
+/home/builder/husky-uboot-build-20261208T160633Z/source/arch/arm/include/asm/arch-mx7ulp/scg.h:246:	PLL_A7_SPLL,	/* A7 SPLL */
+/home/builder/husky-uboot-build-20261208T160633Z/source/arch/arm/include/asm/arch-sc5xx/spl.h:8:#ifndef ARCH_ADI_SC5XX_SPL_H
+/home/builder/husky-uboot-build-20261208T160633Z/source/arch/arm/include/asm/arch-sc5xx/spl.h:9:#define ARCH_ADI_SC5XX_SPL_H
+/home/builder/husky-uboot-build-20261208T160633Z/source/arch/arm/include/asm/arch-sc5xx/spl.h:31: * from the boot rom while going from SPL to proper u-boot
+/home/builder/husky-uboot-build-20261208T160633Z/source/arch/arm/include/asm/arch-omap4/spl.h:6:#ifndef	_ASM_ARCH_SPL_H_
+/home/builder/husky-uboot-build-20261208T160633Z/source/arch/arm/include/asm/arch-omap4/spl.h:7:#define	_ASM_ARCH_SPL_H_
+/home/builder/husky-uboot-build-20261208T160633Z/source/arch/arm/include/asm/arch-meson/sm.h:91:	REBOOT_REASON_FASTBOOT = 4,
+/home/builder/husky-uboot-build-20261208T160633Z/source/arch/arm/include/asm/arch-meson/clock-gx.h:118:#if defined(CONFIG_SPL_BUILD)
+/home/builder/husky-uboot-build-20261208T160633Z/source/arch/arm/include/asm/arch-meson/gx.h:81:#if !CONFIG_IS_ENABLED(WDT_MESON_GXBB) && defined(CONFIG_SPL_BUILD)
+/home/builder/husky-uboot-build-20261208T160633Z/source/arch/arm/include/asm/arch-tegra124/ahb.h:81:#define GIZ_ENABLE_SPLIT	(1 << 0)
+/home/builder/husky-uboot-build-20261208T160633Z/source/arch/arm/include/asm/arch-tegra124/ahb.h:83:#define GIZ_DONT_SPLIT_AHB_WR	(1 << 7)
+/home/builder/husky-uboot-build-20261208T160633Z/source/arch/arm/include/asm/ti-common/sys_proto.h:17:#define OMAP_INIT_CONTEXT_SPL			0
+/home/builder/husky-uboot-build-20261208T160633Z/source/arch/arm/include/asm/ti-common/sys_proto.h:19:#define OMAP_INIT_CONTEXT_UBOOT_AFTER_SPL	2
+/home/builder/husky-uboot-build-20261208T160633Z/source/arch/arm/include/asm/ti-common/sys_proto.h:34:	 * Header or by SPL. If because of CH, then the romcode sets the
+/home/builder/husky-uboot-build-20261208T160633Z/source/arch/arm/include/asm/ti-common/sys_proto.h:37:	 * variable by both SPL and u-boot.Check out for CHSETTINGS, which is a
+/home/builder/husky-uboot-build-20261208T160633Z/source/arch/arm/include/asm/ti-common/sys_proto.h:49: *  1. SPL running from SRAM
+/home/builder/husky-uboot-build-20261208T160633Z/source/arch/arm/include/asm/ti-common/sys_proto.h:51: *  3. Non-XIP U-Boot loaded to SDRAM by SPL
+/home/builder/husky-uboot-build-20261208T160633Z/source/arch/arm/include/asm/ti-common/sys_proto.h:56: * Defining as inline may help in compiling out unused functions in SPL
+/home/builder/husky-uboot-build-20261208T160633Z/source/arch/arm/include/asm/ti-common/sys_proto.h:61:	return OMAP_INIT_CONTEXT_SPL;
+/home/builder/husky-uboot-build-20261208T160633Z/source/arch/arm/include/asm/ti-common/sys_proto.h:64:		return OMAP_INIT_CONTEXT_UBOOT_AFTER_SPL;
+/home/builder/husky-uboot-build-20261208T160633Z/source/arch/arm/include/asm/psci.h:11: * MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.  See the
+/home/builder/husky-uboot-build-20261208T160633Z/source/arch/arm/include/asm/arch-ls102xa/spl.h:6:#ifndef __ASM_ARCH_SPL_H__
+/home/builder/husky-uboot-build-20261208T160633Z/source/arch/arm/include/asm/arch-ls102xa/spl.h:7:#define __ASM_ARCH_SPL_H__
+/home/builder/husky-uboot-build-20261208T160633Z/source/arch/arm/include/asm/arch-ls102xa/spl.h:19:#endif	/* __ASM_ARCH_SPL_H__ */
+/home/builder/husky-uboot-build-20261208T160633Z/source/arch/arm/include/asm/arch-tegra210/ahb.h:81:#define GIZ_ENABLE_SPLIT	(1 << 0)
+/home/builder/husky-uboot-build-20261208T160633Z/source/arch/arm/include/asm/arch-tegra210/ahb.h:83:#define GIZ_DONT_SPLIT_AHB_WR	(1 << 7)
+/home/builder/husky-uboot-build-20261208T160633Z/source/arch/arm/include/asm/arch-orion5x/spl.h:6:#ifndef	_ASM_ARCH_SPL_H_
+/home/builder/husky-uboot-build-20261208T160633Z/source/arch/arm/include/asm/arch-orion5x/spl.h:7:#define	_ASM_ARCH_SPL_H_
+/home/builder/husky-uboot-build-20261208T160633Z/source/arch/arm/include/asm/arch-armv7/generictimer.h:13: * MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.  See the
+/home/builder/husky-uboot-build-20261208T160633Z/source/arch/arm/include/asm/system.h:704: * both for SPL and U-Boot proper.
+/home/builder/husky-uboot-build-20261208T160633Z/source/arch/arm/include/asm/arch-rockchip/cru_rk3568.h:26:	VPLL,
+/home/builder/husky-uboot-build-20261208T160633Z/source/arch/arm/include/asm/arch-rockchip/cru_rk3568.h:328:	ACLK_VOP_PRE_SEL_VPLL,
+/home/builder/husky-uboot-build-20261208T160633Z/source/arch/arm/include/asm/arch-rockchip/cru_rk3568.h:336:	DCLK_VOP_SEL_VPLL,
+/home/builder/husky-uboot-build-20261208T160633Z/source/arch/arm/include/asm/arch-rockchip/cru_rk3568.h:375:	CLK_RKVDEC_CORE_SEL_VPLL,
+/home/builder/husky-uboot-build-20261208T160633Z/source/arch/arm/include/asm/arch-rockchip/boot_mode.h:13:#define BOOT_FASTBOOT		(REBOOT_FLAG + 9)
+/home/builder/husky-uboot-build-20261208T160633Z/source/arch/arm/include/asm/arch-rockchip/bootrom.h:19: * back_to_bootrom() - return to bootrom (for TPL/SPL), passing a
+/home/builder/husky-uboot-build-20261208T160633Z/source/arch/arm/include/asm/arch-rockchip/sdram_rv1126.h:192:#define SPLIT_MODE_32_L16_VALID		(0)
+/home/builder/husky-uboot-build-20261208T160633Z/source/arch/arm/include/asm/arch-rockchip/sdram_rv1126.h:193:#define SPLIT_MODE_32_H16_VALID		(1)
+/home/builder/husky-uboot-build-20261208T160633Z/source/arch/arm/include/asm/arch-rockchip/sdram_rv1126.h:194:#define SPLIT_MODE_16_L8_VALID		(2)
+/home/builder/husky-uboot-build-20261208T160633Z/source/arch/arm/include/asm/arch-rockchip/sdram_rv1126.h:195:#define SPLIT_MODE_16_H8_VALID		(3)
+/home/builder/husky-uboot-build-20261208T160633Z/source/arch/arm/include/asm/arch-rockchip/sdram_rv1126.h:197:#define DDR_GRF_SPLIT_CON		(0x10)
+/home/builder/husky-uboot-build-20261208T160633Z/source/arch/arm/include/asm/arch-rockchip/sdram_rv1126.h:198:#define SPLIT_MODE_MASK			(0x3)
+/home/builder/husky-uboot-build-20261208T160633Z/source/arch/arm/include/asm/arch-rockchip/sdram_rv1126.h:199:#define SPLIT_MODE_OFFSET		(9)
+/home/builder/husky-uboot-build-20261208T160633Z/source/arch/arm/include/asm/arch-rockchip/sdram_rv1126.h:200:#define SPLIT_BYPASS_MASK		(1)
+/home/builder/husky-uboot-build-20261208T160633Z/source/arch/arm/include/asm/arch-rockchip/sdram_rv1126.h:201:#define SPLIT_BYPASS_OFFSET		(8)
+/home/builder/husky-uboot-build-20261208T160633Z/source/arch/arm/include/asm/arch-rockchip/sdram_rv1126.h:202:#define SPLIT_SIZE_MASK			(0xff)
+/home/builder/husky-uboot-build-20261208T160633Z/source/arch/arm/include/asm/arch-rockchip/sdram_rv1126.h:203:#define SPLIT_SIZE_OFFSET		(0)
+/home/builder/husky-uboot-build-20261208T160633Z/source/arch/arm/include/asm/arch-rockchip/cru_rk3576.h:29:	VPLL,
+/home/builder/husky-uboot-build-20261208T160633Z/source/arch/arm/include/asm/arch-rockchip/cru_rk3576.h:31:	SPLL,
+/home/builder/husky-uboot-build-20261208T160633Z/source/arch/arm/include/asm/arch-rockchip/cru_rk3576.h:218:	REF_CLK0_OUT_PLL_SEL_SPLL,
+/home/builder/husky-uboot-build-20261208T160633Z/source/arch/arm/include/asm/arch-rockchip/cru_rk3576.h:334:	DCLK_DECOM_SEL_SPLL,
+/home/builder/husky-uboot-build-20261208T160633Z/source/arch/arm/include/asm/arch-rockchip/cru_rk3576.h:403:	DCLK_EBC_SEL_VPLL,
+/home/builder/husky-uboot-build-20261208T160633Z/source/arch/arm/include/asm/arch-rockchip/cru_rk3576.h:414:	DCLK_EBC_FRAC_SRC_SEL_VPLL,
+/home/builder/husky-uboot-build-20261208T160633Z/source/arch/arm/include/asm/arch-rockchip/cru_rk3576.h:435:	ACLK_VOP_ROOT_SEL_SPLL,
+/home/builder/husky-uboot-build-20261208T160633Z/source/arch/arm/include/asm/arch-rockchip/cru_rk3576.h:445:	DCLK_VOP_SRC_SEL_VPLL,
+/home/builder/husky-uboot-build-20261208T160633Z/source/arch/arm/include/asm/arch-rockchip/cru_rk3576.h:474:	CLK_DSIHOST0_SEL_SPLL,
+/home/builder/husky-uboot-build-20261208T160633Z/source/arch/arm/include/asm/arch-rockchip/cru_rk3576.h:475:	CLK_DSIHOST0_SEL_VPLL,
+/home/builder/husky-uboot-build-20261208T160633Z/source/arch/arm/include/asm/arch-rockchip/sdram_px30.h:27:#define SPLIT_MODE_32_L16_VALID		(0)
+/home/builder/husky-uboot-build-20261208T160633Z/source/arch/arm/include/asm/arch-rockchip/sdram_px30.h:28:#define SPLIT_MODE_32_H16_VALID		(1)
+/home/builder/husky-uboot-build-20261208T160633Z/source/arch/arm/include/asm/arch-rockchip/sdram_px30.h:29:#define SPLIT_MODE_16_L8_VALID		(2)
+/home/builder/husky-uboot-build-20261208T160633Z/source/arch/arm/include/asm/arch-rockchip/sdram_px30.h:30:#define SPLIT_MODE_16_H8_VALID		(3)
+/home/builder/husky-uboot-build-20261208T160633Z/source/arch/arm/include/asm/arch-rockchip/sdram_px30.h:32:#define DDR_GRF_SPLIT_CON		(0x8)
+/home/builder/husky-uboot-build-20261208T160633Z/source/arch/arm/include/asm/arch-rockchip/sdram_px30.h:33:#define SPLIT_MODE_MASK			(0x3)
+/home/builder/husky-uboot-build-20261208T160633Z/source/arch/arm/include/asm/arch-rockchip/sdram_px30.h:34:#define SPLIT_MODE_OFFSET		(9)
+/home/builder/husky-uboot-build-20261208T160633Z/source/arch/arm/include/asm/arch-rockchip/sdram_px30.h:35:#define SPLIT_BYPASS_MASK		(1)
+/home/builder/husky-uboot-build-20261208T160633Z/source/arch/arm/include/asm/arch-rockchip/sdram_px30.h:36:#define SPLIT_BYPASS_OFFSET		(8)
+/home/builder/husky-uboot-build-20261208T160633Z/source/arch/arm/include/asm/arch-rockchip/sdram_px30.h:37:#define SPLIT_SIZE_MASK			(0xff)
+/home/builder/husky-uboot-build-20261208T160633Z/source/arch/arm/include/asm/arch-rockchip/sdram_px30.h:38:#define SPLIT_SIZE_OFFSET		(0)
+/home/builder/husky-uboot-build-20261208T160633Z/source/arch/arm/include/asm/arch-rockchip/boot0.h:12: * To make life easier for everyone, we build the SPL binary with
+/home/builder/husky-uboot-build-20261208T160633Z/source/arch/arm/include/asm/arch-rockchip/boot0.h:20:	 * the RK3368 (TPL needs this, SPL doesn't) or the RK3399 (no
+/home/builder/husky-uboot-build-20261208T160633Z/source/arch/arm/include/asm/arch-rockchip/boot0.h:21:	 * TPL, but extra space needed in the SPL), we simply insert
+/home/builder/husky-uboot-build-20261208T160633Z/source/arch/arm/include/asm/arch-rockchip/boot0.h:57:#if !defined(CONFIG_TPL_BUILD) && defined(CONFIG_XPL_BUILD) && \
+/home/builder/husky-uboot-build-20261208T160633Z/source/arch/arm/include/asm/arch-rockchip/boot0.h:58:	(CONFIG_ROCKCHIP_SPL_RESERVE_IRAM > 0)
+/home/builder/husky-uboot-build-20261208T160633Z/source/arch/arm/include/asm/arch-rockchip/boot0.h:59:	.space CONFIG_ROCKCHIP_SPL_RESERVE_IRAM	/* space for the ATF data */
+/home/builder/husky-uboot-build-20261208T160633Z/source/arch/arm/include/asm/arch-rockchip/cru_rk3588.h:19:#define SPLL_HZ		(702 * MHz)
+/home/builder/husky-uboot-build-20261208T160633Z/source/arch/arm/include/asm/arch-rockchip/cru_rk3588.h:32:	SPLL,
+/home/builder/husky-uboot-build-20261208T160633Z/source/arch/arm/include/asm/arch-rockchip/cru_rk3588.h:156:#define RK3588_SBUSCRU_SPLL_CON(x)	((x) * 0x4 + 0x220)
+/home/builder/husky-uboot-build-20261208T160633Z/source/arch/arm/include/asm/arch-rockchip/cru_rk3588.h:279:	DCLK_DECOM_SEL_SPLL,
+/home/builder/husky-uboot-build-20261208T160633Z/source/arch/arm/include/asm/arch-rockchip/cru_rk3588.h:354:	ACLK_VOP_ROOT_SEL_SPLL,
+/home/builder/husky-uboot-build-20261208T160633Z/source/arch/arm/include/asm/arch-rockchip/cru_rk3588.h:471:	SCMI_CCLK_SD_SEL_SPLL,
+/home/builder/husky-uboot-build-20261208T160633Z/source/arch/arm/include/asm/arch-rockchip/cru_rv1126.h:14:#if defined(CONFIG_XPL_BUILD) && defined(CONFIG_SPL_KERNEL_BOOT)
+/home/builder/husky-uboot-build-20261208T160633Z/source/arch/arm/include/asm/arch-rockchip/cru_rv1126.h:23:#if defined(CONFIG_XPL_BUILD) && defined(CONFIG_SPL_KERNEL_BOOT)
+/home/builder/husky-uboot-build-20261208T160633Z/source/arch/arm/include/asm/arch-rockchip/cru_rv1126.h:35:#if defined(CONFIG_XPL_BUILD) && defined(CONFIG_SPL_KERNEL_BOOT)
+/home/builder/husky-uboot-build-20261208T160633Z/source/arch/arm/include/asm/arch-rockchip/cru_rv1126.h:327:#if defined(CONFIG_XPL_BUILD) && defined(CONFIG_SPL_KERNEL_BOOT)
+/home/builder/husky-uboot-build-20261208T160633Z/source/arch/arm/include/asm/arch-rockchip/cru_rv1126.h:400:#if defined(CONFIG_XPL_BUILD) && defined(CONFIG_SPL_KERNEL_BOOT)
+/home/builder/husky-uboot-build-20261208T160633Z/source/arch/arm/include/asm/arch-rockchip/cru_rk3308.h:34:	VPLL0,
+/home/builder/husky-uboot-build-20261208T160633Z/source/arch/arm/include/asm/arch-rockchip/cru_rk3308.h:35:	VPLL1,
+/home/builder/husky-uboot-build-20261208T160633Z/source/arch/arm/include/asm/arch-rockchip/cru_rk3308.h:128:	VPLL1_MODE_SHIFT		= 6,
+/home/builder/husky-uboot-build-20261208T160633Z/source/arch/arm/include/asm/arch-rockchip/cru_rk3308.h:129:	VPLL1_MODE_MASK		= 3 << VPLL1_MODE_SHIFT,
+/home/builder/husky-uboot-build-20261208T160633Z/source/arch/arm/include/asm/arch-rockchip/cru_rk3308.h:130:	VPLL0_MODE_SHIFT		= 4,
+/home/builder/husky-uboot-build-20261208T160633Z/source/arch/arm/include/asm/arch-rockchip/cru_rk3308.h:131:	VPLL0_MODE_MASK		= 3 << VPLL0_MODE_SHIFT,
+/home/builder/husky-uboot-build-20261208T160633Z/source/arch/arm/include/asm/arch-rockchip/cru_rk3308.h:145:	CORE_CLK_PLL_SEL_VPLL0,
+/home/builder/husky-uboot-build-20261208T160633Z/source/arch/arm/include/asm/arch-rockchip/cru_rk3308.h:146:	CORE_CLK_PLL_SEL_VPLL1,
+/home/builder/husky-uboot-build-20261208T160633Z/source/arch/arm/include/asm/arch-rockchip/cru_rk3308.h:168:	BUS_PLL_SEL_VPLL0,
+/home/builder/husky-uboot-build-20261208T160633Z/source/arch/arm/include/asm/arch-rockchip/cru_rk3308.h:169:	BUS_PLL_SEL_VPLL1,
+/home/builder/husky-uboot-build-20261208T160633Z/source/arch/arm/include/asm/arch-rockchip/cru_rk3308.h:183:	CRYPTO_PLL_SEL_VPLL0,
+/home/builder/husky-uboot-build-20261208T160633Z/source/arch/arm/include/asm/arch-rockchip/cru_rk3308.h:184:	CRYPTO_PLL_SEL_VPLL1	= 0,
+/home/builder/husky-uboot-build-20261208T160633Z/source/arch/arm/include/asm/arch-rockchip/cru_rk3308.h:201:	DCLK_VOP_PLL_SEL_VPLL0,
+/home/builder/husky-uboot-build-20261208T160633Z/source/arch/arm/include/asm/arch-rockchip/cru_rk3308.h:202:	DCLK_VOP_PLL_SEL_VPLL1,
+/home/builder/husky-uboot-build-20261208T160633Z/source/arch/arm/include/asm/arch-rockchip/cru_rk3308.h:214:	CLK_UART_PLL_SEL_VPLL0,
+/home/builder/husky-uboot-build-20261208T160633Z/source/arch/arm/include/asm/arch-rockchip/cru_rk3308.h:215:	CLK_UART_PLL_SEL_VPLL1,
+
+===== GENERATED IMAGE ARTIFACTS =====
+
+===== LOCAL ABL ARTIFACT IDENTITIES =====
+--- /home/builder/omarchy-workspace/factory-work/extracted-images/abl.img
+SIZE=1855488
+909d80150f909f9f67c044f9340dd4584783707e40e15f8d576b8ceed62fa59e  /home/builder/omarchy-workspace/factory-work/extracted-images/abl.img
+/home/builder/omarchy-workspace/factory-work/extracted-images/abl.img: data
+[selected launch-related strings]
+fastbootd
+Enabling CC_STATUS ALERT failed. ret: %d
+INFO    param_6: [<enable quick scan>]
+INFOramdump sha256 dump enabled
+disable-verification
+dsim%d DPHY PLL is already stable
+FAILfailed to reset fastboot max ram size
+INFOoem menu_dimming [enable|disable]
+FAILfailed to enable ufs zufs
+%s enabled
+ androidboot.primary_panel_drv=panel-%s exynos_drm.panel_name=dsim%d:%s exynos_drm.sec_panel_name=dsim%d:%s
+bLUEnable               0x%x
+INFOramdump enabled (USB)
+disable-charge
+INFOenabled
+FAILfailed to handle uart disable command with error %d
+virt-disable
+sota: failed to disable sota %d
+INFOsota: enabled
+Unable to create pub point.
+INFOprovision_enable: %x
+slot-unbootable:
+ androidboot.hypervisor.vm_dtbo_idx=%zu
+INFOoem boottrace [enable|disable]
+INFOflashing partition table for Lun = %u
+UART: disabled
+FAILfailed to disable ufs_provision
+boottime_table
+faied to set pd-disable to device %d
+FAILfailed to reset fastboot oem setting%d
+FAILfail to reset disable-usb-debugging %d
+invalid ramdump enable magic = %08X
+ androidboot.verifiedbooterror=
+nfcc disable failed. Status = %d
+ androidboot.dpm_state=0x%04x
+Insufficient space to fit boot images...
+ androidboot.cdt_hwid=0x%08x%08x%08x
+Invalid token payload length size (%u)
+Fastboot Mode
+fastboot oem ramdump stage_file
+pd-disable
+Synchronous External abort, on translation table walk, level 2
+index < MMU_KERNEL_PAGE_TABLE_ENTRIES_TOP
+faled to enable UFSHC %d
+bBootEnable             0x%x
+disable-on-wipe is set
+Invalid abl log hist reserved region: bypass
+disable-verity
+nfcc enable failed. Status = %d
+Unable to allocate BN
+liblpc: invalid metadata: sizeof(LpMetadataBlockDevice) != header->block_devices.entry_size
+ androidboot.hardware=%s androidboot.revision=%s
+ androidboot.hardware.radio.subtype=%u
+ androidboot.hw.soc.sec-ar=%u
+Fastboot/VolumeUp1080.bmp
+failed to disable VDROOP2 %d
+Temp too low enabled
+disable-usb-debugging
+bpst_enabled
+FAILfailed to enable %s mode
+FAILfailed to disable %s
+FAILfailed to disable usb debugging %d
+INFOdisable-usb-debugging: %s
+unable to get a real pram. create a dummy pram buffer
+INFOramdump sha256 dump disabled
+FAILfailed to enable charge %d
+failed to create gpt partition table
+INFOfailed to disable uart with error = %d
+Unable to find panel driver, use emul panel
+failed to configure kernel load address
+FAILfailed to disable dtbdump %d
+INFOpKVM is %s (fastboot=%s misc=%s)
+INFOpacked partition table corrupted
+INFOufs_provision [enable|disable]
+Update %s enabled
+ androidboot.hw.soc.pkg_mode=%01x
+ABL Force Early Reboot
+   <DBGC IPC fail - no further info available>
+Fastboot/Power1440.bmp
+bad page table paddr 0x%lx
+failed to disable charger %d
+boot-fastboot
+FAILboard_get_sota_enabled failed %d
+INFOramdump compression enabled
+INFOramdump [enable|storage|usb]
+Unable to update flood entry hit in misc. Error code: %d
+ androidboot.ramdump.encryption=%s
+ndef_nfcee_enable failed. Status = %d
+liblpc: invalid metadata: header->header_size > table->metadata_size
+get-abl-enabled
+CM PROVISION ENABLE error 0x%x
+androidboot.
+FAILfailed to disable kcmdline-test %d
+ androidboot.bootcrumbs
+reboot,early,abl
+early abl, wipe NS memory and reboot
+Permission Violation (WXN)! Attempted to execute writable memory.
+ramdump is disabled: secure device
+failed to update fastboot ok flag %d
+failed to disable VDROOP1 %d
+--- /home/builder/zuma_emulation_project/zuma-husky-homebootloader/abl.bin
+SIZE=1855488
+77a43b56355aa666cf62f9e855095843267bd13bab83d0275588186124ab940f  /home/builder/zuma_emulation_project/zuma-husky-homebootloader/abl.bin
+/home/builder/zuma_emulation_project/zuma-husky-homebootloader/abl.bin: data
+[selected launch-related strings]
+fastbootd
+Enabling CC_STATUS ALERT failed. ret: %d
+INFO    param_6: [<enable quick scan>]
+INFOramdump sha256 dump enabled
+disable-verification
+dsim%d DPHY PLL is already stable
+FAILfailed to reset fastboot max ram size
+INFOoem menu_dimming [enable|disable]
+FAILfailed to enable ufs zufs
+%s enabled
+ androidboot.primary_panel_drv=panel-%s exynos_drm.panel_name=dsim%d:%s exynos_drm.sec_panel_name=dsim%d:%s
+bLUEnable               0x%x
+INFOramdump enabled (USB)
+disable-charge
+INFOenabled
+FAILfailed to handle uart disable command with error %d
+virt-disable
+sota: failed to disable sota %d
+INFOsota: enabled
+Unable to create pub point.
+INFOprovision_enable: %x
+slot-unbootable:
+ androidboot.hypervisor.vm_dtbo_idx=%zu
+INFOoem boottrace [enable|disable]
+INFOflashing partition table for Lun = %u
+UART: disabled
+FAILfailed to disable ufs_provision
+boottime_table
+faied to set pd-disable to device %d
+FAILfailed to reset fastboot oem setting%d
+FAILfail to reset disable-usb-debugging %d
+invalid ramdump enable magic = %08X
+ androidboot.verifiedbooterror=
+ androidboot.dpm_state=0x%04x
+nfcc disable failed. Status = %d
+Insufficient space to fit boot images...
+ androidboot.cdt_hwid=0x%08x%08x%08x
+Invalid token payload length size (%u)
+Fastboot Mode
+fastboot oem ramdump stage_file
+pd-disable
+Synchronous External abort, on translation table walk, level 2
+index < MMU_KERNEL_PAGE_TABLE_ENTRIES_TOP
+faled to enable UFSHC %d
+bBootEnable             0x%x
+disable-on-wipe is set
+Invalid abl log hist reserved region: bypass
+disable-verity
+nfcc enable failed. Status = %d
+Unable to allocate BN
+The following tests are available:
+liblpc: invalid metadata: sizeof(LpMetadataBlockDevice) != header->block_devices.entry_size
+ androidboot.hardware=%s androidboot.revision=%s
+ androidboot.hardware.radio.subtype=%u
+ androidboot.hw.soc.sec-ar=%u
+Fastboot/VolumeUp1080.bmp
+failed to disable VDROOP2 %d
+Temp too low enabled
+disable-usb-debugging
+bpst_enabled
+FAILfailed to enable %s mode
+FAILfailed to disable %s
+FAILfailed to disable usb debugging %d
+INFOdisable-usb-debugging: %s
+unable to get a real pram. create a dummy pram buffer
+INFOramdump sha256 dump disabled
+FAILfailed to enable charge %d
+failed to create gpt partition table
+INFOfailed to disable uart with error = %d
+Unable to find panel driver, use emul panel
+failed to configure kernel load address
+FAILfailed to disable dtbdump %d
+INFOpKVM is %s (fastboot=%s misc=%s)
+INFOpacked partition table corrupted
+INFOufs_provision [enable|disable]
+Update %s enabled
+ androidboot.hw.soc.pkg_mode=%01x
+ABL Force Early Reboot
+   <DBGC IPC fail - no further info available>
+Fastboot/Power1440.bmp
+bad page table paddr 0x%lx
+failed to disable charger %d
+boot-fastboot
+FAILboard_get_sota_enabled failed %d
+INFOramdump compression enabled
+INFOramdump [enable|storage|usb]
+Unable to update flood entry hit in misc. Error code: %d
+ androidboot.ramdump.encryption=%s
+FAILunable to get surface info
+get-abl-enabled
+ndef_nfcee_enable failed. Status = %d
+liblpc: invalid metadata: header->header_size > table->metadata_size
+CM PROVISION ENABLE error 0x%x
+androidboot.
+FAILfailed to disable kcmdline-test %d
+ androidboot.bootcrumbs
+reboot,early,abl
+early abl, wipe NS memory and reboot
+ramdump is disabled: secure device
+failed to update fastboot ok flag %d
+--- /home/builder/mikethi/linux-omamobile/abl.bin
+SIZE=1855488
+77a43b56355aa666cf62f9e855095843267bd13bab83d0275588186124ab940f  /home/builder/mikethi/linux-omamobile/abl.bin
+/home/builder/mikethi/linux-omamobile/abl.bin: data
+[selected launch-related strings]
+fastbootd
+Enabling CC_STATUS ALERT failed. ret: %d
+INFO    param_6: [<enable quick scan>]
+INFOramdump sha256 dump enabled
+disable-verification
+dsim%d DPHY PLL is already stable
+FAILfailed to reset fastboot max ram size
+INFOoem menu_dimming [enable|disable]
+FAILfailed to enable ufs zufs
+%s enabled
+ androidboot.primary_panel_drv=panel-%s exynos_drm.panel_name=dsim%d:%s exynos_drm.sec_panel_name=dsim%d:%s
+bLUEnable               0x%x
+INFOramdump enabled (USB)
+disable-charge
+INFOenabled
+FAILfailed to handle uart disable command with error %d
+virt-disable
+sota: failed to disable sota %d
+INFOsota: enabled
+Unable to create pub point.
+INFOprovision_enable: %x
+slot-unbootable:
+ androidboot.hypervisor.vm_dtbo_idx=%zu
+INFOoem boottrace [enable|disable]
+INFOflashing partition table for Lun = %u
+UART: disabled
+FAILfailed to disable ufs_provision
+boottime_table
+faied to set pd-disable to device %d
+FAILfailed to reset fastboot oem setting%d
+FAILfail to reset disable-usb-debugging %d
+invalid ramdump enable magic = %08X
+ androidboot.verifiedbooterror=
+ androidboot.dpm_state=0x%04x
+nfcc disable failed. Status = %d
+Insufficient space to fit boot images...
+ androidboot.cdt_hwid=0x%08x%08x%08x
+Invalid token payload length size (%u)
+Fastboot Mode
+fastboot oem ramdump stage_file
+pd-disable
+Synchronous External abort, on translation table walk, level 2
+index < MMU_KERNEL_PAGE_TABLE_ENTRIES_TOP
+faled to enable UFSHC %d
+bBootEnable             0x%x
+disable-on-wipe is set
+Invalid abl log hist reserved region: bypass
+disable-verity
+nfcc enable failed. Status = %d
+Unable to allocate BN
+The following tests are available:
+liblpc: invalid metadata: sizeof(LpMetadataBlockDevice) != header->block_devices.entry_size
+ androidboot.hardware=%s androidboot.revision=%s
+ androidboot.hardware.radio.subtype=%u
+ androidboot.hw.soc.sec-ar=%u
+Fastboot/VolumeUp1080.bmp
+failed to disable VDROOP2 %d
+Temp too low enabled
+disable-usb-debugging
+bpst_enabled
+FAILfailed to enable %s mode
+FAILfailed to disable %s
+FAILfailed to disable usb debugging %d
+INFOdisable-usb-debugging: %s
+unable to get a real pram. create a dummy pram buffer
+INFOramdump sha256 dump disabled
+FAILfailed to enable charge %d
+failed to create gpt partition table
+INFOfailed to disable uart with error = %d
+Unable to find panel driver, use emul panel
+failed to configure kernel load address
+FAILfailed to disable dtbdump %d
+INFOpKVM is %s (fastboot=%s misc=%s)
+INFOpacked partition table corrupted
+INFOufs_provision [enable|disable]
+Update %s enabled
+ androidboot.hw.soc.pkg_mode=%01x
+ABL Force Early Reboot
+   <DBGC IPC fail - no further info available>
+Fastboot/Power1440.bmp
+bad page table paddr 0x%lx
+failed to disable charger %d
+boot-fastboot
+FAILboard_get_sota_enabled failed %d
+INFOramdump compression enabled
+INFOramdump [enable|storage|usb]
+Unable to update flood entry hit in misc. Error code: %d
+ androidboot.ramdump.encryption=%s
+FAILunable to get surface info
+get-abl-enabled
+ndef_nfcee_enable failed. Status = %d
+liblpc: invalid metadata: header->header_size > table->metadata_size
+CM PROVISION ENABLE error 0x%x
+androidboot.
+FAILfailed to disable kcmdline-test %d
+ androidboot.bootcrumbs
+reboot,early,abl
+early abl, wipe NS memory and reboot
+ramdump is disabled: secure device
+failed to update fastboot ok flag %d
+
+===== COMPLETE: NO INPUTS MODIFIED =====
+REPORT=/home/builder/husky-uboot-launch-contract-20261208T235754Z/inspection.txt
