@@ -1,0 +1,332 @@
+HUSKY U-BOOT — AI CONTINUATION / ENGINEERING HANDOFF
+====================================================
+Generated: 20261209T091618Z
+Target: Pixel 8 Pro Husky / Tensor G3 / Zuma / GS301
+Evidence repository: mikethi/husky-uboot-build-evidence
+
+PURPOSE
+-------
+This document transfers the technical findings, reasoning, operating
+constraints, source-tree quirks, and next steps to another AI assistant
+or engineer. It is intended to prevent repeated work, unsupported
+assumptions, unsafe memory choices, and accidental repository changes.
+
+====================================================
+A. NON-NEGOTIABLE WORKING RULES
+====================================================
+
+1. READ-ONLY BY DEFAULT
+   - No source modifications unless explicitly authorized.
+   - No build/rebuild unless explicitly authorized.
+   - No device access, flash, reboot, bootloader unlock, or storage writes
+     unless explicitly authorized.
+   - No staging, committing, pushing, or publishing project source.
+   - Evidence publication is allowed only to the authorized private
+     repository mikethi/husky-uboot-build-evidence, and only for reports.
+
+2. REPOSITORY SAFETY
+   - GitHub is the source of truth for remote comparisons.
+   - Confirm origin URL, branch, and remote HEAD before publication.
+   - Do not push to upstream derekross or other project repositories.
+   - Preserve existing dirty files and untracked evidence.
+   - Stage only the exact report intended for publication.
+   - Never use git add -A or blindly stage a directory.
+   - Do not modify main project source branches.
+   - Do not assume an exported source snapshot is a Git checkout.
+
+3. REPORTING
+   - Use UTC timestamps.
+   - Generate full timestamped .txt reports and console logs.
+   - Record SHA-256 hashes and exact input paths.
+   - Distinguish CONFIRMED, SUPPORTED, HYPOTHESIS, and NOT_ESTABLISHED.
+   - Preserve original logs and evidence.
+   - Normalize whitespace only in generated report copies.
+   - Do not alter source snapshots during report cleanup.
+   - Publish reports using the shared publisher:
+     /home/builder/husky-uboot-build-evidence/scripts/publish-report.sh
+   - The publisher accepts one .txt report per invocation.
+
+4. SCRIPT STYLE
+   - Supply self-executing quoted-heredoc installers.
+   - Use set -Eeuo pipefail and umask 077.
+   - Include chmod +x, restrictive permissions where appropriate,
+     bash -n, and execution.
+   - Print executed commands using Bash xtrace and a useful PS4 prefix.
+   - Do not trace credentials, tokens, or sensitive values.
+   - Include meaningful failure handling and final status.
+   - Avoid broad scans of /home/builder and prune .git, .repo, caches,
+     build outputs, and unrelated trees.
+   - Prefer short, targeted scripts over oversized generic scanners.
+
+====================================================
+B. TARGET AND PROJECT CONTEXT
+====================================================
+
+Hardware target:
+  Google Pixel 8 Pro
+  Board: Husky
+  SoC: Tensor G3 / Zuma / GS301
+
+The current U-Boot source under investigation is an exported/partial
+snapshot at:
+  /home/builder/husky-uboot-targeted-build-20261209T070546Z/source
+
+It did not have a valid Git HEAD during the earlier investigation.
+Do not treat it as a complete or authoritative Git checkout.
+
+Prior build output:
+  /home/builder/husky-uboot-build-20261209T081041Z
+
+Observed generated configuration included:
+  CONFIG_ARM64=y
+  CONFIG_TARGET_HUSKY=y
+  CONFIG_NR_DRAM_BANKS=2
+  CONFIG_BLK=y
+
+The defconfig completed, but the build failed in ARM64 startup assembly.
+
+====================================================
+C. ROOT CAUSE AND REASONING TRAIL
+====================================================
+
+Observed assembler failure:
+  arch/arm/lib/crt0_64.S:83
+
+The unresolved initial-stack expression contained:
+  CFG_SYS_INIT_RAM_ADDR + CFG_SYS_INIT_RAM_SIZE - 400
+
+The investigation followed the macro expansion rather than assuming
+the assembler or compiler was defective.
+
+Findings in the inspected snapshot:
+  - include/configs/husky.h defines DRAM and secure-memory constants.
+  - It does not define CFG_SYS_INIT_RAM_ADDR.
+  - It does not define CFG_SYS_INIT_RAM_SIZE.
+  - CONFIG_HAS_CUSTOM_SYS_INIT_SP_ADDR is disabled in .config.
+  - include/system-constants.h therefore selects the generic expression:
+      CFG_SYS_INIT_RAM_ADDR
+      + CFG_SYS_INIT_RAM_SIZE
+      - GENERATED_GBL_DATA_SIZE
+  - The observed generated global-data reservation is 400 bytes.
+
+Conclusion:
+  The immediate build failure is explained by missing board-specific
+  initial-RAM/stack definitions in the inspected source/configuration.
+
+Do not misdiagnose the 400-byte subtraction as the root cause.
+Do not change it to 0x400.
+Do not insert arbitrary values just to satisfy the assembler.
+
+Important distinction:
+  Fixing macro expansion is not the same as proving that a selected
+  runtime memory region is safe.
+
+====================================================
+D. DRAM AND BOOT-HANDOFF QUIRKS
+====================================================
+
+1. Static versus runtime DRAM:
+   The static board/device-tree view is not necessarily the complete
+   memory map. Earlier evidence indicates boot firmware can supply
+   additional DRAM banks. ABL-added banks and reservations must be
+   considered.
+
+2. CONFIG_NR_DRAM_BANKS:
+   A value of 2 is a U-Boot configuration limit/count setting.
+   It does not independently prove the complete physical memory map,
+   the actual bank count at runtime, or safe stack placement.
+
+3. Secure carveouts:
+   Secure DRAM, Trusty/GSA, firmware, framebuffer, and other reserved
+   regions must be reconciled. A region that appears unused in one
+   static file may be reserved at runtime.
+
+4. Firmware artifacts:
+   A filename or file size does not establish its runtime load address.
+   ELF PT_LOAD segments describe ELF load segments, not necessarily
+   the live firmware handoff.
+   Strings are clues, not proof of addresses or boot protocol.
+
+5. Device trees:
+   A static DTS/DTB may be modified or augmented by earlier boot stages.
+   A DTB found on disk is not automatically the DTB passed to U-Boot.
+
+6. Initial stack timing:
+   The initial stack is needed before normal board initialization.
+   Do not assume that memory becomes usable only because a later
+   board_init_f() routine would initialize it.
+   Establish whether ABL has already initialized the relevant DRAM
+   before U-Boot entry.
+
+7. Image and stack overlap:
+   Account for U-Boot image, BSS, global data, early malloc, stack growth,
+   relocation destination, decompression buffers, firmware and all
+   reservations. Check intervals for overlap, not just start addresses.
+
+====================================================
+E. IMPORTANT SOURCE / TOOL QUIRKS
+====================================================
+
+- The build output directory uses O= and may contain symlinks into
+  the source tree. These do not by themselves prove source modification.
+- A failed make pipeline may report tee as the failing command in an
+  ERR trap even when make was the process that failed.
+- With pipefail, avoid head in pipelines where early pipe closure can
+  create misleading nonzero status. Prefer sed -n for bounded output.
+- grep patterns beginning with hyphens require:
+    grep -- 'PATTERN' FILE
+- A grep error inside an if condition can be mistaken for a successful
+  negative match unless its exit status is explicitly checked.
+- A successful marker scan means only that the tested patterns were
+  not found. It is not proof that all possible secrets are absent.
+- Do not assume an audit ran correctly just because its final status
+  line says PASS. Inspect the actual command exit status and log.
+- Avoid wide find operations under /home/builder. In particular, prune AOSP
+  .repo object stores and Git object directories.
+- Preserve original reports and logs; publication whitespace cleanup
+  must operate on a separate copy.
+
+====================================================
+F. EVIDENCE CLASSIFICATION
+====================================================
+
+CONFIRMED:
+  Directly established by inspected source, generated configuration,
+  exact command output, reproducible hash, or verified repository state.
+
+SUPPORTED:
+  Multiple observations support the interpretation, but a runtime
+  or independent confirmation is still missing.
+
+HYPOTHESIS:
+  Plausible explanation or interpretation that still needs testing.
+
+NOT_ESTABLISHED:
+  Available evidence is insufficient to make the claim.
+
+Never upgrade a hypothesis merely because it is repeated in another
+report. Trace conclusions back to their primary evidence.
+
+====================================================
+G. CURRENT FINDINGS / WHAT IS NOT PROVEN
+====================================================
+
+CONFIRMED:
+  - The inspected Husky header lacks the two generic initial-RAM macros.
+  - The generated config selects the generic stack calculation.
+  - This explains the unresolved assembly expression.
+  - The prior audit reports were published to the authorized private repo.
+  - The reusable report publisher exists in scripts/publish-report.sh.
+
+NOT_ESTABLISHED:
+  - Exact ABL-to-U-Boot entry PC.
+  - Incoming register values and boot protocol.
+  - Complete runtime DRAM bank map at U-Boot entry.
+  - Complete runtime reserved-memory map at U-Boot entry.
+  - Exact U-Boot image load range and relocation behavior.
+  - A safe initial stack address and size.
+  - Full U-Boot UFS controller readiness.
+
+Do not claim that the initial stack issue is fixed.
+Do not select an address from a nominally free DRAM interval.
+
+====================================================
+H. PRIORITIZED NEXT WORK
+====================================================
+
+Priority 1 — establish exact bootloader provenance:
+  Identify the exact matching ABL/XBL/bootloader version and source or
+  symbols. Prefer exact build-matched evidence over unrelated upstream
+  versions or generic Pixel assumptions.
+
+Priority 2 — establish entry contract:
+  Determine how U-Boot is entered, entry PC, execution state, register
+  arguments, cache/MMU state, and which stage initialized DRAM.
+
+Priority 3 — establish runtime memory map:
+  Find authoritative evidence for all DRAM banks and all reserved
+  regions at the instant U-Boot starts.
+
+Priority 4 — establish image placement:
+  Determine U-Boot image range, BSS, relocation destination, early
+  allocations, and all overlapping firmware ranges.
+
+Priority 5 — calculate candidate stack:
+  Only after priorities 1–4, calculate a range with alignment,
+  sufficient size, downward-growth allowance, and proven non-overlap.
+
+Priority 6 — propose a minimal source/configuration change:
+  Present the exact proposed macro/configuration change and evidence
+  before editing. Obtain explicit authorization before modifying source.
+
+Priority 7 — build validation:
+  Only after authorization, build in a separate output directory,
+  preserve the source snapshot, and compare the resulting map and
+  disassembly against the proven memory layout.
+
+====================================================
+I. AI CONTINUATION INSTRUCTIONS
+====================================================
+
+For the next AI assistant or engineer:
+
+1. Read this handoff first.
+2. Read all five linked primary audit reports listed below.
+3. Inspect the exact local source snapshot and build output before
+   asserting that a file or symbol is missing.
+4. Use GitHub as the source of truth for repository comparisons.
+5. Check exact source versions and commit IDs before comparing code.
+6. Do not ask the user to repeat known paths, constraints, or findings.
+7. Do not repeat broad scans already completed.
+8. Do not assume a prior script succeeded without examining its output.
+9. Keep confirmed facts separate from hypotheses.
+10. Explain why each proposed action is safe and what evidence supports it.
+11. Prefer repository comparison and source analysis over generating
+    another script when the existing evidence can answer the question.
+12. If a script is needed, make it targeted, read-only by default,
+    self-executing, traced, timestamped, hashed, and publish through
+    the shared wrapper when the output is an authorized report.
+13. Never invent a stack address, load address, memory reservation,
+    bootloader behavior, or device capability.
+14. Stop and ask for authorization before source modification, builds,
+    device interaction, or any operation outside the stated scope.
+
+The user's priority is a correct, evidence-backed Husky implementation,
+not merely making the current build error disappear.
+
+====================================================
+J. PRIMARY REPORTS
+====================================================
+
+FILE: husky-init-ram-macro-audit-20261209T082206Z.txt
+497bffc535aead42aab57ddcf1917c99f6f841e2234b3d4e480349d48c344657  /home/builder/husky-uboot-build-evidence/reports/husky-init-ram-macro-audit-20261209T082206Z.txt
+
+FILE: husky-early-memory-audit-20261209T084441Z.txt
+2e5866e95203b3ff9c3411682900d866750180f6540117db56b16df8c76ad785  /home/builder/husky-uboot-build-evidence/reports/husky-early-memory-audit-20261209T084441Z.txt
+
+FILE: husky-memory-placement-20261209T085133Z.txt
+188f88c92336756522807cba547ac0ef6866c661fd69caaf0c36fd0832f4b32e  /home/builder/husky-uboot-build-evidence/reports/husky-memory-placement-20261209T085133Z.txt
+
+FILE: husky-boot-handoff-20261209T090607Z.txt
+49e0ff16d4cbca0d3c23aff28cbb17f3c4acea0116c57570b74194b810a59bd1  /home/builder/husky-uboot-build-evidence/reports/husky-boot-handoff-20261209T090607Z.txt
+
+FILE: husky-runtime-handoff-20261209T091012Z.txt
+562f79c268946ba56438b0fd81a731ce690344ae974e283b16efedbb1b51332f  /home/builder/husky-uboot-build-evidence/reports/husky-runtime-handoff-20261209T091012Z.txt
+
+====================================================
+K. REFERENCE MATERIAL
+====================================================
+
+U-Boot Kconfig explanation of HAS_CUSTOM_SYS_INIT_SP_ADDR:
+https://github.com/u-boot/u-boot/blob/main/Kconfig
+
+Android U-Boot system-constants.h example:
+https://android.googlesource.com/platform/external/u-boot/+/e25919d3a133b78691b7287db3f461db74be0562/include/system-constants.h
+
+U-Boot README discussion of initial RAM:
+https://github.com/u-boot/u-boot/blob/master/README
+
+These are explanatory references. They do not prove the exact Husky
+vendor boot chain or the correct Husky runtime stack location.
+
+END OF AI HANDOFF
