@@ -1,0 +1,78 @@
+[2026-12-09T06:50:34Z] ===== HUSKY U-BOOT BUILD / PREFLIGHT =====
+[2026-12-09T06:50:34Z] READ_ONLY_POLICY=yes
+[2026-12-09T06:50:34Z] LOCAL_ONLY=yes
+[2026-12-09T06:50:34Z] SOURCE_MODIFIED=no
+[2026-12-09T06:50:34Z] DEVICE_TOUCHED=no
+[2026-12-09T06:50:34Z] FLASHED=no
+[2026-12-09T06:50:34Z] REBOOTED=no
+[2026-12-09T06:50:34Z] PUBLISHED=no
+[2026-12-09T06:50:34Z] STAMP=20261209T065034Z
+[2026-12-09T06:50:34Z] SOURCE_SNAPSHOT=/home/builder/husky-uboot-dram-api-v2-20261208T165736Z/source
+[2026-12-09T06:50:34Z] WORKTREE=/home/builder/husky-uboot-targeted-build-20261209T065034Z/source
+[2026-12-09T06:50:34Z] OUTPUT=/home/builder/husky-uboot-targeted-build-20261209T065034Z/output
+[2026-12-09T06:50:34Z] REPORT=/home/builder/husky-uboot-local-reports/husky-uboot-build-20261209T065034Z.txt
+[2026-12-09T06:50:34Z] ===== SOURCE SNAPSHOT IDENTITY =====
+[2026-12-09T06:50:34Z] SOURCE_TYPE=standalone_U-Boot_snapshot
+[2026-12-09T06:50:34Z] SOURCE_GIT_METADATA=not_applicable
+[2026-12-09T06:50:34Z] SOURCE_LOCAL_DOT_GIT=no
+[2026-12-09T06:50:34Z] PARENT_GIT_DISCOVERY=ignored
+[2026-12-09T06:50:34Z] PARENT_GIT_ROOT=/home/builder
+[2026-12-09T06:50:35Z] SOURCE_TIMESTAMP=2026-12-09 00:19:37.529891124 -0500
+[2026-12-09T06:50:35Z] SOURCE_CONFIG_PRESENT=yes
+[2026-12-09T06:50:35Z] SOURCE_CONFIG_OLD_PRESENT=yes
+[2026-12-09T06:50:35Z] SOURCE_MANIFEST_WILL_IDENTIFY_SNAPSHOT=yes
+[2026-12-09T06:50:35Z] ===== SOURCE HASH MANIFEST =====
+393d035b01f9b301de3cfa10eb365be1dd336acb86a4334655ae1dace1567361  /home/builder/husky-uboot-targeted-build-20261209T065034Z/source-manifest.sha256
+[2026-12-09T06:52:55Z] ===== TOOLCHAIN =====
+/usr/bin/make
+/usr/bin/gcc
+/usr/bin/sha256sum
+/usr/bin/cp
+/usr/bin/find
+/usr/bin/sort
+/usr/bin/aarch64-linux-gnu-gcc
+aarch64-linux-gnu-gcc (Ubuntu 15.2.0-16ubuntu1) 15.2.0
+GNU Make 4.4.1
+[2026-12-09T06:52:56Z] ===== CREATE DISPOSABLE SOURCE COPY =====
+[2026-12-09T06:53:04Z] ===== DRAM API INPUT AUDIT =====
+464-	 */
+465-	struct {			/* RAM configuration */
+466-		phys_addr_t start;
+467-		phys_size_t size;
+468:	} dram[CONFIG_NR_DRAM_BANKS];
+469-};
+470-#ifndef DO_DEPS_ONLY
+471-static_assert(sizeof(struct global_data) == GD_SIZE);
+472-#endif
+10:CONFIG_NR_DRAM_BANKS=2
+[2026-12-09T06:53:04Z] ===== DRAM SYMBOL REFERENCES =====
+/home/builder/husky-uboot-targeted-build-20261209T065034Z/source/board/google/husky/husky.c:35:gd->dram[0].start = HUSKY_DRAM_BANK0_BASE;
+/home/builder/husky-uboot-targeted-build-20261209T065034Z/source/board/google/husky/husky.c:36:gd->dram[0].size = HUSKY_DRAM_BANK0_SIZE;
+/home/builder/husky-uboot-targeted-build-20261209T065034Z/source/board/google/husky/husky.c:38:gd->dram[1].start = HUSKY_DRAM_BANK1_BASE;
+/home/builder/husky-uboot-targeted-build-20261209T065034Z/source/board/google/husky/husky.c:39:gd->dram[1].size = HUSKY_DRAM_BANK1_SIZE;
+/home/builder/husky-uboot-targeted-build-20261209T065034Z/source/board/google/husky/husky.c:48:HUSKY_DRAM_BANK0_BASE,
+/home/builder/husky-uboot-targeted-build-20261209T065034Z/source/board/google/husky/husky.c:49:HUSKY_DRAM_BANK1_BASE,
+/home/builder/husky-uboot-targeted-build-20261209T065034Z/source/board/google/husky/husky.c:52:HUSKY_DRAM_BANK0_SIZE,
+/home/builder/husky-uboot-targeted-build-20261209T065034Z/source/board/google/husky/husky.c:53:HUSKY_DRAM_BANK1_SIZE,
+/home/builder/husky-uboot-targeted-build-20261209T065034Z/source/include/configs/husky.h:26:#define HUSKY_DRAM_BANK0_BASE    HUSKY_DRAM_BASE
+/home/builder/husky-uboot-targeted-build-20261209T065034Z/source/include/configs/husky.h:27:#define HUSKY_DRAM_BANK0_SIZE    (SECURE_DRAM_BASE - HUSKY_DRAM_BASE)
+/home/builder/husky-uboot-targeted-build-20261209T065034Z/source/include/configs/husky.h:28:#define HUSKY_DRAM_BANK1_BASE    SECURE_DRAM_END
+/home/builder/husky-uboot-targeted-build-20261209T065034Z/source/include/configs/husky.h:29:#define HUSKY_DRAM_BANK1_SIZE    (HUSKY_DRAM_END - HUSKY_DRAM_BANK1_BASE)
+/home/builder/husky-uboot-targeted-build-20261209T065034Z/source/include/configs/husky.h:30:#define HUSKY_DRAM_USABLE_SIZE   (HUSKY_DRAM_BANK0_SIZE + HUSKY_DRAM_BANK1_SIZE)
+[2026-12-09T06:53:04Z] ===== DRAM LAYOUT STATUS =====
+[2026-12-09T06:53:04Z] PHYSICAL_BANKS=6 (prior live-DT research)
+[2026-12-09T06:53:04Z] PHYSICAL_RAM_TOTAL=12GiB (prior live-DT research)
+[2026-12-09T06:53:04Z] RESERVED_MEMORY_ENTRIES=51 (prior live-DT research)
+[2026-12-09T06:53:04Z] TWO_BANK_LAYOUT_VALIDATED=no
+[2026-12-09T06:53:04Z] RESERVATION_OVERLAP_VALIDATED=no
+[2026-12-09T06:53:04Z] NOTE=Compilation does not prove complete physical RAM representation.
+[2026-12-09T06:53:04Z] ===== CONFIGURE HUSKY =====
+make: Entering directory '/home/builder/husky-uboot-targeted-build-20261209T065034Z/source'
+  HOSTCC  scripts/basic/fixdep
+***
+*** The source tree is not clean, please run 'make mrproper'
+*** in /home/builder/husky-uboot-targeted-build-20261209T065034Z/source
+***
+make[1]: *** [/home/builder/husky-uboot-targeted-build-20261209T065034Z/source/Makefile:624: outputmakefile] Error 1
+make: *** [Makefile:179: __sub-make] Error 2
+make: Leaving directory '/home/builder/husky-uboot-targeted-build-20261209T065034Z/source'
