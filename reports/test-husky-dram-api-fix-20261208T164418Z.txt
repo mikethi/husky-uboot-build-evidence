@@ -1,0 +1,4 @@
+
+[16:44:18Z] ACTION: Verify previous isolated candidate
+
+[16:44:18Z] ACTION: Create new isolated candidate and report directory
