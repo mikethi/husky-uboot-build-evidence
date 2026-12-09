@@ -1,0 +1,75 @@
+HUSKY U-BOOT DISPOSABLE SOURCE COPY DIAGNOSIS
+UTC_TIMESTAMP=20261209T070302Z
+BUILD_SCRIPT=/home/builder/build-verify-husky-uboot.sh
+BUILD_SCRIPT_SHA256=95f201f9232a03773ece56ba8bc011820cade9e88429c68708cb462e8d9486be
+
+===== SOURCE-COPY AND CONFIGURE SCRIPT EXCERPT =====
+75-
+76-"${CROSS_COMPILE}gcc" --version | head -n 1
+77-make --version | head -n 1
+78-
+79-log "===== CREATE DISPOSABLE SOURCE COPY ====="
+80:cp -a "$SRC" "$BUILD_SRC"
+81-mkdir -p "$OUT"
+82-
+83:[[ -f "$BUILD_SRC/configs/husky_defconfig" ]] ||
+84-    die "Husky defconfig missing"
+85-
+86-log "===== DRAM API INPUT AUDIT ====="
+87-GD="$BUILD_SRC/include/asm-generic/global_data.h"
+88:DEF="$BUILD_SRC/configs/husky_defconfig"
+89-BOARD="$BUILD_SRC/board/google/husky"
+90-
+91-[[ -f "$GD" ]] || die "global_data.h missing"
+92:[[ -f "$DEF" ]] || die "husky_defconfig missing"
+93-[[ -d "$BOARD" ]] || die "Husky board directory missing"
+94-
+95-grep -n -C 4 'dram\[CONFIG_NR_DRAM_BANKS\]' "$GD" || true
+96-grep -n 'CONFIG_NR_DRAM_BANKS' "$DEF" || true
+97-
+98-log "===== DRAM SYMBOL REFERENCES ====="
+99-grep -RInE \
+100-    'HUSKY_DRAM_BANK[01]_(BASE|SIZE)|gd->dram\[[01]\]\.(start|size)|bi_dram' \
+101-    "$BOARD" "$BUILD_SRC/include/configs/husky.h" \
+102-    "$BUILD_SRC/include/system-constants.h" 2>/dev/null || true
+103-
+104-log "===== DRAM LAYOUT STATUS ====="
+--
+110-log "NOTE=Compilation does not prove complete physical RAM representation."
+111-
+112-log "===== CONFIGURE HUSKY ====="
+113-make -C "$BUILD_SRC" O="$OUT" \
+114-    CROSS_COMPILE="$CROSS_COMPILE" \
+115:    husky_defconfig
+116-
+117-grep -E '^(CONFIG_NR_DRAM_BANKS|CONFIG_SYS_TEXT_BASE|CONFIG_SYS_INIT_SP_ADDR)=' \
+118-    "$OUT/.config" || true
+119-
+120-if ! grep -qx 'CONFIG_NR_DRAM_BANKS=2' "$OUT/.config"; then
+121-    die "Expected CONFIG_NR_DRAM_BANKS=2 not present in generated config"
+122-fi
+123-
+124-log "===== BUILD HUSKY BOARD OBJECT ====="
+125-make -C "$BUILD_SRC" O="$OUT" \
+126-    CROSS_COMPILE="$CROSS_COMPILE" \
+127-    -j1 board/google/husky/husky.o
+
+===== FINDING =====
+The script copies the snapshot with cp -a at line 80.
+It creates the output directory immediately afterward.
+It does not run make mrproper on the disposable copy before configuration.
+The subsequent husky_defconfig invocation therefore encounters generated
+configuration state carried into the copied source tree.
+
+===== SAFE CORRECTION =====
+Run make -C "$BUILD_SRC" mrproper after cp -a and before configuration.
+This must operate only on BUILD_SRC, never the original SRC snapshot.
+Keep the out-of-tree output directory separate.
+
+===== CHANGE STATUS =====
+BUILD_SCRIPT_MODIFIED=no
+SOURCE_SNAPSHOT_MODIFIED=no
+BUILD_RERUN=no
+DEVICE_TOUCHED=no
+FLASH_OR_PARTITION_WRITE=no
+This report records diagnosis only; it does not change project files.
