@@ -1,0 +1,182 @@
+HUSKY U-BOOT CONSOLIDATED MEMORY AND STARTUP FINDINGS
+====================================================
+
+Generated UTC: 20261209T091559Z
+Target: Google Pixel 8 Pro / Husky / Tensor G3 / Zuma
+Evidence repository: mikethi/husky-uboot-build-evidence
+Status: READ-ONLY RESEARCH; NO SOURCE MODIFICATION
+
+PURPOSE
+-------
+Consolidate the December 9, 2026 investigations into the Husky U-Boot
+initial-stack assembly failure, DRAM layout, memory reservations,
+firmware load/entry evidence, and remaining prerequisites for selecting
+a safe initial stack region.
+
+1. CONFIRMED BUILD FAILURE
+--------------------------
+The Husky AArch64 U-Boot build generated its defconfig successfully.
+The generated configuration included:
+  CONFIG_ARM64=y
+  CONFIG_TARGET_HUSKY=y
+  CONFIG_NR_DRAM_BANKS=2
+  CONFIG_BLK=y
+
+Assembly then failed in arch/arm/lib/crt0_64.S at the initial stack
+expression. The unresolved expression included:
+  CFG_SYS_INIT_RAM_ADDR + CFG_SYS_INIT_RAM_SIZE - 400
+
+The failure is not evidence of a compiler or linker defect. The
+investigation traced the unresolved symbols through the stack macro
+expansion.
+
+2. CONFIRMED ROOT CAUSE
+-----------------------
+The inspected Husky board header defines DRAM and secure-memory
+constants, including CFG_SYS_SDRAM_BASE, but does not define:
+  CFG_SYS_INIT_RAM_ADDR
+  CFG_SYS_INIT_RAM_SIZE
+
+The generated configuration does not enable:
+  CONFIG_HAS_CUSTOM_SYS_INIT_SP_ADDR
+
+Consequently, include/system-constants.h selects the generic initial
+stack calculation based on the missing initial-RAM address and size.
+That unresolved expression reaches the assembler.
+
+The -400 term is the generated global-data reservation in the observed
+expression. It is not, by itself, the root cause.
+
+Finding: MISSING BOARD INITIAL-RAM/STACK DEFINITIONS.
+Evidence classification: CONFIRMED for the inspected source snapshot
+and generated configuration.
+
+3. DRAM AND RESERVATION FINDINGS
+-------------------------------
+The Husky board header contains DRAM and secure-memory layout
+definitions. The inspected static device-tree/source view is not a
+complete proof of the runtime memory map.
+
+Earlier evidence indicates that boot firmware can provide additional
+DRAM banks beyond the static first-bank declaration. Therefore:
+  - Static board constants are not a complete runtime reservation map.
+  - CONFIG_NR_DRAM_BANKS=2 does not prove the full physical map.
+  - Secure carveouts and firmware reservations must be reconciled.
+  - A nominally unused address range is not automatically safe for a
+    stack.
+
+The upper end of a statically declared DRAM bank is only a boundary
+clue. It does not establish a usable stack range.
+
+4. LOAD ADDRESS AND BOOT HANDOFF
+-------------------------------
+The December 9 memory-placement and boot-handoff audits gathered
+source, build, firmware inventory, and device-tree evidence.
+
+Those audits do not, by themselves, establish all of the following
+at the instant U-Boot begins execution:
+  - The actual U-Boot entry PC.
+  - Incoming register values and boot protocol.
+  - The complete ABL-provided DRAM bank map.
+  - Runtime reservations and secure-world carveouts.
+  - The exact U-Boot image range and relocation destination.
+  - A region guaranteed available for the initial stack.
+
+ELF load segments, firmware strings, static DTS declarations, and
+artifact filenames are clues; none alone proves the live handoff state.
+
+Finding: A SAFE INITIAL STACK REGION HAS NOT BEEN ESTABLISHED.
+
+5. RELATED U-BOOT / UFS READINESS BOUNDARY
+-----------------------------------------
+The earlier targeted UFS audit found that the inspected source snapshot
+was incomplete and lacked several expected UFS controller source files.
+Linux UFS support is not proof of equivalent U-Boot support.
+
+UFS boot readiness therefore remains NOT_ESTABLISHED by that audit.
+This is a separate issue from the current initial-stack assembly failure.
+
+6. CURRENT ENGINEERING DECISION
+-------------------------------
+Do NOT assign arbitrary values to:
+  CFG_SYS_INIT_RAM_ADDR
+  CFG_SYS_INIT_RAM_SIZE
+
+Do NOT infer a stack address from the DRAM base, bank size, or a
+firmware string.
+
+Do NOT rebuild with guessed values.
+
+The immediate failure is understood, but the correct board-specific
+initial stack configuration remains unresolved.
+
+7. REQUIRED EVIDENCE BEFORE A STACK FIX
+---------------------------------------
+A defensible stack configuration requires:
+
+  1. Verified U-Boot entry PC and incoming register/boot protocol.
+  2. Verified runtime DRAM banks at U-Boot entry.
+  3. Verified ABL/XBL and secure-world reserved regions.
+  4. U-Boot image location, image footprint, and relocation behavior.
+  5. Proof that the proposed stack does not overlap any image,
+     firmware, reserved-memory, or secure-memory range.
+  6. Appropriate alignment and a justified stack size.
+
+Only after these are established should a board-specific stack
+definition be proposed and separately reviewed.
+
+8. AUDIT REPORTS AND CHECKSUMS
+------------------------------
+The following source reports are included as evidence references.
+Their SHA-256 values are calculated from the local published copies.
+
+REPORT: husky-init-ram-macro-audit-20261209T082206Z.txt
+497bffc535aead42aab57ddcf1917c99f6f841e2234b3d4e480349d48c344657  /home/builder/husky-uboot-build-evidence/reports/husky-init-ram-macro-audit-20261209T082206Z.txt
+
+REPORT: husky-early-memory-audit-20261209T084441Z.txt
+2e5866e95203b3ff9c3411682900d866750180f6540117db56b16df8c76ad785  /home/builder/husky-uboot-build-evidence/reports/husky-early-memory-audit-20261209T084441Z.txt
+
+REPORT: husky-memory-placement-20261209T085133Z.txt
+188f88c92336756522807cba547ac0ef6866c661fd69caaf0c36fd0832f4b32e  /home/builder/husky-uboot-build-evidence/reports/husky-memory-placement-20261209T085133Z.txt
+
+REPORT: husky-boot-handoff-20261209T090607Z.txt
+49e0ff16d4cbca0d3c23aff28cbb17f3c4acea0116c57570b74194b810a59bd1  /home/builder/husky-uboot-build-evidence/reports/husky-boot-handoff-20261209T090607Z.txt
+
+REPORT: husky-runtime-handoff-20261209T091012Z.txt
+562f79c268946ba56438b0fd81a731ce690344ae974e283b16efedbb1b51332f  /home/builder/husky-uboot-build-evidence/reports/husky-runtime-handoff-20261209T091012Z.txt
+
+Published evidence history:
+  Macro audit:
+    reports/husky-init-ram-macro-audit-20261209T082206Z.txt
+    commit 747fea8d00623cc2b09f80631e0d230bf0913a99
+
+  Early-memory audit:
+    reports/husky-early-memory-audit-20261209T084441Z.txt
+    commit 6a8ad17cfc6a14fc0cd43f32773a4ae46a33b817
+
+  Memory-placement audit:
+    reports/husky-memory-placement-20261209T085133Z.txt
+    commit 8dcbea0612ed7eba0b3b1115a67dc44f8e93042d
+
+  Boot-handoff audit:
+    reports/husky-boot-handoff-20261209T090607Z.txt
+    commit f17ea57beb72fed4d5da1040550a0013f2d082b1
+
+  Runtime-handoff audit:
+    reports/husky-runtime-handoff-20261209T091012Z.txt
+    commit d84de22842c1f2405a576fca4e0f310ec69354a1
+
+9. SCOPE AND LIMITATIONS
+------------------------
+This document consolidates established findings and explicitly
+preserves unresolved questions. It does not claim that a runtime
+memory map or safe stack region has been proven.
+
+Source snapshot:
+  Exported/partial source snapshot; no valid Git HEAD was detected
+  during the earlier build investigation.
+
+No source files were edited by this consolidation.
+No build, flash, reboot, or device operation was performed.
+
+END OF FINDINGS
