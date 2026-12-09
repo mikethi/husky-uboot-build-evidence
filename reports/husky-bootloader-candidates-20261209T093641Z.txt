@@ -1,0 +1,45 @@
+HUSKY BOOTLOADER CANDIDATE AUDIT
+UTC=20261209T093641Z
+Base inventory: /home/builder/husky-bootchain-provenance-20261209T092245Z/husky-bootchain-provenance-20261209T092245Z.txt
+Firmware root: /mnt/c/husky_native_runtime/husky_native_runtime/firmware
+
+SCOPE
+- Candidate paths are selected from the previously recorded inventory.
+- File metadata and hashes are re-read from the current local files.
+- ELF metadata is inspected where tools and file formats permit.
+- Names, strings and ELF metadata do not prove execution or handoff.
+- No stack address is approved by this audit.
+
+BASE INVENTORY HASH
+2624024e2d384d09b3451b16018750c09103ff6e6ad2207969bd850b169e58b3  /home/builder/husky-bootchain-provenance-20261209T092245Z/husky-bootchain-provenance-20261209T092245Z.txt
+
+CANDIDATE SELECTION
+Name patterns: ABL, XBL, SBL, UEFI, bootloader, TZ, HYP, AOP,
+RPM, DDR/DRAM, DEVCFG, DEVINFO, QUPv3 and ImageFV.
+Also include files identified as ELF or PE32 by the file utility.
+
+============================================================
+AUDIT SUMMARY
+============================================================
+INVENTORY_PATHS=1607
+CANDIDATES=0
+ELF_CANDIDATES=0
+MISSING_CANDIDATES=0
+
+UNRESOLVED QUESTIONS
+1. Which exact ABL/XBL build matches the firmware set and device?
+2. Which executable or firmware component launches U-Boot?
+3. What is the actual U-Boot entry PC and incoming register state?
+4. Does ABL initialize and validate DRAM before U-Boot entry?
+5. What is the complete runtime DRAM and reserved-memory map?
+6. What are the live U-Boot image, BSS, allocation and relocation ranges?
+7. Which candidate stack interval is proven non-overlapping?
+
+RESULT
+CANDIDATE_INVENTORY=COMPLETE
+ABL_XBL_HANDOFF=NOT_ESTABLISHED
+RUNTIME_DRAM_MAP=NOT_ESTABLISHED
+STACK_ADDRESS=NOT_ESTABLISHED
+SOURCE_CHANGES=NONE
+BUILD=NOT_RUN
+DEVICE_ACCESS=NONE
