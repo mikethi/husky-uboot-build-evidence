@@ -1,0 +1,1795 @@
+===== CONFIGURE AND RESUME HUSKY U-BOOT BUILD =====
+SOURCE=/home/builder/husky-uboot-dram-api-v2-20261208T165736Z/source
+WORK=/home/builder/husky-uboot-configure-build-20261209T051704Z
+LOG=/home/builder/husky-uboot-configure-build-20261209T051704Z/configure-build-20261209T051704Z.txt
+CROSS_COMPILE=aarch64-linux-gnu-
+
+POLICY: isolated candidate; serial build; no device operations;
+no source-tree publication, staging, commit, or push.
+
+===== 1. SOURCE IDENTITY =====
+HEAD
+?? "../../!h\264\034\273\274\340\321*d"
+?? ../../(
+?? ../../-not
+?? ../../-o
+?? ../../-print
+?? ../../.bash_history
+?? ../../.bash_logout
+?? ../../.bashrc
+?? ../../.cache/
+?? ../../.cargo/
+?? ../../.config/
+?? ../../.gitconfig
+?? ../../.gradle/
+?? ../../.grapheneos-husky-gki61176-historical-source-v6-20260923-101827/
+?? ../../.grapheneos-husky-gki61176-historical-source-v7-20260923-102552/
+?? ../../.grapheneos-husky-gki61176-historical-source-v8-20260923-102706/
+?? ../../.grapheneos-husky-gki61176-history-v4-20260923-101342/
+?? ../../.grapheneos-husky-gki61176-history-v5-20260923-101456/
+?? ../../.landscape/
+?? ../../.lesshst
+?? ../../.local/
+?? ../../.motd_shown
+?? ../../.omamobile-docker-wrapper.vEV5K8/
+?? ../../.profile
+?? ../../.python_history
+?? ../../.repo_.gitconfig.json
+?? ../../.repoconfig/
+?? ../../.ssh/
+?? ../../.swp
+?? ../../.viminfo
+?? ../../.wget-hsts
+?? "../../8R\200\004"
+?? "../../8\377\304\325\003\301W\374\031w\277\3137\242\341\300j\352\232"
+?? ../../BASH
+?? ../../Find-NetRoute
+?? ../../Format-List
+?? ../../Format-Table
+?? ../../Get-NetConnectionProfile
+?? ../../Get-Service
+?? ../../Get-WinEvent
+?? "../../I\377\374"
+?? ../../Level
+?? ../../LogName
+?? "../../Q\203\244b\352\034~$\203w#vu\372]h\2548\017\363"
+?? "../../R7\232\262T\355\322x\352j\227J\340\370Z\202$\027\001\315\322"
+?? ../../Section
+?? ../../Select-Object
+?? ../../SensorHubV2.patch
+?? ../../Sort-Object
+?? "../../V#o3=*\346\231"
+?? ../../Write-Host
+?? ../../__pycache__/
+?? ../../a0
+?? ../../acquire-grapheneos-a17-husky-source-v1-live.txt
+?? ../../acquire-grapheneos-a17-husky-source-v1.sh
+?? ../../add-earlgrey-plan-evidence.sh
+?? ../../add-husky-dtb-plan-evidence.sh
+?? ../../add-husky-uwb-research.sh
+?? ../../add-zuma-bazel-real-values-plan.sh
+?? ../../advance-earlgrey-work-planning.sh
+?? ../../android-source-root-locator-v1-20260923-103705.txt
+?? ../../android/
+?? ../../android14-aoc-acpm-metadata-20261201-154833/
+?? ../../android14-aoc-daemon-insmod-20261201-155017/
+?? ../../android14-aoc-init-trace-20261201-154933/
+?? ../../android14-aoc-loader-20261201-155138/
+?? ../../android14-aoc-loader-layout-20261201-155413/
+?? ../../android14-aoc-loader-tight-20261201-155319/
+?? ../../android14-module-forensics-20261201-152405/
+?? ../../android17-grapheneos-husky/
+?? ../../android_kernel_google_tensynos-16.0.0/
+?? ../../aoc-acpm-transport-20261201-154733/
+?? ../../aoc-acpm-transport-20261205-040004/
+?? ../../aoc-acpm-transport-evidence-20261205T040140.txt
+?? ../../aoc-firmware-request-inspect-20261201-160339/
+?? ../../aoc-firmware-request-path-20261201-155450/
+?? ../../aoc-firmware-request-trace-20261201-155752/
+?? ../../aoc-firmware-trigger-20261201-160120/
+?? ../../aosp-husky/
+?? ../../apply-pr1107-nfc-candidate-v2.sh
+?? ../../apply-pr1107-nfc-candidate-v3.sh
+?? ../../apply-pr1107-nfc-candidate.sh
+?? ../../apply-pr1107-usb-candidate.sh
+?? ../../apply-zuma-rootless-build-fix.sh
+?? ../../audit-accidental-verilator-clone.sh
+?? ../../audit-all-omamobile-dts-prs.sh
+?? ../../audit-android-source-root-locator-v1-live.txt
+?? ../../audit-android-source-root-locator-v1.sh
+?? ../../audit-android-source-root-locator-v2-live.txt
+?? ../../audit-android-source-root-locator-v2.sh
+?? ../../audit-android14-aoc-acpm-runtime-metadata.sh
+?? ../../audit-android14-mailbox-aoc-modules.sh
+?? ../../audit-derekross-omamobile-husky-prs.sh
+?? ../../audit-earlgrey-build-preflight.sh
+?? ../../audit-earlgrey-container-next-step.sh
+?? ../../audit-earlgrey-edn-extraction.sh
+?? ../../audit-earlgrey-existing-evidence.sh
+?? ../../audit-existing-husky-kernel-config.sh
+?? ../../audit-grapheneos-a17-source-plan-v1-live.txt
+?? ../../audit-grapheneos-a17-source-plan-v1.sh
+?? ../../audit-grapheneos-a17-source-plan-v2-live.txt
+?? ../../audit-grapheneos-a17-source-plan-v2.sh
+?? ../../audit-grapheneos-husky-61176-provenance-v1-live.txt
+?? ../../audit-grapheneos-husky-61176-provenance-v1.sh
+?? ../../audit-grapheneos-husky-gki61176-a17-v1.sh
+?? ../../audit-grapheneos-husky-gki61176-historical-source-v6-live.txt
+?? ../../audit-grapheneos-husky-gki61176-historical-source-v6.sh
+?? ../../audit-grapheneos-husky-gki61176-historical-source-v7-live.txt
+?? ../../audit-grapheneos-husky-gki61176-historical-source-v7.sh
+?? ../../audit-grapheneos-husky-gki61176-historical-source-v8-live.txt
+?? ../../audit-grapheneos-husky-gki61176-historical-source-v8.sh
+?? ../../audit-grapheneos-husky-gki61176-history-v4-live.txt
+?? ../../audit-grapheneos-husky-gki61176-history-v4.sh
+?? ../../audit-grapheneos-husky-gki61176-history-v5-live.txt
+?? ../../audit-grapheneos-husky-gki61176-history-v5.sh
+?? ../../audit-grapheneos-husky-gki61176-provenance-v3-live.txt
+?? ../../audit-grapheneos-husky-gki61176-provenance-v3.sh
+?? ../../audit-grapheneos-husky-kernel-identity-v2-live.txt
+?? ../../audit-grapheneos-husky-kernel-identity-v2.1-live.txt
+?? ../../audit-grapheneos-husky-kernel-identity-v2.1.sh
+?? ../../audit-grapheneos-husky-kernel-identity-v2.sh
+?? ../../audit-grapheneos-husky-kernel-identity-v3-live.txt
+?? ../../audit-grapheneos-husky-kernel-identity-v3.sh
+?? ../../audit-grapheneos-husky-prebuilt-consumer-wiring-v1-live.txt
+?? ../../audit-grapheneos-husky-prebuilt-consumer-wiring-v1.sh
+?? ../../audit-husky-aoc-uwb-api.sh
+?? ../../audit-husky-binary-source.sh
+?? ../../audit-husky-build-artifacts.sh
+?? ../../audit-husky-cp1a-bootchain.sh
+?? ../../audit-husky-device-tree-bootstrap-v1-20260923-093539.txt
+?? ../../audit-husky-device-tree-bootstrap-v1-latest.log
+?? ../../audit-husky-device-tree-bootstrap-v1.sh
+?? ../../audit-husky-ipc-kernel-trace.sh
+?? ../../audit-husky-kernel-generator-v1-latest.txt
+?? ../../audit-husky-kernel-generator-v1.sh
+?? ../../audit-husky-live-firmware.sh
+?? ../../audit-husky-modules.sh
+?? ../../audit-husky-native-port-source-crossref.sh
+?? ../../audit-husky-pr-integration.sh
+?? ../../audit-husky-pr1107-staged-patch.sh
+?? ../../audit-husky-prebuilt-kernel-dtb-v1-20260923-093846.txt
+?? ../../audit-husky-prebuilt-kernel-dtb-v1.sh
+?? ../../audit-husky-providence-source-comparison.py
+?? ../../audit-husky-providence-zip.py
+?? ../../audit-husky-providence.sh
+?? ../../audit-husky-qm35-consumer-chain.sh
+?? ../../audit-husky-security-transports.sh
+?? ../../audit-husky-st54l-wireless-relevance.sh
+?? ../../audit-husky-transport-source-coverage.sh
+?? ../../audit-husky-uboot-ufs-recovery-v2.sh
+?? ../../audit-husky-ufs-pinctrl-inheritance.sh
+?? ../../audit-husky-ufs-pinctrl-pm-final.sh
+?? ../../audit-husky-ufs-pr224-result.sh
+?? ../../audit-husky-ufs-updater.sh
+?? ../../audit-husky-uwb-chain.sh
+?? ../../audit-husky-uwb-focused.sh
+?? ../../audit-ldfw-contribution-inputs.sh
+?? ../../audit-local-github-merge-v1.sh
+?? ../../audit-local-v7-backup.sh
+?? ../../audit-mikethi-omamobile-fork.sh
+?? ../../audit-nfc-sleep-condition.sh
+?? ../../audit-omamobile-husky-boot-contract-v2.sh
+?? ../../audit-omamobile-husky-boot-contract-v3.sh
+?? ../../audit-omamobile-husky-boot-contract.sh
+?? ../../audit-omamobile-husky-build.sh
+?? ../../audit-omamobile-main-build.sh
+?? ../../audit-omamobile-pr-compatibility.sh
+?? ../../audit-omamobile-real-searches.sh
+?? ../../audit-omamobile-search-efficiency.sh
+?? ../../audit-omarchy-earlgrey-toolchain.sh
+?? ../../audit-opentitan-pinned-toolchain.sh
+?? ../../audit-pixel8pro-aosp-provenance-v1.sh
+?? ../../audit-pixel8pro-avb-usage-flow.sh
+?? ../../audit-pixel8pro-boot-editor-architecture.sh
+?? ../../audit-pixel8pro-boot-vbmeta-blockers-v1-latest.txt
+?? ../../audit-pixel8pro-boot-vbmeta-blockers-v1.sh
+?? ../../audit-pixel8pro-boot-vbmeta-keypath-v1-latest.txt
+?? ../../audit-pixel8pro-boot-vbmeta-keypath-v1.sh
+?? ../../audit-pixel8pro-boot-vbmeta-keypath-v2-latest.txt
+?? ../../audit-pixel8pro-boot-vbmeta-keypath-v2.sh
+?? ../../audit-pixel8pro-bootv3-gki-avb.sh
+?? ../../audit-pixel8pro-bootv4-husky.sh
+?? ../../audit-pixel8pro-gki-producer-consumer.sh
+?? ../../audit-pixel8pro-husky-assumptions.sh
+?? ../../audit-pixel8pro-husky-real-images.sh
+?? ../../audit-pixel8pro-parser-compat-patch-v2.sh
+?? ../../audit-pixel8pro-parser-path-fix-v1.sh
+?? ../../audit-pixel8pro-parser-path-resolution-v3.sh
+?? ../../audit-pixel8pro-parser-path-resolution-v4.sh
+?? ../../audit-pixel8pro-parser-runtime-cwd-v1.sh
+?? ../../audit-pixel8pro-real-v4-avb-descriptors-v2.sh
+?? ../../audit-pixel8pro-relative-paths-v1-latest.txt
+?? ../../audit-pixel8pro-relative-paths-v1.sh
+?? ../../audit-pixel8pro-v4-avb-descriptor-flow.sh
+?? ../../audit-sultan-aoc-mailbox-acpm-suspend.sh
+?? ../../audit-sultan-husky-transports.sh
+?? ../../audit-unhumans-commit-diff-v1-latest.txt
+?? ../../audit-unhumans-commit-diff-v1.sh
+?? ../../audit-unhumans-commit-diff-v2-latest.txt
+?? ../../audit-unhumans-commit-diff-v2.sh
+?? ../../audit-v7-addition-git-history.sh
+?? ../../audit-v7-nested-plan-history.sh
+?? ../../audit-v7-physical-evidence-catalog-20261201-091317.log
+?? ../../audit-v7-physical-evidence-catalog.sh
+?? ../../audit-zuma-acpm-mailbox-trace.sh
+?? ../../audit-zuma-bazel-integration-points.sh
+?? ../../audit-zuma-husky-gki61176-a17-v1-latest.log
+?? ../../audit-zuma-husky-gki61176-a17-v1.sh
+?? ../../audit-zuma-husky-gki61176-a17-v2-latest.log
+?? ../../audit-zuma-husky-gki61176-a17-v2.sh
+?? ../../audit-zuma-husky-gki61176-a17-v3.sh
+?? ../../audit-zuma-husky-gki61176-a17-v4-continue-latest.log
+?? ../../audit-zuma-husky-gki61176-a17-v4-continue.sh
+?? ../../audit-zuma-husky-gki61176-a17-v4.sh
+?? ../../audit-zuma-husky-gki61176-a17-v5-continue-latest.log
+?? ../../audit-zuma-husky-gki61176-a17-v5-continue.sh
+?? ../../audit-zuma-husky-source-provenance-v1-latest.log
+?? ../../audit-zuma-husky-source-provenance-v1.sh
+?? ../../audit-zuma-readme-evidence.sh
+?? ../../authorize-ldfw-gh.sh
+?? ../../backup1/
+?? ../../backup2/
+?? ../../bin/
+?? ../../bootstrap-husky-android-source-root-20260923-093004.txt
+?? ../../bootstrap-husky-android-source-root-v1-latest.log
+?? ../../bootstrap-husky-android-source-root-v1.sh
+?? ../../bootstrap-husky-android-source-root-v2-20260923-093154.txt
+?? ../../bootstrap-husky-android-source-root-v2-latest.log
+?? ../../bootstrap-husky-android-source-root-v2.sh
+?? ../../bootstrap-husky-android-source-root-v3-20260923-093241.txt
+?? ../../bootstrap-husky-android-source-root-v3-latest.log
+?? ../../bootstrap-husky-android-source-root-v3.sh
+?? ../../bootstrap-zuma-husky-workspace.sh
+?? ../../build-full-husky.sh
+?? ../../build-husky-omamobile-kernel.sh
+?? ../../build-husky-pr316-test-install.sh
+?? ../../build-husky-uboot.sh
+?? ../../build-husky-ufs-dtb-isolated.sh
+?? ../../build-husky-ufs-sleep-dtb.sh
+?? ../../build-husky-zuma-cp2a260805-v1-latest.log
+?? ../../build-husky-zuma-cp2a260805-v1.sh
+?? ../../build-husky.sh
+?? ../../build-installer.sh
+?? ../../build-omamobile-integration-matrix.sh
+?? ../../build-omamobile-integration-matrix.sh.pre-baseRefOid-fix
+?? ../../build-omamobile.sh
+?? ../../build-opentitan-earlgrey-image.sh
+?? ../../build.sh
+?? ../../build/
+?? ../../build1-github-commit.sh
+?? ../../build1.sh
+?? ../../build10.sh
+?? ../../build100.sh
+?? ../../build101.sh
+?? ../../build102-clean-partial.sh
+?? ../../build102-diagnose.sh
+?? ../../build102-fixed-source.sh
+?? ../../build102-fixed.sh
+?? ../../build102-implement.sh
+?? ../../build102-inspect-next.sh
+?? ../../build102-latest-output.txt
+?? ../../build102-recovery-check.sh
+?? ../../build102-source-guard.sh
+?? ../../build102-v2-diagnose.sh
+?? ../../build102-v2-latest-output.txt
+?? ../../build102-v2.sh
+?? ../../build102-v3-prepare.sh
+?? ../../build102-v3-recovery-latest.txt
+?? ../../build102-v3-runner.sh
+?? ../../build102-v3.sh
+?? ../../build102.sh
+?? ../../build102.sh.pre-repair-20261029-132801
+?? ../../build103.sh
+?? ../../build104.sh
+?? ../../build105.sh
+?? ../../build106.sh
+?? ../../build107.sh
+?? ../../build108.sh
+?? ../../build109.sh
+?? ../../build11.sh
+?? ../../build110.sh
+?? ../../build111.sh
+?? ../../build112.sh
+?? ../../build12.sh
+?? ../../build13.sh
+?? ../../build14.sh
+?? ../../build15-20261017-054451.log
+?? ../../build15.sh
+?? ../../build16-20261017-054629.log
+?? ../../build16.sh
+?? ../../build17-20261017-054831.log
+?? ../../build17-crowd-cloud.sh
+?? ../../build17-crowd-cloud.sh.bak-20261027-094119
+?? ../../build17.sh
+?? ../../build18-merge-on-success.sh
+?? ../../build18.sh
+?? ../../build19-integration-audit.sh
+?? ../../build19-source-review.sh
+?? ../../build19.sh
+?? ../../build2.sh
+?? ../../build20-integration-candidate.sh
+?? ../../build20.sh
+?? ../../build21-integration-compatibility.sh
+?? ../../build21.sh
+?? ../../build22-refresh-candidate-fix.sh
+?? ../../build22.sh
+?? ../../build23-lifecycle-validation.sh
+?? ../../build23.sh
+?? ../../build24-transaction-flow-audit.sh
+?? ../../build24.sh
+?? ../../build25-core-validation-audit.sh
+?? ../../build25.sh
+?? ../../build26-ppm-state-transition-audit.sh
+?? ../../build26.sh
+?? ../../build27-app-lifecycle-comparison.sh
+?? ../../build27-console.log
+?? ../../build27.sh
+?? ../../build28-console.log
+?? ../../build28-controlled-ppm-transition.sh
+?? ../../build28.sh
+?? ../../build29-block-lifecycle-audit.sh
+?? ../../build29-console.log
+?? ../../build29-generator.sh
+?? ../../build29.sh
+?? ../../build3.sh
+?? ../../build30-demo-lifecycle-regression.sh
+?? ../../build30-generator.sh
+?? ../../build30.sh
+?? ../../build31-demo-runtime-trace.sh
+?? ../../build31.sh
+?? ../../build32-validator-runtime-trace.sh
+?? ../../build32.sh
+?? ../../build33-controlled-e2e-lifecycle.sh
+?? ../../build33.sh
+?? ../../build34-audit-core.sh
+?? ../../build34-lifecycle-order-regression.sh
+?? ../../build34.sh
+?? ../../build35-audit-core.sh
+?? ../../build35-candidate-safety-audit.sh
+?? ../../build35.sh
+?? ../../build36-audit-core.sh
+?? ../../build36-ppm-formula-audit.sh
+?? ../../build36.sh
+?? ../../build37-audit-core.sh
+?? ../../build37-resource-model-review.sh
+?? ../../build37.sh
+?? ../../build38-fix-import-path.sh
+?? ../../build38-resource-differential-merge.sh
+?? ../../build38-resource-differential-merge.sh.pre-import-fix
+?? ../../build38.sh
+?? ../../build39-diagnose-ast.sh
+?? ../../build39.sh
+?? ../../build4.sh
+?? ../../build40-inspect-audit-predicates.sh
+?? ../../build40.sh
+?? ../../build41-prepare-minimal-audit.sh
+?? ../../build41-repair-audit-copy.sh
+?? ../../build41-resource-differential-audit.sh
+?? ../../build41-resource-differential-audit.sh.build43-backup-20261027-111649
+?? ../../build41.sh
+?? ../../build42-inspect-hash-guards.sh
+?? ../../build43-fix-hash-guards.sh
+?? ../../build44-ppm-semantics-audit.sh
+?? ../../build45-runtime-accounting-audit.sh
+?? ../../build46-entrypoint-test-coverage-audit.sh
+?? ../../build47-behavioral-acceptance-audit.sh
+?? ../../build48-isolated-behavioral-tests.sh
+?? ../../build49-path-api-correction-audit.sh
+?? ../../build49.sh
+?? ../../build5.sh
+?? ../../build50-repository-implementation-discovery.sh
+?? ../../build51-trace-source-provenance.sh
+?? ../../build51.sh
+?? ../../build52-static-ppm-validator-audit.sh
+?? ../../build52.sh
+?? ../../build53-validator-differential-audit.sh
+?? ../../build53.sh
+?? ../../build54-entrypoint-import-graph.sh
+?? ../../build54.sh
+?? ../../build55.sh
+?? ../../build56-github-publish.sh
+?? ../../build56.sh
+?? ../../build57-merge-parent-to-github.sh
+?? ../../build57.sh
+?? ../../build58-github-merge-recovery-audit.sh
+?? ../../build58.sh
+?? ../../build59-publish-staged-changes.sh
+?? ../../build59.sh
+?? ../../build6.sh
+?? ../../build60-create-crowd-cloud-docs.sh
+?? ../../build60-push-crowd-cloud-docs.sh
+?? ../../build60.sh
+?? ../../build61-audit-and-push.sh
+?? ../../build61.sh
+?? ../../build62-test-and-push.sh
+?? ../../build63-chain-sharding-audit.sh
+?? ../../build63.sh
+?? ../../build64-erasure-coding.sh
+?? ../../build64.sh
+?? ../../build65-chain-authority-audit.sh
+?? ../../build65.sh
+?? ../../build66-integration-gap-audit.sh
+?? ../../build66.sh
+?? ../../build67-implementation-readiness.sh
+?? ../../build67.sh
+?? ../../build68-contract-extraction.sh
+?? ../../build68.sh
+?? ../../build69-chain-authority-inspection.sh
+?? ../../build69.sh
+?? ../../build7.sh
+?? ../../build70-adaptive-placement.sh
+?? ../../build70.sh
+?? ../../build71-placement-integration-audit.sh
+?? ../../build71.sh
+?? ../../build72-placement-safety-audit.sh
+?? ../../build72.sh
+?? ../../build73-placement-regression-tests.sh
+?? ../../build73.sh
+?? ../../build74-placement-validation-fix.sh
+?? ../../build74.sh
+?? ../../build75-fix-regression-expectations.sh
+?? ../../build75.sh
+?? ../../build76-integration-contract-audit.sh
+?? ../../build76.sh
+?? ../../build77-chain-authority-contract.sh
+?? ../../build77-chain-authority-contract.sh.broken.20261029-112218.bak
+?? ../../build77-repair.sh
+?? ../../build77.sh
+?? ../../build78-chain-authority-interface.sh
+?? ../../build78.sh
+?? ../../build79-integration-gap-audit.sh
+?? ../../build8.sh
+?? ../../build80-integration-preflight.sh
+?? ../../build80.sh
+?? ../../build81-characterization-audit.sh
+?? ../../build81-fix-probe.sh
+?? ../../build81.sh
+?? ../../build82-valid-transaction-audit.sh
+?? ../../build82.sh
+?? ../../build83-regression-audit.sh
+?? ../../build83.sh
+?? ../../build84-transaction-repair.sh
+?? ../../build84.sh
+?? ../../build85-compatibility-audit.sh
+?? ../../build85.sh
+?? ../../build86-hash-parity-audit.sh
+?? ../../build86.sh
+?? ../../build87-validation-parity-audit.sh
+?? ../../build87.sh
+?? ../../build88-latest-report.txt
+?? ../../build88-run.log
+?? ../../build88-serialization-parity-fix.sh
+?? ../../build88.sh
+?? ../../build89-hash-transaction-audit.sh
+?? ../../build89-latest-report.txt
+?? ../../build89.sh
+?? ../../build9.sh
+?? ../../build90-hash-schema-tests.sh
+?? ../../build90.sh
+?? ../../build91-transaction-schema-audit.sh
+?? ../../build91.sh
+?? ../../build92-schema-contract-audit.sh
+?? ../../build92.sh
+?? ../../build93-transaction-flow-audit.sh
+?? ../../build93.sh
+?? ../../build94-execution-order-audit.sh
+?? ../../build94.sh
+?? ../../build95-block-contract-tests.sh
+?? ../../build95.sh
+?? ../../build96-transaction-semantics-audit.sh
+?? ../../build96.sh
+?? ../../build97-accounting-ppm-audit.sh
+?? ../../build98-accounting-fix.sh
+?? ../../build99.sh
+?? ../../build_husky_zumapro.sh
+?? ../../build_omarchy_rootfs.sh
+?? ../../check-build-husky-zuma-gki61176.sh
+?? ../../check-duplicate-husky-audit.sh
+?? ../../check-husky-build-permissions.sh
+?? ../../check-husky-kconfig-interruption.sh
+?? ../../check-husky-uboot-after-shell-crash.sh
+?? ../../check-omamobile-audit-progress.sh
+?? ../../check-omamobile-installer-modules.sh
+?? ../../check-pixel8pro-parser-java-latest.txt
+?? ../../check-pixel8pro-parser-java.sh
+?? ../../check-zuma-github-sync.sh
+?? ../../checkpoint-zuma-before-sync.sh
+?? ../../chipid_virt
+?? ../../clone-and-fix-husky-uboot.sh
+?? ../../clone-and-inspect-derekross-omamobile.sh
+?? ../../clone-opentitan.sh
+?? ../../clone-pixel8pro-boot-editor-v3.sh
+?? ../../collect-ldfw-evidence.sh
+?? ../../commit-earlgrey-all-logs.sh
+?? ../../commit-earlgrey-edn-logs.sh
+?? ../../commit-husky-pr1107-reviewed-merge.sh
+?? ../../compare-husky-dtb-variants.sh
+?? ../../compare-husky-sensorhub-upstream.sh
+?? ../../compare-husky-uwb-reports.sh
+?? ../../compare-omamobile-kernel-checkouts.sh
+?? ../../compare-zuma-github-remotes.sh
+?? ../../configure-and-resume-husky-uboot.sh
+?? ../../continue-husky-pr1107-review.sh
+?? ../../continue-husky-uboot-ufs-recovery-audit.sh
+?? ../../continue-husky-ufs-recovery-audit.sh
+?? ../../correct-earlgrey-rtl-evidence.sh
+?? ../../create-husky-discovery-fbe.sh
+?? ../../create-husky-lwis-pr.sh
+?? ../../create-husky-uboot-evidence-repo.sh
+?? ../../create-husky-ufs-upstream-audit.sh
+?? ../../create-husky-uwb-working-set.sh
+?? ../../create-titan-m2-weaver-architecture-pr.sh
+?? ../../create-zuma-husky-github-project.sh
+?? ../../create-zuma-lab-protocol-spec.sh
+?? ../../create_crowd_cloud_repo.py
+?? ../../crowd-cloud-doc-backups/
+?? ../../crowd-cloud-system-beta/
+?? ../../crowd-cloud-system-build100-20261029-131959/
+?? ../../crowd-cloud-system-build101-20261029-132257/
+?? ../../crowd-cloud-system-build102-20261029-132604/
+?? ../../crowd-cloud-system-build102-20261029-132720/
+?? ../../crowd-cloud-system-build102-20261029-132816/
+?? ../../crowd-cloud-system-build102-20261029-133532/
+?? ../../crowd-cloud-system-build102-20261029-133756/
+?? ../../crowd-cloud-system-build102-implementation-20261029-133004/
+?? ../../crowd-cloud-system-build102-source-guard-20261029-133348/
+?? ../../crowd-cloud-system-build102-v2-20261029-134137/
+?? ../../crowd-cloud-system-build102-v2-20261029-134459/
+?? ../../crowd-cloud-system-build102-v3-recovery-20261029-134459/
+?? ../../crowd-cloud-system-build103-review-20261029-135025/
+?? ../../crowd-cloud-system-build104-hash-audit-20261029-135141/
+?? ../../crowd-cloud-system-build105-20261029-135329/
+?? ../../crowd-cloud-system-build106-review-20261029-135514/
+?? ../../crowd-cloud-system-build107-readiness-20261029-135646/
+?? ../../crowd-cloud-system-build108-staging-20261029-135808/
+?? ../../crowd-cloud-system-build109-final-audit-20261029-135917/
+?? ../../crowd-cloud-system-build110-commit-20261029-140034/
+?? ../../crowd-cloud-system-build111-publish-20261029-140630/
+?? ../../crowd-cloud-system-build99-20261029-124547/
+?? ../../crowd-cloud-system-build99-20261029-124637/
+?? ../../crowd-cloud-system/
+?? ../../d-drive-evidence-inventory-20261201-134253/
+?? ../../d-drive-kernel-discovery-20261201-140140/
+?? ../../decode-compare-sensorhub.sh
+?? ../../deep-audit-derekross-omamobile-prs.sh
+?? ../../deep-audit-husky-ufs-source.sh
+?? ../../derekross/
+?? ../../diagnose-husky-pr1107-worktree-state.sh
+?? ../../diagnose-husky-uboot-build.sh
+?? ../../diagnose-husky-uboot-config.sh
+?? ../../diagnose-omamobile-modules-permissions.sh
+?? ../../diagnose-omamobile-output.sh
+?? ../../diagnose-omamobile-staging-access.sh
+?? ../../diagnose-zuma-build.sh
+?? ../../diff-husky-modules-archives.sh
+?? ../../diff-remaining-husky-work.sh
+?? ../../diff-v7-backup-vs-live.sh
+?? ../../done
+?? ../../download-and-flash.sh
+?? ../../duplicate-husky-plans.sh
+?? ../../e
+?? ../../earlgrey-build-preflight-20261201-121308.log
+?? ../../earlgrey-container-next-step-20261201-121143.log
+?? ../../earlgrey-edn-log-audit-20261201-101907/
+?? ../../echo
+?? ../../else:
+?? ../../extract-android14-mailbox-aoc-symbol-evidence.sh
+?? ../../extract-aoc-acpm-transport-evidence.sh
+?? ../../extract-earlgrey-edn-protocol.sh
+?? ../../extract-husky-ufs-source-details.sh
+?? ../../extract-omamobile-husky-head-sources.sh
+?? ../../extract-omamobile-safety-review.sh
+?? ../../extract-pixel8pro-parser-source.sh
+?? ../../extract-sultan-transport-evidence.sh
+?? ../../fetch-husky-toolchain.sh
+?? ../../fetch-sultan-husky-kernel-source.sh
+?? ../../fetch_kernel.sh
+?? ../../fi
+?? ../../filter-husky-ufs-init-functions.sh
+?? ../../final-husky-ufs-pm-guard-audit-v2.sh
+?? ../../final-husky-ufs-pm-guard-audit.sh
+?? ../../finalize-husky-pr1107-audit.sh
+?? ../../finalize-husky-pr1107-review.sh
+?? ../../find
+?? ../../find-android14-aoc-acpm-provider-source.sh
+?? ../../find-d-drive-kernel-source.sh
+?? ../../find-husky-kernel-config.sh
+?? ../../find-local-derekross-omamobile-v2.sh
+?? ../../find-local-derekross-omamobile-v3.sh
+?? ../../find-local-derekross-omamobile.sh
+?? ../../find-lwiz-dt-root.sh
+?? ../../find-specific-husky-evidence.sh
+?? ../../finish-earlgrey-edn-log-publication.sh
+?? ../../finish-husky-target-choice-repair.sh
+?? ../../finish-husky-ufs-pr-message-fix.sh
+?? ../../finish-ldfw-prior-evidence-publication.sh
+?? ../../finish-local-github-merge-v4.sh
+?? ../../finish-local-github-merge-v5.sh
+?? ../../finish-omamobile-husky.sh
+?? ../../finish-titan-m2-weaver-architecture-pr.sh
+?? ../../finish-zuma-parent-publish.sh
+?? ../../fix-and-commit-husky-pr1107.sh
+?? ../../fix-and-rerun-husky-compat-audit.sh
+?? ../../fix-and-rerun-husky-ufs-pr224-audit.sh
+?? ../../fix-and-resubmit-husky-ufs-pr.sh
+?? ../../fix-earlgrey-pr-link.sh
+?? ../../fix-husky-dtb-plan-reconciliation.sh
+?? ../../fix-husky-module-audit-layout.sh
+?? ../../fix-husky-pr1107-audit-condition.sh
+?? ../../fix-husky-secure-dram-size.sh
+?? ../../fix-omamobile-dtb-target.sh
+?? ../../fix-omamobile-kernel-build.sh
+?? ../../fix-omamobile-output-symlink-owner.sh
+?? ../../fix-pr316-ai-attribution.sh
+?? ../../fix-pr316-checkpatch-message.sh
+?? ../../generate_script.py
+?? ../../github-archives/
+?? ../../googlesource-sensorhub-20261207T123449Z/
+?? ../../gpio0-write
+?? ../../grapheneos-husky-gki61176-a17-source-20260923-095857/
+?? ../../grapheneos-husky-gki61176-a17-source-audit-latest.txt
+?? ../../grapheneos-husky-gki61176-historical-source-v7-20260923-102551.txt
+?? ../../grapheneos-husky-gki61176-historical-source-v8-20260923-102706.txt
+?? ../../grapheneos-husky-gki61176-prebuilt-stage-v1-20260923-103325.txt
+?? ../../grapheneos-husky-gki61176-provenance-v3-20260923-100853.txt
+?? ../../grapheneos-husky-kernel-identity-audit-20260923-100126.txt
+?? ../../grapheneos-husky-kernel-identity-audit-latest.txt
+?? ../../grapheneos-husky-kernel-identity-audit-v2.1-20260923-100222.txt
+?? ../../grapheneos-husky-prebuilt-consumer-wiring-v1-20260923-103459.txt
+?? ../../gsa-boot-chain-investigation-20261208T090222Z/
+?? ../../gsa-handler-cross-reference.sh
+?? ../../gsa-handler-deep-20261208T091622Z/
+?? ../../gsa-handler-deep-inspect.sh
+?? ../../gsa-handler-xref-20261208T091311Z/
+?? ../../gsa-handler-xref-20261208T091336Z/
+?? ../../gsa-handler-xref-20261208T091402Z/
+?? ../../gsa-mailbox-memory-audit-20261208T092743Z/
+?? ../../gsa-mailbox-memory-control-audit.sh
+?? ../../gsc-ioctl-trace-20261201-170943/
+?? ../../gsc-nos-secure-world-20261201-151212/
+?? ../../gsc-nos-trace-20261203-031939/
+?? ../../husky-7z-inspection/
+?? ../../husky-abl-memory-layout-20261208T232554Z/
+?? ../../husky-abl-stack-evidence-20261208T172052Z.txt
+?? ../../husky-acquisition-live.log
+?? ../../husky-all-concatenated-dtbs-20261208T235605Z/
+?? ../../husky-android-repo-source-audit-20261109-091937/
+?? ../../husky-android-repo-source-audit-run-20261109-091937.log
+?? ../../husky-android-repo-source-audit.sh
+?? ../../husky-aoc-uwb-api-20261203-081248/
+?? ../../husky-apk-content-audit-20261020-141130/
+?? ../../husky-artifact-audit/
+?? ../../husky-backup-all-images.sh
+?? ../../husky-bazel-artifact-inspect-20261108-020651.log
+?? ../../husky-bazel-artifact-inspect.sh
+?? ../../husky-bazel-dependency-closure-20261108-055043.log
+?? ../../husky-bazel-dependency-closure-20261108-055043/
+?? ../../husky-bazel-dependency-closure-audit.sh
+?? ../../husky-bazel-dependency-closure-run-20261108-055043.log
+?? ../../husky-bazel-setup-inspect-20261108-020923.log
+?? ../../husky-bazel-setup-inspect.sh
+?? ../../husky-bazel-target-inspect-20261108-021147.log
+?? ../../husky-bazel-target-inspect.sh
+?? ../../husky-binary-source-audit-20261203-045023.txt
+?? ../../husky-boot-handoff-20261019-092439.log
+?? ../../husky-boot-image-audit-20261017-233045/
+?? ../../husky-clone-20261108-010253.log
+?? ../../husky-clone.sh
+?? ../../husky-cog-source-integrity-audit-20261108-042352.log
+?? ../../husky-cog-source-integrity-audit.sh
+?? ../../husky-compile-diagnostics-20261208T071349Z/
+?? ../../husky-config-stage1.sh
+?? ../../husky-config-validation/
+?? ../../husky-cp1a-bootchain-audit-20261201-144731/
+?? ../../husky-cp1a-evidence-20261201-144930/
+?? ../../husky-d-kernel-location-20261201-140242/
+?? ../../husky-driver-coverage-20261019-091932.log
+?? ../../husky-driver-coverage-20261027-092430.log
+?? ../../husky-driver-coverage-audit/
+?? ../../husky-dt-driver-audit/
+?? ../../husky-dtb-artifact-inventory-20261130-093015.log
+?? ../../husky-dtb-audit-20261106-092530/
+?? ../../husky-dtb-audit-20261106-092605/
+?? ../../husky-dtb-deep-audit-20261106-093101/
+?? ../../husky-dtb-memory-containers-20261208T235504Z/
+?? ../../husky-dtb-plan-pr-worktree-20261130-143559/
+?? ../../husky-dtb-qualification-20261106-093629/
+?? ../../husky-dtb-variant-diff-20261208T235654Z/
+?? ../../husky-export-validation-20261019-091455.log
+?? ../../husky-firmware-inspect-20261203-033002/
+?? ../../husky-flash-stack-20261017-205824/
+?? ../../husky-focused-audit-20261108-002732.txt
+?? ../../husky-focused-audit.sh
+?? ../../husky-followup-audit-20261018-002030/
+?? ../../husky-followup-audit-build26-20261018-014227/
+?? ../../husky-group-a-build.sh
+?? ../../husky-group-a-build/
+?? ../../husky-image-backup-work/
+?? ../../husky-image-stack/
+?? ../../husky-init-audit-20261207T103006Z/
+?? ../../husky-init-audit.py
+?? ../../husky-initramfs-content-20261019-091721.log
+?? ../../husky-initramfs-diagnostic-20261017-052054.log
+?? ../../husky-integration-audit-20261106-094327/
+?? ../../husky-integration-loop/
+?? ../../husky-ipc-kernel-trace-20261201-131909.log
+?? ../../husky-kconfig-trace-20261207T145533Z.txt
+?? ../../husky-kernel-audit-20261107-235737.txt
+?? ../../husky-kernel-audit.sh
+?? ../../husky-kernel-build-runner-20261128-072325.sh
+?? ../../husky-kernel-build/
+?? ../../husky-kernel-compare-20261020-014046.log
+?? ../../husky-kernel-discovery-20261017-052557.log
+?? ../../husky-kernel-next-audit-20261107-235935.txt
+?? ../../husky-kernel-next-audit.sh
+?? ../../husky-kernel-provenance-20261019-093615.log
+?? ../../husky-kernel-provenance-build22.log
+?? ../../husky-kernel-rebuild-20261017-093742.log
+?? ../../husky-kernel-release-check-20261017-054242.log
+?? ../../husky-kernel-rootfs-install-20261017-192418.log
+?? ../../husky-kernel-upstream-update-20261125-011331.log
+?? ../../husky-kleaf-bootstrap-audit-20261108-040809.log
+?? ../../husky-kleaf-bootstrap-audit.sh
+?? ../../husky-lab-dtbo-plan-pre-ff-20261201-083746.patch
+?? ../../husky-live-firmware-audits/
+?? ../../husky-local-mailbox-trace-20261201-135928/
+?? ../../husky-locate-kernel-source-20261108-020735.log
+?? ../../husky-locate-kernel-source.sh
+?? ../../husky-mailbox-path-details-20261201-131741.log
+?? ../../husky-missing-source-recovery-20261109-031632/
+?? ../../husky-missing-source-recovery-audit.sh
+?? ../../husky-missing-source-recovery-continue-run-20261109-080304.log
+?? ../../husky-missing-source-recovery-continue.sh
+?? ../../husky-missing-source-recovery-run-20261109-031632.log
+?? ../../husky-mkinitfs-discovery-20261017-053227.log
+?? ../../husky-mkinitfs-discovery-20261017-054133.log
+?? ../../husky-mkinitfs-failure-context-20261017-053032.log
+?? ../../husky-mkinitfs-inputs-20261017-052953.log
+?? ../../husky-mkinitfs-metadata-20261017-052715.log
+?? ../../husky-mkinitfs-owner-20261017-052843.log
+?? ../../husky-mkinitfs-runtime-20261020-133625/
+?? ../../husky-mkinitfs-targeted-audit-20261017-053811.log
+?? ../../husky-mkinitfs-version-check-20261017-053957.log
+?? ../../husky-module-archive-verification-20261128-122842.txt
+?? ../../husky-module-audit-20261202-104223/
+?? ../../husky-module-compat-audit/
+?? ../../husky-module-compatibility-audit/
+?? ../../husky-native-acquisition-20261007-023519/
+?? ../../husky-native-build/
+?? ../../husky-omamobile-04-repair-report.sh
+?? ../../husky-omamobile-04-report.sh
+?? ../../husky-omamobile-05-integration-audit.sh
+?? ../../husky-omamobile-build.env
+?? ../../husky-omamobile-build/
+?? ../../husky-omamobile-u3-build.sh
+?? ../../husky-omamobile-u3/
+?? ../../husky-omamobile-update-build/
+?? ../../husky-omarchy-focused-reconciliation-launch.log
+?? ../../husky-omarchy-focused-reconciliation.sh
+?? ../../husky-omarchy-pmos-reconciliation-launch.log
+?? ../../husky-omarchy-pmos-reconciliation.sh
+?? ../../husky-omarchy-reconciliation/
+?? ../../husky-online-pr-verification-20261127-123337/
+?? ../../husky-output-provenance-audit-20261108-021801.log
+?? ../../husky-output-provenance-audit.sh
+?? ../../husky-package-origin-audit-20261020-140008/
+?? ../../husky-pmos-install-20261017-192712.log
+?? ../../husky-pmos-install-20261017-192712.log.exit
+?? ../../husky-pmos-install.latest
+?? ../../husky-port-audit-20261013-073459/
+?? ../../husky-port-audit-20261013-074131/
+?? ../../husky-pr-validation-launch.log
+?? ../../husky-pr-validation.sh
+?? ../../husky-pr-validation/
+?? ../../husky-pr298-conflict-inspection-20261127-053324.txt
+?? ../../husky-pr298-order-20261127-064306.txt
+?? ../../husky-pr316-build-audit/
+?? ../../husky-prebuilt-kernel-dtb-v1-live.log
+?? ../../husky-private-layout-audit-20261108-042143.log
+?? ../../husky-private-layout-audit.sh
+?? ../../husky-private-symlink-audit-20261108-042519.log
+?? ../../husky-private-symlink-audit.sh
+?? ../../husky-project-audit-20261108-003419.log
+?? ../../husky-project-audit.sh
+?? ../../husky-provenance-audit-20261019-093030.log
+?? ../../husky-provenance-build24-20261020-014233.log
+?? ../../husky-provenance-build24-20261020-014736.log
+?? ../../husky-qm35-consumer-audit-20261203-082620/
+?? ../../husky-qm35-uwb-deep-audit-20261203-081954/
+?? ../../husky-qm35-uwb-deep-audit-20261203-082037/
+?? ../../husky-recipe-review-20261019-093406.log
+?? ../../husky-repo-discovery-20261108-003504.log
+?? ../../husky-repo-discovery.sh
+?? ../../husky-runtime-aoc-acpm-20261201-154431/
+?? ../../husky-secure-world-string-audit-20261201-145416/
+?? ../../husky-security-transport-audit-20261203-033840/
+?? ../../husky-self-heal-loop.sh
+?? ../../husky-sensorhub-audit-20261207T083734Z/
+?? ../../husky-source-audit-20261017-210533/
+?? ../../husky-specific-search-20261201-134458/
+?? ../../husky-st54l-wireless-audit-20261203-081151/
+?? ../../husky-stack-image-inventory-20261018-191359.txt
+?? ../../husky-target-choice-20261207T145811Z.txt
+?? ../../husky-target-inspection-20261201-134856/
+?? ../../husky-transport-coverage-20261201-135753/
+?? ../../husky-transport-investigation-20261201-135332/
+?? ../../husky-transport-source-trace-20261201-135620/
+?? ../../husky-trusty-mailbox-review-20261201-135039/
+?? ../../husky-u1-u5-test-matrix.sh
+?? ../../husky-u3-binfmt-test/
+?? ../../husky-u3-clang-source-check-20261120-173653.log
+?? ../../husky-u3-clang-source-check.sh
+?? ../../husky-u3-final-preflight-20261121-021934.log
+?? ../../husky-u3-final-preflight-20261121-055417.log
+?? ../../husky-u3-final-preflight.sh
+?? ../../husky-u3-final-preflight.sh.pre-readelf-20261121-055342
+?? ../../husky-u3-finish-modules-20261120-182629.log
+?? ../../husky-u3-finish-modules.sh
+?? ../../husky-u3-kernel-commit-chain-20261121-020905.log
+?? ../../husky-u3-kernel-commit-chain.sh
+?? ../../husky-u3-kernel-provenance-audit-20261121-001549.log
+?? ../../husky-u3-kernel-provenance-audit.sh
+?? ../../husky-u3-module-diagnostic-20261120-172836.log
+?? ../../husky-u3-module-diagnostic.sh
+?? ../../husky-u3-module-permission-fix.sh
+?? ../../husky-u3-recovery-20261120-172630.log
+?? ../../husky-u3-recovery-build.sh
+?? ../../husky-u3-safe-husky-u3-safe-20261120-181227.log
+?? ../../husky-u3-safe-recovery-build.sh
+?? ../../husky-u3-toolchain-check-20261120-173000.log
+?? ../../husky-u3-toolchain-check.sh
+?? ../../husky-uboot-build-20261207T150520Z.txt
+?? ../../husky-uboot-build-20261207T150840Z.txt
+?? ../../husky-uboot-build-20261207T150919Z.txt
+?? ../../husky-uboot-build-20261208T071104Z.txt
+?? ../../husky-uboot-build-20261208T160633Z/
+?? ../../husky-uboot-build-evidence/
+?? ../../husky-uboot-config-diagnostic-20261207T145319Z.txt
+?? ../../husky-uboot-configure-build-20261209T051704Z/
+?? ../../husky-uboot-dram-api-test-20261208T164418Z/
+?? ../../husky-uboot-dram-api-test-20261208T164539Z/
+?? ../
+?? ../../husky-uboot-fix-candidate-20261208T163815Z/
+?? ../../husky-uboot-github-source-audit-20261208T143345Z/
+?? ../../husky-uboot-github-source-audit.sh
+?? ../../husky-uboot-launch-contract-20261208T235754Z/
+?? ../../husky-uboot-targeted-build-20261209T051624Z/
+?? ../../husky-uboot-ufs-recovery-audit-20261208T153045Z/
+?? ../../husky-ufs-dtb-build/
+?? ../../husky-ufs-dtb-result/
+?? ../../husky-ufs-dtb-validation/
+?? ../../husky-ufs-fbe-audit-20261208T142432Z/
+?? ../../husky-ufs-fbe-audit-20261208T143209Z/
+?? ../../husky-ufs-fbe-audit.sh
+?? ../../husky-ufs-final-audit-20261127-132444/
+?? ../../husky-ufs-final-audit-20261127-132850/
+?? ../../husky-ufs-pinctrl-inheritance-audit-20261127-131646.log
+?? ../../husky-ufs-pm-guard-audit-20261127-122115/
+?? ../../husky-ufs-pm-guard-audit-v2-20261127-122332/
+?? ../../husky-ufs-porting-index-fix.sh
+?? ../../husky-ufs-porting-index-fixed-20261208T143740Z/
+?? ../../husky-ufs-porting-map-20261208T143643Z/
+?? ../../husky-ufs-porting-map.sh
+?? ../../husky-ufs-pr224/
+?? ../../husky-ufs-upstream-audit-20261208T144244Z/
+?? ../../husky-upstream-integration-audit-20261125-012212.log
+?? ../../husky-upstream-integration-audit.sh
+?? ../../husky-uwb-audit-20261203-041548/
+?? ../../husky-uwb-audit-20261203-042026/
+?? ../../husky-uwb-focused-20261203-075452/
+?? ../../husky-zuma-build-20260923-092555.log
+?? ../../husky-zuma-build-20260923-092555.txt
+?? ../../husky-zuma-gki61176-build-20260923-082550.log
+?? ../../husky-zuma-gki61176-build-latest.log
+?? ../../i+=total
+?? ../../identify-android14-aoc-firmware-loader.sh
+?? ../../identify-lwiz-source-on-d.sh
+?? ../../if
+?? ../../implement-husky-dram-map.sh
+?? ../../implement-husky-ufs-pr224.sh
+?? ../../import
+?? ../../inspect-aoc-firmware-request-path.sh
+?? ../../inspect-dtbo-plan-conflict.sh
+?? ../../inspect-earlgrey-edn-published-files.sh
+?? ../../inspect-earlgrey-publication-failure.sh
+?? ../../inspect-husky-abl-memory-layout.sh
+?? ../../inspect-husky-abl-stack-evidence.sh
+?? ../../inspect-husky-all-concatenated-dtbs.sh
+?? ../../inspect-husky-arm64-startup.sh
+?? ../../inspect-husky-cp1a-evidence.sh
+?? ../../inspect-husky-dtb-kbuild-target.sh
+?? ../../inspect-husky-dtb-memory-containers.sh
+?? ../../inspect-husky-evidence-targets.sh
+?? ../../inspect-husky-firmware.sh
+?? ../../inspect-husky-kernel-plan-evidence-v2.sh
+?? ../../inspect-husky-kernel-plan-evidence.sh
+?? ../../inspect-husky-mailbox-paths.sh
+?? ../../inspect-husky-pr1107-audit-report.sh
+?? ../../inspect-husky-pr298-conflict.sh
+?? ../../inspect-husky-pr298-conflicts.sh
+?? ../../inspect-husky-pr298-order.sh
+?? ../../inspect-husky-providence-transport.sh
+?? ../../inspect-husky-runtime-aoc-acpm.sh
+?? ../../inspect-husky-startup-stack-chain.sh
+?? ../../inspect-husky-target-choice.sh
+?? ../../inspect-husky-uboot-compile-errors.sh
+?? ../../inspect-husky-uboot-dram-api.sh
+?? ../../inspect-husky-uboot-launch-contract.sh
+?? ../../inspect-husky-uboot-next-fixes.sh
+?? ../../inspect-include-resolution-v2.sh
+?? ../../inspect-ldfw-working-evidence.sh
+?? ../../inspect-neo-titan-check.sh
+?? ../../inspect-omamobile-container-access.sh
+?? ../../inspect-omamobile-docker-user.sh
+?? ../../inspect-omamobile-husky-build.sh
+?? ../../inspect-omamobile-runtime.sh
+?? ../../inspect-opentitan-bazel-wrapper.sh
+?? ../../inspect-opentitan-container-workflow.sh
+?? ../../inspect-pixel-boot-control-husky.sh
+?? ../../inspect-podman-storage-stall.sh
+?? ../../inspect-pr316-dirty-worktree.sh
+?? ../../inspect-pr316-remote-advance.sh
+?? ../../inspect-rust-weaver-call-chain.sh
+?? ../../inspect-sultan-aoc-acpm-provider-build.sh
+?? ../../inspect-sultan-husky-kernel.sh
+?? ../../inspect-v7-seven-differences.sh
+?? ../../inspect-zuma-build-permissions.sh
+?? ../../inspect-zuma-checkpoint-differences.sh
+?? ../../inspect-zuma-container-identity.sh
+?? ../../inspect-zuma-main-advance.sh
+?? ../../inspect-zuma-pr-blocker.sh
+?? ../../inspect-zuma-protocol-revision-state.sh
+?? ../../inspect-zuma-stash-and-paste-artifact.sh
+?? ../../inspect-zuma-sync-conflicts.sh
+?? ../../install-phone.sh
+?? ../../install-pixel8pro-parser-deps-latest.txt
+?? ../../install-pixel8pro-parser-deps.sh
+?? ../../install-repo-and-acquire-grapheneos-a17-v1-live.txt
+?? ../../install-repo-and-acquire-grapheneos-a17-v1.sh
+?? ../../install-ripgrep.sh
+?? ../../integrate-husky-port-evidence.sh
+?? ../../integrate-husky-prs.sh
+?? ../../inventory-husky-dtb-artifacts.sh
+?? ../../inventory-virtual-hardware-lab-plans.sh
+?? ../../inventory-zuma-existing-evidence.sh
+?? ../../investigate-github-log-access.sh
+?? ../../investigate-gsa-boot-chain.sh
+?? "../../jl\347\356\262=@t\213@\273r\235\325H\313\220\313\262\214\247\016\241\032\026\212\a\320\2762CGc\247\033e\241\234H\203\262\217u\246\302\372\217sk\224]\274\341\247y\030\347\336\237\331\a"
+?? ../../kernel-diagnose.sh
+?? ../../latest-shrinker-baseline-audit.path
+?? ../../latest-shrinker-baseline-review.path
+?? ../../latest-shrinker-commit-api.path
+?? ../../latest-shrinker-deadlock-review.path
+?? ../../latest-shrinker-lock-review.path
+?? ../../latest-shrinker-remote-review.path
+?? ../../latest-shrinker-upstream-patches.path
+?? ../../ldfw-deduplicate-original-evidence.sh
+?? ../../ldfw-evidence-publish-20261205T060424Z.log
+?? ../../ldfw-evidence-publish-20261205T060637Z.log
+?? ../../ldfw-extract-original-investigations.sh
+?? ../../ldfw-extract-priority-findings.sh
+?? ../../ldfw-fetch-complete-set.sh
+?? ../../ldfw-fetch-sources.sh
+?? ../../ldfw-finalize-source-set.sh
+?? ../../ldfw-finish-original-extract.sh
+?? ../../ldfw-format-trace-20261201-151648/
+?? ../../ldfw-original-investigation-extract-20261205T062028Z.log
+?? ../../ldfw-possible-credential-files.txt
+?? ../../ldfw-pr316-repair-audit/
+?? ../../ldfw-prior-evidence-first.sh
+?? ../../ldfw-prior-evidence-review-20261205T061524Z.log
+?? ../../ldfw-priority-findings-20261205T061825Z.log
+?? ../../ldfw-secure-camera-deep-dive.sh
+?? ../../ldfw-secure-camera-disassemble.sh
+?? ../../ldfw-secure-camera-xref.sh
+?? ../../ldfw-secure-camera-xref/
+?? ../../ldfw-smc-ipc-dispatch-audit.sh
+?? ../../ldfw-update-local-working-evidence.sh
+?? ../../ldfw-win32t-glue-audit.sh
+?? ../../ldfw-working-notes-20261205T083622Z-local.txt
+?? ../../ldfw-zuma-husky-source-compare.sh
+?? ../../linux-google-husky-6.1.0-r0.apk
+?? ../../linux-google-husky-6.1.0-r1.apk
+?? ../../linux-google-husky-6.12.0_git20261013-r0.apk
+?? ../../linux-google-husky-6.19.0_git20261015-r0.apk
+?? ../../live-dump-mailbox-search-20261201-131626.log
+?? ../../local-weaver-gsc-search-20261201-161648/
+?? ../../locate-husky-kernel-on-d.sh
+?? ../../logs/
+?? ../../lwiz-device-tree-inventory-20261203-060532/
+?? ../../lwiz-device-tree-pipeline-d-20261201-170132.log
+?? ../../lwiz-device-tree-pipeline-d.sh
+?? ../../lwiz-device-tree-pipeline.sh
+?? ../../lwiz-inventory-20261201-165858/
+?? ../../make-ldfw-log-repository-public.sh
+?? ../../make_husky_images.sh
+?? ../../make_script.py
+?? ../../merge-husky-pr261.sh
+?? ../../mikethi-combined-merge-tests/
+?? ../../mikethi-omamobile-audit/
+?? ../../mikethi-pr-compatibility/
+?? ../../mikethi-pr-merge-tests/
+?? ../../mikethi/
+?? ../../missing-repos-clone.log
+?? "../../m\216\256w=\217"
+?? ../../nfc-sleep-condition-audit-20261206T112319Z.txt
+?? ../../omamobile-add-kmod-to-build-image.sh
+?? ../../omamobile-dipper-build-profile.sh
+?? ../../omamobile-dipper-build-profile/
+?? ../../omamobile-dipper-prerequisite-audit.sh
+?? ../../omamobile-dipper-prerequisite-audit/
+?? ../../omamobile-docker-identity-audit.sh
+?? ../../omamobile-dts-pr-audit/
+?? ../../omamobile-husky-boot-contract-20261208T145841Z/
+?? ../../omamobile-husky-boot-contract-v2-20261208T145938Z/
+?? ../../omamobile-husky-boot-contract-v3-20261208T150029Z/
+?? ../../omamobile-husky-branch-matrix-20261115-020847.log
+?? ../../omamobile-husky-branch-matrix.sh
+?? ../../omamobile-husky-build-20261114-083615.log
+?? ../../omamobile-husky-build-20261114-083729.log
+?? ../../omamobile-husky-build-audit/
+?? ../../omamobile-husky-build-inspection-20261128-074606.log
+?? ../../omamobile-husky-candidate-build.sh
+?? ../../omamobile-husky-candidate-build/
+?? ../../omamobile-husky-candidate-validation.sh
+?? ../../omamobile-husky-compat-audit.sh
+?? ../../omamobile-husky-deep-audit-20261127-102259/
+?? ../../omamobile-husky-driver-coverage-audit.sh
+?? ../../omamobile-husky-dt-driver-audit.sh
+?? ../../omamobile-husky-dtb-diagnostic-20261115-014453.log
+?? ../../omamobile-husky-dtb-diagnostic.sh
+?? ../../omamobile-husky-dts-candidates-20261114-192610.txt
+?? ../../omamobile-husky-export.log
+?? ../../omamobile-husky-export/
+?? ../../omamobile-husky-finish-20261114-192557.log
+?? ../../omamobile-husky-finish-20261114-195428.log
+?? ../../omamobile-husky-flashable/
+?? ../../omamobile-husky-full-build.sh
+?? ../../omamobile-husky-full-build/
+?? ../../omamobile-husky-head-20261208T152502Z/
+?? ../../omamobile-husky-integration-audit/
+?? ../../omamobile-husky-integration-check-20261115-021621.log
+?? ../../omamobile-husky-integration-check-20261115-021758.log
+?? ../../omamobile-husky-integration-check.sh
+?? ../../omamobile-husky-integration-inventory-run.log
+?? ../../omamobile-husky-integration-inventory.sh
+?? ../../omamobile-husky-integration/
+?? ../../omamobile-husky-kernel/
+?? ../../omamobile-husky-module-backups/
+?? ../../omamobile-husky-module-compatibility-audit.sh
+?? ../../omamobile-husky-module-compatibility-audit.sh.pre-layout-fix-20261128-135531
+?? ../../omamobile-husky-modules-rebuild-20261128-134543.log
+?? ../../omamobile-husky-modules-rebuild.sh
+?? ../../omamobile-husky-native-build-20261114-212944.log
+?? ../../omamobile-husky-native-build-20261114-223312.log
+?? ../../omamobile-husky-patch-equivalence-20261115-024407.log
+?? ../../omamobile-husky-patch-equivalence.sh
+?? ../../omamobile-husky-pr-audit-20261127-102151/
+?? ../../omamobile-husky-pr-integration-20261126-095108/
+?? ../../omamobile-husky-pr-refresh-20261127-052911.log
+?? ../../omamobile-husky-pr-refresh-20261127-052911/
+?? ../../omamobile-husky-stock-integration-audit-run-20261115-093247.log
+?? ../../omamobile-husky-stock-integration-audit.sh
+?? ../../omamobile-husky-validation/
+?? ../../omamobile-initramfs-mtime-check.sh
+?? ../../omamobile-initramfs-mtime-check/
+?? ../../omamobile-integration-matrix-20261127-102916/
+?? ../../omamobile-integration-matrix-20261127-103009/
+?? ../../omamobile-integration-matrix-20261127-103246/
+?? ../../omamobile-kernel-branch-check-20261115-020505.log
+?? ../../omamobile-kernel-branch-check.sh
+?? ../../omamobile-kernel/
+?? ../../omamobile-main-build-audit/
+?? ../../omamobile-output-diagnostics-20261114-094020.log
+?? ../../omamobile-output-symlink-repair-20261114-223303.log
+?? ../../omamobile-pr1107-review-20261127-103910/
+?? ../../omamobile-pr1107-validation-20261206T090627Z.txt
+?? ../../omamobile-pr1107-validation-20261206T090833Z.txt
+?? ../../omamobile-pruner-optimization-check.sh
+?? ../../omamobile-pruner-optimization-check/
+?? ../../omamobile-real-search-audit/
+?? ../../omamobile-repository-traversal-audit.sh
+?? ../../omamobile-repository-traversal-audit/
+?? ../../omamobile-safety-review/
+?? ../../omamobile-search-deep-audit-repaired/
+?? ../../omamobile-search-deep-audit/
+?? ../../omamobile-search-efficiency-audit/
+?? ../../omamobile-test-logs/
+?? ../../omamobile-toolchain-fetch-20261125-071204.log
+?? ../../omamobile-traversal-context-review.sh
+?? ../../omamobile-traversal-context-review/
+?? ../../omamobile-traversal-scope-deep-review.sh
+?? ../../omamobile-traversal-scope-deep-review/
+?? ../../omamobile-vdso-investigation-run.log
+?? ../../omamobile-vdso-investigation.sh
+?? ../../omamobile/
+?? ../../omarchy-workspace/
+?? ../../opentitan-container-workflow-20261201-115627.log
+?? ../../opentitan-earlgrey-image-build-20261201-121442.log
+?? ../../opentitan-pinned-toolchain-audit-20261201-115041.log
+?? ../../opentitan-qemu-bringup.sh
+?? ../../opentitan/
+?? ../../p=sys.argv[1]
+?? ../../pack-kernel-boot.sh
+?? ../../package-omamobile-husky-build.sh
+?? ../../patch-husky-gki61176-a17-v1-latest.txt
+?? ../../patch-husky-gki61176-a17-v1.sh
+?? ../../patch-husky-gki61176-a17-v2.sh
+?? ../../pixel-boot-control-husky-audit-20261208T124815Z/
+?? ../../pixel-boot-control/
+?? ../../pixel8pro-android-boot-editor/
+?? ../../pixel8pro-aosp-provenance-audit-20260915-062407/
+?? ../../pixel8pro-aosp-provenance-latest.txt
+?? ../../pixel8pro-aosp-provenance-v1-latest.txt
+?? ../../pixel8pro-architecture-audit-console.txt
+?? ../../pixel8pro-avb-usage-flow-audit-20260915-041716/
+?? ../../pixel8pro-avb-usage-flow-audit-latest.txt
+?? ../../pixel8pro-boot-editor-architecture-audit-20260915-035707/
+?? ../../pixel8pro-boot-editor-v3-console.txt
+?? ../../pixel8pro-boot-vbmeta-blockers-v1-20260915-055245/
+?? ../../pixel8pro-boot-vbmeta-keypath-audit-v1-20260915-054650/
+?? ../../pixel8pro-boot-vbmeta-keypath-audit-v2-20260915-054832/
+?? ../../pixel8pro-bootv3-gki-avb-audit-20260915-041339/
+?? ../../pixel8pro-bootv3-gki-avb-audit-latest.txt
+?? ../../pixel8pro-bootv4-husky-audit-20260915-042209/
+?? ../../pixel8pro-bootv4-husky-audit-latest.txt
+?? ../../pixel8pro-factory-native-cli-v1-20260915-063637/
+?? ../../pixel8pro-factory-native-cli-v1-latest.txt
+?? ../../pixel8pro-factory-native-cli-v2-20260915-064340/
+?? ../../pixel8pro-factory-native-cli-v2-latest.txt
+?? ../../pixel8pro-factory-native-cli-v3-20260915-064524/
+?? ../../pixel8pro-factory-native-cli-v3-latest.txt
+?? ../../pixel8pro-factory-rooted-parser-v1-20260915-063008/
+?? ../../pixel8pro-factory-rooted-parser-v1-latest.txt
+?? ../../pixel8pro-gki-producer-consumer-audit-20260915-041907/
+?? ../../pixel8pro-gki-producer-consumer-audit-latest.txt
+?? ../../pixel8pro-husky-assumption-audit-20260915-040924/
+?? ../../pixel8pro-husky-assumption-audit-latest.txt
+?? ../../pixel8pro-husky-factory-parser-v1-20260915-053847/
+?? ../../pixel8pro-husky-factory-parser-v1-latest.txt
+?? ../../pixel8pro-husky-real-image-audit-20260915-042740/
+?? ../../pixel8pro-husky-real-image-audit-latest.txt
+?? ../../pixel8pro-parser-compat-patch-v2-20260915-060312/
+?? ../../pixel8pro-parser-compat-patch-v2-latest.txt
+?? ../../pixel8pro-parser-path-fix-v1-20260915-055829/
+?? ../../pixel8pro-parser-path-fix-v1-latest.txt
+?? ../../pixel8pro-parser-path-resolution-v3-20260915-060828/
+?? ../../pixel8pro-parser-path-resolution-v3-latest.txt
+?? ../../pixel8pro-parser-path-resolution-v4-20260915-061154/
+?? ../../pixel8pro-parser-path-resolution-v4-latest.txt
+?? ../../pixel8pro-parser-real-images-20260915-043330/
+?? ../../pixel8pro-parser-real-images-latest.txt
+?? ../../pixel8pro-parser-real-images-v2-20260915-043413/
+?? ../../pixel8pro-parser-real-images-v2-latest.txt
+?? ../../pixel8pro-parser-real-images-v3-20260915-051359/
+?? ../../pixel8pro-parser-real-images-v4-20260915-052839/
+?? ../../pixel8pro-parser-real-images-v4-latest.txt
+?? ../../pixel8pro-parser-runtime-cwd-v1-20260915-064905/
+?? ../../pixel8pro-parser-runtime-cwd-v1-latest.txt
+?? ../../pixel8pro-parser-source-console.txt
+?? ../../pixel8pro-parser-source-review-20260915-035909/
+?? ../../pixel8pro-parser-summary-console.txt
+?? ../../pixel8pro-real-v4-avb-descriptors-audit-20260915-042951/
+?? ../../pixel8pro-real-v4-avb-descriptors-audit-latest.txt
+?? ../../pixel8pro-relative-paths-v1-20260915-055525/
+?? ../../pixel8pro-rooted-parser-v1-20260915-065832/
+?? ../../pixel8pro-rooted-parser-v1-20260919-115401/
+?? ../../pixel8pro-rooted-parser-v1-latest.txt
+?? ../../pixel8pro-v4-avb-descriptor-flow-audit-20260915-042413/
+?? ../../pixel8pro-v4-avb-descriptor-flow-audit-latest.txt
+?? ../../pmbootstrap/
+?? ../../pmbootstrap_husky_backup_20261016_032001.zip
+?? ../../pmbootstrap_native_chroot_backup.tar.gz
+?? ../../pmos-build-run-build25-20261020-015427.log
+?? ../../pmos-build-run-build25-20261020-021846.log
+?? ../../pmos-build-run/
+?? ../../pmos-husky-build/
+?? ../../pmos-husky-local/
+?? ../../pmos_build_ws/
+?? ../../pmosv1.sh
+?? ../../port-husky-ufs-sleep-state.sh
+?? ../../postmarketos-husky/
+?? ../../pr1107-head-tests-20261206T093216Z.log
+?? ../../pr1107-head-tests.WqKX2q/
+?? ../../pr1107-nfc-audit-20261206T094913Z.log
+?? ../../pr1107-nfc-audit.sh
+?? ../../pr1107-nfc-candidate-backup-20261206T100441Z/
+?? ../../pr1107-nfc-candidate-run-20261206T100441Z.log
+?? ../../pr1107-nfc-candidate-v2-backup-20261206T100657Z/
+?? ../../pr1107-nfc-candidate-v2-run-20261206T100657Z.log
+?? ../../pr1107-nfc-candidate-v3-backup-20261206T101427Z/
+?? ../../pr1107-nfc-candidate-v3-run-20261206T101427Z.log
+?? ../../pr1107-nfc-crosscheck-20261206T095222Z.log
+?? ../../pr1107-nfc-crosscheck.sh
+?? ../../pr1107-nfc-install-audit-20261206T095609Z.log
+?? ../../pr1107-nfc-install-audit.sh
+?? ../../pr1107-nfc-linux-only-check-20261206T110012Z.txt
+?? ../../pr1107-nfc-privacy-auth-preflight-20261206T105158Z.txt
+?? ../../pr1107-nfc-source-review-20261206T095120Z.log
+?? ../../pr1107-nfc-source-review-20261206T095517Z.log
+?? ../../pr1107-nfc-source-review.sh
+?? ../../pr1107-root-auth-discovery-20261206T105400Z.txt
+?? ../../pr1107-target-tests-20261206T092854Z.log
+?? ../../pr1107-target-tests.elb5Oz/
+?? ../../pr1107-usb-audit-20261206T093354Z.log
+?? ../../pr1107-usb-audit.GuKl9E/
+?? ../../pr1107-usb-candidate-backup-20261206T093658Z/
+?? ../../pr1107-usb-candidate-backup-20261206T094059Z/
+?? ../../pr1107-usb-candidate-backup-20261206T094329Z/
+?? ../../pr1107-usb-candidate-run-20261206T093658Z.log
+?? ../../pr1107-usb-candidate-run-20261206T094059Z.log
+?? ../../pr1107-usb-candidate-run-20261206T094329Z.log
+?? ../../pr1107-usb-candidate.4twQTC/
+?? ../../pr1107-usb-candidate.8GITxZ/
+?? ../../pr1107-usb-candidate.m6DzoP/
+?? ../../pr1107-usb-final-audit-20261206T093453Z.log
+?? ../../pr1107-usb-final-audit.mWY8AH/
+?? ../../pr1107-validation-20261206T092257Z.3kU7P6/
+?? ../../pr1107-validation-run.log
+?? ../../pr298-stage-1-max77759_charger.c
+?? ../../pr298-stage-2-max77759_charger.c
+?? ../../pr298-stage-3-max77759_charger.c
+?? ../../pr316-commit-message.after
+?? ../../pr316-commit-message.before
+?? ../../prepare-husky-pr1107-worktree.sh
+?? ../../prepare-husky-uboot-fix-candidate.sh
+?? ../../prepare-ldfw-contribution.sh
+?? ../../prepare-zuma-github-sync.sh
+?? ../../printf
+?? ../../publish-complete-github-diagnostic.sh
+?? ../../publish-earlgrey-edn-log-correction.sh
+?? ../../publish-earlgrey-evidence-preserving-logs.sh
+?? ../../publish-earlgrey-ignored-logs.sh
+?? ../../publish-earlgrey-zuma-plan-and-log.sh
+?? ../../publish-husky-dtb-plan-reconciliation-pr.sh
+?? ../../publish-husky-evidence-reviewed.sh
+?? ../../publish-husky-evidence-to-main.sh
+?? ../../publish-husky-lab-integration.sh
+?? ../../publish-ldfw-evidence-log.sh
+?? ../../publish-lwiz-device-tree-lab.sh
+?? ../../publish-omarchy-earlgrey-toolchain-audit.sh
+?? ../../publish-zuma-husky-lab-pr.sh
+?? ../../publish-zuma-local-to-github.sh
+?? ../../push-staged-husky-lab.sh
+?? ../../push-verified-husky-ufs-pr.sh
+?? "../../p\337H\371#\235\207\235\247\a\271\232\223\357\314Mn\305jU\206_T\t\246L\232\177\360[T\002\355\271\0249\370\251\201k\373\0237!"
+?? ../../read-googlesource-sensorhub.sh
+?? ../../read-husky-plans-after-pr1107.sh
+?? ../../reconcile-husky-lab-integration.sh
+?? ../../reconstruct-and-publish-earlgrey-edn-report.sh
+?? ../../recover-earlgrey-zuma-publication.sh
+?? ../../refine-husky-pr1107-review.sh
+?? ../../regenerate-and-publish-earlgrey-edn-report.sh
+?? ../../repair-and-rerun-husky-pr1107-audit.sh
+?? ../../repair-build102.sh
+?? ../../repair-husky-board-patch.sh
+?? ../../repair-husky-evidence-worktree.sh
+?? ../../repair-husky-target-choice.sh
+?? ../../repair-integration-matrix-script.sh
+?? ../../repair-omamobile-search-deep-audit.sh
+?? ../../repair-pr316-fork-branch.sh
+?? ../../republish-github-diagnostic-clean.sh
+?? ../../rerun-husky-pr1107-audit.sh
+?? ../../resolve-android14-aoc-core-and-acpm.sh
+?? ../../resolve-husky-dtbo-plan.sh
+?? ../../resolve-husky-pr298-conflict.sh
+?? ../../resolve-sultan-aoc-mailbox-channels.sh
+?? ../../resume-earlgrey-capability-inventory.sh
+?? ../../resume-husky-uboot-targeted-build.sh
+?? ../../resume-omarchy-earlgrey-publication.sh
+?? ../../retry-husky-ufs-dtb-build.sh
+?? ../../review-husky-evidence-staged.sh
+?? ../../review-omamobile-plans.sh
+?? ../../revise-zuma-lab-protocol-spec.sh
+?? ../../run-aoc-acpm-transport-live.sh
+?? ../../run-husky-kernel-20261125.sh
+?? ../../run-husky-wsl-host-test.sh
+?? ../../run-omamobile-install.sh
+?? ../../run-pixel8pro-husky-factory-parser-v1.sh
+?? ../../run-pixel8pro-parser-real-images-v2.sh
+?? ../../run-pixel8pro-parser-real-images-v3-latest.txt
+?? ../../run-pixel8pro-parser-real-images-v3.sh
+?? ../../run-pixel8pro-parser-real-images-v4.sh
+?? ../../run-pixel8pro-parser-real-images.sh
+?? ../../run-zumapro-reconcile.sh
+?? ../../run_zuma_final.sh
+?? ../../run_zuma_fix.sh
+?? ../../rust-weaver-call-chain-20261201-163251/
+?? ../../s2mpu_virt
+?? ../../search-android14-aoc-loader-layout.sh
+?? ../../search-android14-aoc-loader-tight.sh
+?? ../../search-husky-live-dump.sh
+?? ../../search-local-weaver-gsc-repos.sh
+?? ../../sensorhub-aoc-page-index-correlation.sh
+?? ../../sensorhub-chpp-disassemble.sh
+?? ../../sensorhub-chpp-signature-scan.sh
+?? ../../sensorhub-husky-next-analysis.sh
+?? ../../sensorhub-literal-address-audit.sh
+?? ../../sensorhub-llvm-thumb-test.sh
+?? ../../sensorhub-next-control-flow.sh
+?? ../../sensorhub-string-inventory.sh
+?? ../../sensorhub-thumb-function-map.sh
+?? ../../sensorhub-thumb-targeted-analysis.sh
+?? ../../sensorhub-thumb-targeted-disassembly.py
+?? ../../sensorhub-thumb-targeted-disassembly.sh
+?? ../../setup_zuma_emulation.sh
+?? ../../show-earlgrey-evidence-rows.sh
+?? ../../show-gsc-nos-report.sh
+?? ../../show-husky-uboot-build-blockers.sh
+?? ../../show-latest-weaver-report.sh
+?? ../../show-omamobile-search-priority-review.sh
+?? ../../show-sultan-aoc-mailbox-chain.sh
+?? ../../show-v7-content-diffs.sh
+?? ../../show-zuma-completion-evidence-review.sh
+?? ../../shrinker-baseline-audit-20261010-095720/
+?? ../../shrinker-baseline-review-20261010-101541/
+?? ../../shrinker-commit-api-20261010-101929/
+?? ../../shrinker-deadlock-review-20261010-101410/
+?? ../../shrinker-dependency-audit-20261009-095214.log
+?? ../../shrinker-dependency-audit-20261009-095214/
+?? ../../shrinker-followup-audit-20261010-094034/
+?? ../../shrinker-history-audit-20261010-102116/
+?? ../../shrinker-lock-audit-20261009-094242.log
+?? ../../shrinker-lock-audit-20261009-094844.log
+?? ../../shrinker-lock-audit-20261009-094844/
+?? ../../shrinker-lock-diff-audit-20261013-004807/
+?? ../../shrinker-lock-path-audit-20261010-093503.log
+?? ../../shrinker-lock-path-audit-20261010-093503/
+?? ../../shrinker-lock-review-20261010-101122/
+?? ../../shrinker-remote-review-20261010-101702/
+?? ../../shrinker-upstream-patches-20261010-101808/
+?? ../../smc.notif_irq
+?? ../../smc.sec_caps
+?? ../../snapshot-husky-zuma-cp2a260805-v1-latest.log
+?? ../../snapshot-husky-zuma-cp2a260805-v1.sh
+?? ../../src/
+?? ../../stage-grapheneos-husky-gki61176-a17-prebuilt-v1-live.txt
+?? ../../stage-grapheneos-husky-gki61176-a17-prebuilt-v1.sh
+?? ../../stage_and_validate_husky.sh
+?? ../../start-husky-integration-inventory.sh
+?? ../../start-husky-uboot-build.sh
+?? ../../stock_unpack/
+?? ../../stop-stalled-husky-audits.sh
+?? "../../stream\r"
+?? ../../sultan-aoc-acpm-provider-20261201-154051/
+?? ../../sultan-aoc-channel-map-20261201-141939/
+?? ../../sultan-aoc-logical-map-20261201-142131/
+?? ../../sultan-aoc-mailbox-acpm-suspend-20261201-143323/
+?? ../../sultan-aoc-mailbox-chain-20261201-141731/
+?? ../../sultan-aoc-service-irq-routing-20261201-142237/
+?? ../../sultan-aoc-service-routing-next-20261201-142545/
+?? ../../sultan-decisive-findings-20261201-141551/
+?? ../../sultan-gsc-ioctl-provider-20261201-163507/
+?? ../../sultan-husky-kernel-inspection-20261201-140333/
+?? ../../sultan-husky-transport-audit-20261201-141411/
+?? ../../sultan-kernel-origin-20261201-140447/
+?? ../../sultan-source-fetch-20261201-140611/
+?? ../../sultan-source-fetch-20261201-140716/
+?? ../../sultan-source-fetch-20261201-140818/
+?? ../../sultan-transport-decisive-findings.sh
+?? ../../sultan-transport-evidence-20261201-141503/
+?? ../../sultan17_full_repo/
+?? ../../summarize-pixel8pro-parser-review.sh
+?? ../../sync-husky-lab-to-github.sh
+?? ../../sync-zuma-local-with-github.sh
+?? ../../sync-zuma-preserving-work.sh
+?? "../../s\274\b\016\212\351\352\360\241AC\313\272y\a\257q\332\364RO\374\272\302IpXlg\371\267\026\304\200\033A\201\220\322F5eio\341\372\235\243\205\352a\215\004z\230\251g\315\270=O\223o\016\335\t\003\206\321 )\217\335P7\377\352\263v\3009<\r\244\225\203g\025\022Z0a\363\030\304h\276I\300\317\360\215[\v\337\357,\304|\325\273\314\213\231\304\366&\231\256\024q\323\266\337\003\3373\225\246\242\324a7\236\241\256F\257\222\033\376|\027\374h\212\031"
+?? ../../test-husky-dram-api-fix-v2.sh
+?? ../../test-husky-dram-api-fix.sh
+?? ../../test-omamobile-combined-merges.sh
+?? ../../test-omamobile-keep-id.sh
+?? ../../test-omamobile-pr-merges.sh
+?? ../../test-pixel8pro-factory-native-cli-v1.sh
+?? ../../test-pixel8pro-factory-native-cli-v2.sh
+?? ../../test-pixel8pro-factory-native-cli-v3.sh
+?? ../../test-pixel8pro-factory-rooted-parser-v1.sh
+?? ../../test-pixel8pro-rooted-parser-v1.sh
+?? ../../test-zuma-container-access.sh
+?? ../../test-zuma-rootless-mapping.sh
+?? ../../titan-documentation-update-2026-11-29-013521.log
+?? ../../trace-android14-aoc-daemon-and-insmod.sh
+?? ../../trace-android14-aoc-module-init.sh
+?? ../../trace-aoc-acpm-provider-transport.sh
+?? ../../trace-aoc-firmware-request-path.sh
+?? ../../trace-aoc-firmware-trigger.sh
+?? ../../trace-gsc-ioctl-endpoints.sh
+?? ../../trace-gsc-nos-secure-world.sh
+?? ../../trace-gsc-nos.sh
+?? ../../trace-husky-local-mailbox-sources.sh
+?? ../../trace-husky-secure-world-strings.sh
+?? ../../trace-husky-transport-implementations.sh
+?? ../../trace-husky-trusty-mailbox-evidence.sh
+?? ../../trace-husky-uboot-kconfig.sh
+?? ../../trace-ldfw-container-format.sh
+?? ../../trace-sultan-aoc-logical-channel-map.sh
+?? ../../trace-sultan-aoc-mailbox-chain.sh
+?? ../../trace-sultan-aoc-service-irq-routing.sh
+?? ../../trace-sultan-aoc-service-routing-next.sh
+?? ../../trace-sultan-gsc-ioctl-provider.sh
+?? ../../trace-sultan-kernel-origin.sh
+?? ../../trace-zuma-acpm-aoc-gsa.sh
+?? ../../twrp_device_google_pixels/
+?? ../../uboot-husky-validation-20261207T143931Z.txt
+?? ../../uboot-husky-validation-20261207T143931Z/
+?? ../../uboot-husky-validation-20261207T144414Z.txt
+?? ../../uboot-husky-validation-20261207T144414Z/
+?? ../../ufs-updater-audit-20261203-071526/
+?? ../../ufs-updater-audit-20261203-071843/
+?? ../../ufs-updater-audit-20261203-072244/
+?? ../../ufs-updater-audit-20261203-072327/
+?? ../../unhumans-diff-audit-20260919-133013.txt
+?? ../../unhumans-diff-audit-20260919-133013/
+?? ../../unhumans-diff-audit-v2-20260919-133153.txt
+?? ../../unhumans-diff-audit-v2-20260919-133153/
+?? ../../update-and-build-husky.sh
+?? ../../update-and-publish-zuma-pr.sh
+?? ../../update-earlgrey-hardware-plan.sh
+?? ../../update-husky-dtbo-omarchy-plan.sh
+?? ../../update-husky-kernel-upstream.sh
+?? ../../update-husky-new-prs.sh
+?? ../../update-pr316-description.sh
+?? ../../update-titan-repo-docs.sh
+?? ../../update-zuma-husky-readme-roadmap.sh
+?? ../../uwb-husky-working-set-20261206T123550Z.log
+?? ../../uwb-husky-working-set/
+?? ../../validate-husky-uboot-build.sh
+?? ../../validate-husky-ufs-sleep-dtb.sh
+?? ../../validate-pr1107.sh
+?? ../../verify-husky-aoc-alias-consumers.sh
+?? ../../verify-husky-module-archive.sh
+?? ../../verify-husky-modules-order.sh
+?? ../../verify-husky-ufs-audit-local-source.sh
+?? ../../verify-husky-ufs-pr-evidence.sh
+?? ../../verify-omamobile-toolchain.sh
+?? ../../verify-zuma-preservation.sh
+?? ../../verilator/
+?? ../../view-earlgrey-build.sh
+?? ../../view-husky-group-a-build.sh
+?? ../../view-husky-u3.sh
+?? ../../view-opentitan-google-husky-import.sh
+?? ../../view.sh
+?? ../../vmscan-shrinker-mutex.patch
+?? ../../zuma-acpm-aoc-gsa-20261201-132529.log
+?? ../../zuma-acpm-mailbox-trace-20261201-132415.log
+?? ../../zuma-bringup-readiness.sh
+?? ../../zuma-earlgrey-hardware-plan-20261130/
+?? ../../zuma-husky-bootstrap-resources.sh
+?? ../../zuma-husky-check-existing-repos.sh
+?? ../../zuma-husky-cp2a260805-husky-tree-20260923/
+?? ../../zuma-husky-evidence-worktree-20261130-105457/
+?? ../../zuma-husky-git-recovery/
+?? ../../zuma-husky-github-project-20261129-002849.log
+?? ../../zuma-husky-gki61176-a17-audit-20260923-075918/
+?? ../../zuma-husky-gki61176-a17-audit-20260923-080003/
+?? ../../zuma-husky-gki61176-a17-audit-20260923-080005/
+?? ../../zuma-husky-gki61176-a17-audit-20260923-080403/
+?? ../../zuma-husky-gki61176-a17-v5-live.log
+?? ../../zuma-husky-source-provenance-v1-20260923-084838.txt
+?? ../../zuma-husky-virtual-hardware-lab-completion-20261201-022615/
+?? ../../zuma-husky-virtual-hardware-lab/
+?? ../../zuma-husky-weaver-pr-worktree/
+?? ../../zuma-ldfw-contribution-setup.log
+?? ../../zuma-ldfw-contributions/
+?? ../../zuma-re-create-github-log-archive.sh
+?? ../../zuma-re/
+?? ../../zuma-sync-checkpoints/
+?? ../../zuma_emulation_project/
+?? ../../zumapro-reconcile/
+?? ../../}
+?? "../../\210T\347\a\032\225\031\230\v\376\347"
+?? "../../\211\320\305_\354s\306o"
+?? "../../\217k\022\fQ#\312"
+?? "../../\227\357\251iw\352\215"
+?? "../../\230\350_\263=\336H"
+?? "../../\2352!\340\207\177W23\r\272FH"
+?? "../../\256k\363\216\b\366"
+?? "../../\300%\353\223q"
+?? "../../\330\276h\204\367\337\323\a\227\035"
+?? "../../\344?\343\200\351b\327PX\254G"
+?? "../../\351\300\346\a8\307\247\034\337\247\0330=\307\332\315icQ\017\177"
+?? "../../\360@u_\321\325"
+?? "../../\362#\360\aS\214\346\025R*\366\231\f\360\231\252\363\257"
+
+===== 2. CONFIGURE =====
+ACTION: make ARCH=arm CROSS_COMPILE=aarch64-linux-gnu- husky_defconfig
+  HOSTCC  scripts/basic/fixdep
+  HOSTCC  scripts/kconfig/conf.o
+  YACC    scripts/kconfig/zconf.tab.[ch]
+  LEX     scripts/kconfig/zconf.lex.c
+  HOSTCC  scripts/kconfig/zconf.tab.o
+  HOSTLD  scripts/kconfig/conf
+#
+# configuration written to .config
+#
+
+===== 3. BOARD OBJECT =====
+ACTION: make ARCH=arm CROSS_COMPILE=aarch64-linux-gnu- -j1 board/google/husky/husky.o
+scripts/kconfig/conf  --syncconfig Kconfig
+  UPD     include/config.h
+  CFG     u-boot.cfg
+  GEN     include/autoconf.mk
+  GEN     include/autoconf.mk.dep
+  UPD     include/config/uboot.release
+  UPD     include/generated/version_autogenerated.h
+  UPD     include/generated/timestamp_autogenerated.h
+  UPD     include/generated/dt.h
+  ENVC    include/generated/env.txt
+  ENVP    include/generated/env.in
+  ENVT    include/generated/environment.h
+  HOSTCC  scripts/dtc/dtc.o
+  HOSTCC  scripts/dtc/flattree.o
+  HOSTCC  scripts/dtc/fstree.o
+  HOSTCC  scripts/dtc/data.o
+  HOSTCC  scripts/dtc/livetree.o
+  HOSTCC  scripts/dtc/treesource.o
+  HOSTCC  scripts/dtc/srcpos.o
+  HOSTCC  scripts/dtc/checks.o
+  HOSTCC  scripts/dtc/util.o
+  LEX     scripts/dtc/dtc-lexer.lex.c
+  YACC    scripts/dtc/dtc-parser.tab.[ch]
+  HOSTCC  scripts/dtc/dtc-lexer.lex.o
+  HOSTCC  scripts/dtc/dtc-parser.tab.o
+  HOSTLD  scripts/dtc/dtc
+  HOSTCC  scripts/dtc/libfdt/fdt.o
+  HOSTCC  scripts/dtc/libfdt/fdt_ro.o
+  HOSTCC  scripts/dtc/libfdt/fdt_wip.o
+  HOSTCC  scripts/dtc/libfdt/fdt_sw.o
+  HOSTCC  scripts/dtc/libfdt/fdt_rw.o
+  HOSTCC  scripts/dtc/libfdt/fdt_strerror.o
+  HOSTCC  scripts/dtc/libfdt/fdt_empty_tree.o
+  HOSTCC  scripts/dtc/libfdt/fdt_addresses.o
+  HOSTCC  scripts/dtc/libfdt/fdt_overlay.o
+  HOSTCC  scripts/dtc/libfdt/fdt_check.o
+  HOSTCC  scripts/dtc/fdtoverlay.o
+  HOSTLD  scripts/dtc/fdtoverlay
+  CC      lib/asm-offsets.s
+  UPD     include/generated/generic-asm-offsets.h
+  CC      arch/arm/lib/asm-offsets.s
+  UPD     include/generated/asm-offsets.h
+  CC      board/google/husky/husky.o
+0486da9ee56f9bb494f0515340d056cf54868793e4f0b3a1cfa0479ceb45b29c  board/google/husky/husky.o
+
+===== 4. DISCOVER UFS / SCSI SOURCES =====
+DISCOVERED_C_SOURCES=17
+drivers/scsi/sandbox_scsi.c
+drivers/scsi/scsi-uclass.c
+drivers/scsi/scsi.c
+drivers/scsi/scsi_bootdev.c
+drivers/scsi/scsi_emul.c
+drivers/ufs/cdns-platform.c
+drivers/ufs/ti-j721e-ufs.c
+drivers/ufs/ufs-amd-versal2.c
+drivers/ufs/ufs-mediatek.c
+drivers/ufs/ufs-pci.c
+drivers/ufs/ufs-qcom.c
+drivers/ufs/ufs-renesas-rcar-gen5.c
+drivers/ufs/ufs-renesas.c
+drivers/ufs/ufs-rockchip.c
+drivers/ufs/ufs-rpmb.c
+drivers/ufs/ufs-uclass.c
+drivers/ufs/ufshcd-dwc.c
+
+===== 5. SERIAL DRIVER OBJECT COMPILE =====
+
+ACTION: make ARCH=arm CROSS_COMPILE=aarch64-linux-gnu- -j1 drivers/scsi/sandbox_scsi.o
+  UPD     include/generated/timestamp_autogenerated.h
+  CC      drivers/scsi/sandbox_scsi.o
+RESULT: PASS drivers/scsi/sandbox_scsi.o
+fabcc7cbfce17e7cc4a558e035ecd9c37fe590e6b723140c5a345f1aecabf96f  drivers/scsi/sandbox_scsi.o
+
+ACTION: make ARCH=arm CROSS_COMPILE=aarch64-linux-gnu- -j1 drivers/scsi/scsi-uclass.o
+  UPD     include/generated/timestamp_autogenerated.h
+  CC      drivers/scsi/scsi-uclass.o
+RESULT: PASS drivers/scsi/scsi-uclass.o
+060ae63b5d751e5c5dcf2cfcfadb1282e15e47b11c30d05f192bf4ddd725a189  drivers/scsi/scsi-uclass.o
+
+ACTION: make ARCH=arm CROSS_COMPILE=aarch64-linux-gnu- -j1 drivers/scsi/scsi.o
+  UPD     include/generated/timestamp_autogenerated.h
+  CC      drivers/scsi/scsi.o
+RESULT: PASS drivers/scsi/scsi.o
+6012b87f121e556bb3e69a28995e7d3c101af6934c7921aa9ef962a4ac641825  drivers/scsi/scsi.o
+
+ACTION: make ARCH=arm CROSS_COMPILE=aarch64-linux-gnu- -j1 drivers/scsi/scsi_bootdev.o
+  UPD     include/generated/timestamp_autogenerated.h
+  CC      drivers/scsi/scsi_bootdev.o
+RESULT: PASS drivers/scsi/scsi_bootdev.o
+145550cada87684a5c9be74ca7ee4f4b748bd4057f752ec0200c1ee39c0ae315  drivers/scsi/scsi_bootdev.o
+
+ACTION: make ARCH=arm CROSS_COMPILE=aarch64-linux-gnu- -j1 drivers/scsi/scsi_emul.o
+  UPD     include/generated/timestamp_autogenerated.h
+  CC      drivers/scsi/scsi_emul.o
+RESULT: PASS drivers/scsi/scsi_emul.o
+517b3990473c5396d4c971f4565a6bbcf6d809359d1490864853f1a03b6c40f1  drivers/scsi/scsi_emul.o
+
+ACTION: make ARCH=arm CROSS_COMPILE=aarch64-linux-gnu- -j1 drivers/ufs/cdns-platform.o
+  UPD     include/generated/timestamp_autogenerated.h
+  CC      drivers/ufs/cdns-platform.o
+RESULT: PASS drivers/ufs/cdns-platform.o
+a970e86e66d21a037447847d81dc2dd614f80889e88a728af6900017a29bfe45  drivers/ufs/cdns-platform.o
+
+ACTION: make ARCH=arm CROSS_COMPILE=aarch64-linux-gnu- -j1 drivers/ufs/ti-j721e-ufs.o
+  UPD     include/generated/timestamp_autogenerated.h
+  CC      drivers/ufs/ti-j721e-ufs.o
+RESULT: PASS drivers/ufs/ti-j721e-ufs.o
+6ffd9a6877f4ccc7dbe6612b2417d750dd7729bd7b8ea47661806ebf910eed67  drivers/ufs/ti-j721e-ufs.o
+
+ACTION: make ARCH=arm CROSS_COMPILE=aarch64-linux-gnu- -j1 drivers/ufs/ufs-amd-versal2.o
+  UPD     include/generated/timestamp_autogenerated.h
+  CC      drivers/ufs/ufs-amd-versal2.o
+drivers/ufs/ufs-amd-versal2.c:17:10: fatal error: asm/arch/sys_proto.h: No such file or directory
+   17 | #include <asm/arch/sys_proto.h>
+      |          ^~~~~~~~~~~~~~~~~~~~~~
+compilation terminated.
+make[1]: *** [scripts/Makefile.build:272: drivers/ufs/ufs-amd-versal2.o] Error 1
+make: *** [Makefile:2831: drivers/ufs/ufs-amd-versal2.o] Error 2
+RESULT: FAIL exit=2 target=drivers/ufs/ufs-amd-versal2.o
+
+ACTION: make ARCH=arm CROSS_COMPILE=aarch64-linux-gnu- -j1 drivers/ufs/ufs-mediatek.o
+  UPD     include/generated/timestamp_autogenerated.h
+  CC      drivers/ufs/ufs-mediatek.o
+RESULT: PASS drivers/ufs/ufs-mediatek.o
+73b478067a6ba85ab3aab73c585be8c536491c4168d76df49883a25c3d67b3f8  drivers/ufs/ufs-mediatek.o
+
+ACTION: make ARCH=arm CROSS_COMPILE=aarch64-linux-gnu- -j1 drivers/ufs/ufs-pci.o
+  UPD     include/generated/timestamp_autogenerated.h
+  CC      drivers/ufs/ufs-pci.o
+RESULT: PASS drivers/ufs/ufs-pci.o
+792e97347a4620224987319e8b4bd820c7057616325b3d5f08b08eb7da3ec9e2  drivers/ufs/ufs-pci.o
+
+ACTION: make ARCH=arm CROSS_COMPILE=aarch64-linux-gnu- -j1 drivers/ufs/ufs-qcom.o
+  UPD     include/generated/timestamp_autogenerated.h
+  CC      drivers/ufs/ufs-qcom.o
+RESULT: PASS drivers/ufs/ufs-qcom.o
+a31fa4cabcc9e9d7de6ed789c99f4e2827e67ba3790b7ffc54158072ff77ca60  drivers/ufs/ufs-qcom.o
+
+ACTION: make ARCH=arm CROSS_COMPILE=aarch64-linux-gnu- -j1 drivers/ufs/ufs-renesas-rcar-gen5.o
+  UPD     include/generated/timestamp_autogenerated.h
+  CC      drivers/ufs/ufs-renesas-rcar-gen5.o
+RESULT: PASS drivers/ufs/ufs-renesas-rcar-gen5.o
+03afd79d2b6f90978892f148a863a59d1fd8ccf7129ff7482eff4937b5c2a11d  drivers/ufs/ufs-renesas-rcar-gen5.o
+
+ACTION: make ARCH=arm CROSS_COMPILE=aarch64-linux-gnu- -j1 drivers/ufs/ufs-renesas.o
+  UPD     include/generated/timestamp_autogenerated.h
+  CC      drivers/ufs/ufs-renesas.o
+RESULT: PASS drivers/ufs/ufs-renesas.o
+692b53637af99e45e5bc302cbdc71fd053d617b4f9cf6b7193db7a311a10f951  drivers/ufs/ufs-renesas.o
+
+ACTION: make ARCH=arm CROSS_COMPILE=aarch64-linux-gnu- -j1 drivers/ufs/ufs-rockchip.o
+  UPD     include/generated/timestamp_autogenerated.h
+  CC      drivers/ufs/ufs-rockchip.o
+RESULT: PASS drivers/ufs/ufs-rockchip.o
+ec05ea86d5b885e99440602c21b0d6e54c7d15f7eee7ec14fe8acd11ecd39a46  drivers/ufs/ufs-rockchip.o
+
+ACTION: make ARCH=arm CROSS_COMPILE=aarch64-linux-gnu- -j1 drivers/ufs/ufs-rpmb.o
+  UPD     include/generated/timestamp_autogenerated.h
+  CC      drivers/ufs/ufs-rpmb.o
+RESULT: PASS drivers/ufs/ufs-rpmb.o
+dde08c74337dce973bb432bb7f00b5411c746ede06882ec056137c8485955630  drivers/ufs/ufs-rpmb.o
+
+ACTION: make ARCH=arm CROSS_COMPILE=aarch64-linux-gnu- -j1 drivers/ufs/ufs-uclass.o
+  UPD     include/generated/timestamp_autogenerated.h
+  CC      drivers/ufs/ufs-uclass.o
+RESULT: PASS drivers/ufs/ufs-uclass.o
+119c9b4208e073e1a276753be4acd50a2459ed7a86343016f3e817d352bdc0bf  drivers/ufs/ufs-uclass.o
+
+ACTION: make ARCH=arm CROSS_COMPILE=aarch64-linux-gnu- -j1 drivers/ufs/ufshcd-dwc.o
+  UPD     include/generated/timestamp_autogenerated.h
+  CC      drivers/ufs/ufshcd-dwc.o
+RESULT: PASS drivers/ufs/ufshcd-dwc.o
+3319cc7405d5b366ca765eac9337948807305f43dc944b789cc6c51a6c574a3a  drivers/ufs/ufshcd-dwc.o
+
+===== 6. SUMMARY =====
+BOARD_OBJECT=PASS
+DRIVER_OBJECTS_DISCOVERED=17
+DRIVER_OBJECTS_PASS=16
+DRIVER_OBJECTS_FAIL=1
+FAILED_OBJECTS=/home/builder/husky-uboot-configure-build-20261209T051704Z/failed-objects.txt
+
+===== 7. STARTUP CONFIGURATION =====
+CONFIG_NR_DRAM_BANKS=2
+CONFIG_SYS_LOAD_ADDR=0x80080000
+include/configs/imx8mp_evk.h:22:#define CFG_SYS_INIT_RAM_ADDR	0x40000000
+include/configs/imx8mp_evk.h:23:#define CFG_SYS_INIT_RAM_SIZE	0x80000
+include/configs/eb_cpu5282.h:57:#define CFG_SYS_INIT_RAM_ADDR	0x20000000
+include/configs/eb_cpu5282.h:58:#define CFG_SYS_INIT_RAM_SIZE	0x10000
+include/configs/eb_cpu5282.h:94:#define ICACHE_STATUS			(CFG_SYS_INIT_RAM_ADDR + \
+include/configs/eb_cpu5282.h:95:					 CFG_SYS_INIT_RAM_SIZE - 8)
+include/configs/eb_cpu5282.h:96:#define DCACHE_STATUS			(CFG_SYS_INIT_RAM_ADDR + \
+include/configs/eb_cpu5282.h:97:					 CFG_SYS_INIT_RAM_SIZE - 4)
+include/configs/librem5-devkit.h:25:#define CFG_SYS_INIT_RAM_ADDR		0x40000000
+include/configs/librem5-devkit.h:26:#define CFG_SYS_INIT_RAM_SIZE		0x80000
+include/configs/imx8mq_reform2.h:54:#define CFG_SYS_INIT_RAM_ADDR		0x40000000
+include/configs/imx8mq_reform2.h:55:#define CFG_SYS_INIT_RAM_SIZE		0x80000
+include/configs/nitrogen6x.h:81:#define CFG_SYS_INIT_RAM_ADDR       IRAM_BASE_ADDR
+include/configs/nitrogen6x.h:82:#define CFG_SYS_INIT_RAM_SIZE       IRAM_SIZE
+include/configs/zynq_cse.h:17:#undef CFG_SYS_INIT_RAM_ADDR
+include/configs/zynq_cse.h:18:#undef CFG_SYS_INIT_RAM_SIZE
+include/configs/zynq_cse.h:19:#define CFG_SYS_INIT_RAM_ADDR	0xFFFDE000
+include/configs/zynq_cse.h:20:#define CFG_SYS_INIT_RAM_SIZE	0x1000
+include/configs/bk4r1.h:200:#define CFG_SYS_INIT_RAM_ADDR	IRAM_BASE_ADDR
+include/configs/bk4r1.h:201:#define CFG_SYS_INIT_RAM_SIZE	IRAM_SIZE
+include/configs/msc_sm2s_imx8mp.h:48:#define CFG_SYS_INIT_RAM_ADDR	0x40000000
+include/configs/msc_sm2s_imx8mp.h:49:#define CFG_SYS_INIT_RAM_SIZE	0x80000
+include/configs/qemu-m68k.h:16:#define CFG_SYS_INIT_SP_ADDR     (CFG_SYS_SDRAM_BASE + 0x400000)
+include/configs/mcr3000.h:15:#define CFG_SYS_INIT_RAM_ADDR	(CONFIG_SYS_IMMR + 0x2800)
+include/configs/mcr3000.h:16:#define	CFG_SYS_INIT_RAM_SIZE	(0x2e00 - 0x2800)
+include/configs/brzynq.h:18:#define CFG_SYS_INIT_RAM_ADDR	0xFFFF0000
+include/configs/brzynq.h:19:#define CFG_SYS_INIT_RAM_SIZE	0x2000
+include/configs/toradex-smarc-imx95.h:17:#define CFG_SYS_INIT_RAM_ADDR	PHYS_SDRAM
+include/configs/toradex-smarc-imx95.h:18:#define CFG_SYS_INIT_RAM_SIZE	SZ_2M
+include/configs/blanche.h:17:		(SYS_INIT_SP_ADDR + STACK_AREA_SIZE - 4)
+include/configs/cobra5272.h:113:#define CFG_SYS_INIT_RAM_ADDR	0x20000000
+include/configs/cobra5272.h:114:#define CFG_SYS_INIT_RAM_SIZE	0x1000	/* Size of used area in internal SRAM	*/
+include/configs/cobra5272.h:148:#define ICACHE_STATUS			(CFG_SYS_INIT_RAM_ADDR + \
+include/configs/cobra5272.h:149:					 CFG_SYS_INIT_RAM_SIZE - 8)
+include/configs/cobra5272.h:150:#define DCACHE_STATUS			(CFG_SYS_INIT_RAM_ADDR + \
+include/configs/cobra5272.h:151:					 CFG_SYS_INIT_RAM_SIZE - 4)
+include/configs/aristainetos2.h:407:#define CFG_SYS_INIT_RAM_ADDR	IRAM_BASE_ADDR
+include/configs/aristainetos2.h:408:#define CFG_SYS_INIT_RAM_SIZE	IRAM_SIZE
+include/configs/vexpress_common.h:138:#define CFG_SYS_INIT_RAM_SIZE		0x1000
+include/configs/imx8mp_venice.h:26:#define CFG_SYS_INIT_RAM_ADDR        0x40000000
+include/configs/imx8mp_venice.h:27:#define CFG_SYS_INIT_RAM_SIZE        SZ_2M
+include/configs/MPC837XERDB.h:121:#define CFG_SYS_INIT_RAM_ADDR	0xE6000000 /* Initial RAM address */
+include/configs/MPC837XERDB.h:122:#define CFG_SYS_INIT_RAM_SIZE	0x1000 /* Size of used area in RAM */
+include/configs/P1010RDB.h:285:#define CFG_SYS_INIT_RAM_ADDR	0xffd00000 /* stack in RAM */
+include/configs/P1010RDB.h:286:#define CFG_SYS_INIT_RAM_SIZE	0x00004000 /* End of used area in RAM */
+include/configs/P1010RDB.h:288:#define CFG_SYS_INIT_SP_OFFSET	(CFG_SYS_INIT_RAM_SIZE - GENERATED_GBL_DATA_SIZE)
+include/configs/M5249EVB.h:43:#define CFG_SYS_INIT_RAM_ADDR	0x20000000
+include/configs/M5249EVB.h:44:#define CFG_SYS_INIT_RAM_SIZE	0x1000	/* Size of used area in internal SRAM	*/
+include/configs/M5249EVB.h:83:#define ICACHE_STATUS			(CFG_SYS_INIT_RAM_ADDR + \
+include/configs/M5249EVB.h:84:					 CFG_SYS_INIT_RAM_SIZE - 8)
+include/configs/M5249EVB.h:85:#define DCACHE_STATUS			(CFG_SYS_INIT_RAM_ADDR + \
+include/configs/M5249EVB.h:86:					 CFG_SYS_INIT_RAM_SIZE - 4)
+include/configs/imx8mn_evk.h:18:#define CFG_SYS_INIT_RAM_ADDR        0x40000000
+include/configs/imx8mn_evk.h:19:#define CFG_SYS_INIT_RAM_SIZE        0x200000
+include/configs/T208xQDS.h:240:#define CFG_SYS_INIT_RAM_ADDR	0xfdd00000 /* Initial L1 address */
+include/configs/T208xQDS.h:241:#define CFG_SYS_INIT_RAM_ADDR_PHYS_HIGH	0xf
+include/configs/T208xQDS.h:242:#define CFG_SYS_INIT_RAM_ADDR_PHYS_LOW	0xfe03c000
+include/configs/T208xQDS.h:244:#define CFG_SYS_INIT_RAM_ADDR_PHYS \
+include/configs/T208xQDS.h:245:			((CFG_SYS_INIT_RAM_ADDR_PHYS_HIGH * 1ull << 32) | \
+include/configs/T208xQDS.h:246:			CFG_SYS_INIT_RAM_ADDR_PHYS_LOW)
+include/configs/T208xQDS.h:247:#define CFG_SYS_INIT_RAM_SIZE	0x00004000
+include/configs/T208xQDS.h:248:#define CFG_SYS_INIT_SP_OFFSET	(CFG_SYS_INIT_RAM_SIZE - GENERATED_GBL_DATA_SIZE)
+include/configs/pico-imx8mq.h:64:#define CFG_SYS_INIT_RAM_ADDR	0x40000000
+include/configs/pico-imx8mq.h:65:#define CFG_SYS_INIT_RAM_SIZE	0x80000
+include/configs/pcl063.h:38:#define CFG_SYS_INIT_RAM_ADDR	IRAM_BASE_ADDR
+include/configs/pcl063.h:39:#define CFG_SYS_INIT_RAM_SIZE	IRAM_SIZE
+include/configs/kp_imx53.h:69:#define CFG_SYS_INIT_RAM_ADDR	(IRAM_BASE_ADDR)
+include/configs/kp_imx53.h:70:#define CFG_SYS_INIT_RAM_SIZE	(IRAM_SIZE)
+include/configs/mx6sxsabresd.h:109:#define CFG_SYS_INIT_RAM_ADDR	IRAM_BASE_ADDR
+include/configs/mx6sxsabresd.h:110:#define CFG_SYS_INIT_RAM_SIZE	IRAM_SIZE
+include/configs/gazerbeam.h:31:#define CFG_SYS_INIT_RAM_ADDR	0xE6000000 /* Initial RAM address */
+include/configs/gazerbeam.h:32:#define CFG_SYS_INIT_RAM_SIZE	0x1000 /* Size of used area in RAM */
+include/configs/ls1021atsn.h:9:#define CFG_SYS_INIT_RAM_ADDR	OCRAM_BASE_ADDR
+include/configs/ls1021atsn.h:10:#define CFG_SYS_INIT_RAM_SIZE	OCRAM_SIZE
+include/configs/somlabs_visionsom_6ull.h:57:#define CFG_SYS_INIT_RAM_ADDR	IRAM_BASE_ADDR
+include/configs/somlabs_visionsom_6ull.h:58:#define CFG_SYS_INIT_RAM_SIZE	IRAM_SIZE
+include/configs/mx6slevk.h:85:#define CFG_SYS_INIT_RAM_ADDR	IRAM_BASE_ADDR
+include/configs/mx6slevk.h:86:#define CFG_SYS_INIT_RAM_SIZE	IRAM_SIZE
+include/configs/tplink_wdr4300.h:11:#define CFG_SYS_INIT_RAM_ADDR	0xbd000000
+include/configs/tplink_wdr4300.h:12:#define CFG_SYS_INIT_RAM_SIZE	0x8000
+include/configs/o4-imx6ull-nano.h:11:#define CFG_SYS_INIT_RAM_ADDR	IRAM_BASE_ADDR
+include/configs/o4-imx6ull-nano.h:12:#define CFG_SYS_INIT_RAM_SIZE	IRAM_SIZE
+include/configs/iot_devkit.h:33: *   :          Specified explicitly by CONFIG_CUSTOM_SYS_INIT_SP_ADDR
+include/configs/iot_devkit.h:38: *    - Stack starts from CONFIG_CUSTOM_SYS_INIT_SP_ADDR and grows down,
+include/configs/iot_devkit.h:59:#define RAM_DATA_BASE			SYS_INIT_SP_ADDR
+include/configs/iot_devkit.h:61:					(SYS_INIT_SP_ADDR - \
+include/configs/usb_a9263.h:31:#define CFG_SYS_INIT_RAM_SIZE	(16 * 1024)
+include/configs/usb_a9263.h:32:#define CFG_SYS_INIT_RAM_ADDR	ATMEL_BASE_SRAM1
+include/configs/phycore_imx91_93.h:18:#define CFG_SYS_INIT_RAM_ADDR        0x80000000
+include/configs/phycore_imx91_93.h:19:#define CFG_SYS_INIT_RAM_SIZE        0x200000
+include/configs/kmcent2.h:299:#define CFG_SYS_INIT_RAM_ADDR	0xfdd00000	/* Initial L1 address */
+include/configs/kmcent2.h:300:#define CFG_SYS_INIT_RAM_ADDR_PHYS_HIGH	0xf
+include/configs/kmcent2.h:301:#define CFG_SYS_INIT_RAM_ADDR_PHYS_LOW	0xfe03c000
+include/configs/kmcent2.h:303:#define CFG_SYS_INIT_RAM_ADDR_PHYS \
+include/configs/kmcent2.h:304:	((CFG_SYS_INIT_RAM_ADDR_PHYS_HIGH * 1ull << 32) | \
+include/configs/kmcent2.h:305:	  CFG_SYS_INIT_RAM_ADDR_PHYS_LOW)
+include/configs/kmcent2.h:306:#define CFG_SYS_INIT_RAM_SIZE		0x00004000
+include/configs/kmcent2.h:308:#define CFG_SYS_INIT_SP_OFFSET	(CFG_SYS_INIT_RAM_SIZE - GENERATED_GBL_DATA_SIZE)
+include/configs/imx6-engicam.h:111:#define CFG_SYS_INIT_RAM_ADDR	IRAM_BASE_ADDR
+include/configs/imx6-engicam.h:112:#define CFG_SYS_INIT_RAM_SIZE	IRAM_SIZE
+
+===== COMPLETE =====
+REPORT=/home/builder/husky-uboot-configure-build-20261209T051704Z/configure-build-20261209T051704Z.txt
