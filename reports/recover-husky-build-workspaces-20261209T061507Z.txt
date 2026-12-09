@@ -1,0 +1,72 @@
+
+[ACTION] Inspect WSL memory
+               total        used        free      shared  buff/cache   available
+Mem:           3.8Gi       436Mi       3.3Gi       3.7Mi       246Mi       3.4Gi
+Swap:          1.0Gi        63Mi       960Mi
+
+[ACTION] Inspect isolated DRAM API candidate
+drwx------ 4 builder builder 4096 Dec  8 12:05 /home/builder/husky-uboot-dram-api-v2-20261208T165736Z
+source/post/Makefile (245 bytes)
+source/drivers/Makefile (4072 bytes)
+source/Licenses/x11.txt (1337 bytes)
+source/Licenses/r8a779x_usb3.txt (1451 bytes)
+source/Licenses/isc.txt (822 bytes)
+source/Licenses/eCos-2.0.txt (1864 bytes)
+source/Licenses/OFL.txt (4575 bytes)
+source/Licenses/bsd-3-clause.txt (1442 bytes)
+source/Licenses/gpl-2.0.txt (18092 bytes)
+source/Licenses/lgpl-2.0.txt (25381 bytes)
+source/Licenses/ibm-pibs.txt (849 bytes)
+source/Licenses/bzip2-1.0.6.txt (1517 bytes)
+source/Licenses/mit.txt (1073 bytes)
+source/Licenses/lgpl-2.1.txt (26530 bytes)
+source/Licenses/bsd-2-clause.txt (1249 bytes)
+source/lib/Makefile (5297 bytes)
+source/fs/Makefile (910 bytes)
+source/examples/Makefile (189 bytes)
+source/env/Makefile (1213 bytes)
+source/disk/Makefile (567 bytes)
+source/api/Makefile (230 bytes)
+source/test/Makefile (592 bytes)
+source/scripts/spelling.txt (36515 bytes)
+source/scripts/Makefile (337 bytes)
+source/scripts/of_allowlist.txt (80 bytes)
+source/Makefile (96637 bytes)
+source/tools/Makefile (12131 bytes)
+source/.config (33238 bytes)
+source/boot/Makefile (3210 bytes)
+source/common/Makefile (3177 bytes)
+source/cmd/Makefile (9503 bytes)
+source/net/Makefile (1587 bytes)
+source/doc/feature-removal-schedule.txt (1181 bytes)
+source/doc/Makefile (4876 bytes)
+source/doc/README.unaligned-memory-access.txt (9722 bytes)
+source/dts/Makefile (2321 bytes)
+output/Makefile (191 bytes)
+output/.config (33238 bytes)
+
+[ACTION] Check candidate configuration
+Candidate .config: PRESENT
+
+[ACTION] Inspect known build snapshot
+drwx------ 4 builder builder 4096 Dec  8 11:35 /home/builder/husky-uboot-build-20261208T160633Z
+output/.config (33238 bytes)
+
+[ACTION] Record original source identities without modifying them
+
+SOURCE=/home/builder/uboot-husky-validation-20261207T143931Z/u-boot
+3257d2b37be49c8570b31c0f56adfef15671f76b
+
+SOURCE=/home/builder/uboot-husky-validation-20261207T144414Z/u-boot
+3257d2b37be49c8570b31c0f56adfef15671f76b
+ M arch/arm/Kconfig
+?? board/google/husky/
+?? configs/husky_defconfig
+?? include/configs/husky.h
+
+[ACTION] Finish read-only recovery inspection
+No source files changed.
+No configuration or build was started.
+No device operations were performed.
+
+SCRIPT_EXIT_CODE=0
