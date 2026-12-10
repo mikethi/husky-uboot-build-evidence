@@ -1,0 +1,1404 @@
++ generate-husky-nura-remote-changes.sh:22: log 'REMOTE-SOURCE RECONCILIATION AND LOCAL CHANGE GENERATION'
+++ generate-husky-nura-remote-changes.sh:19: date -u +%FT%TZ
++ generate-husky-nura-remote-changes.sh:19: printf '[%s] %s\n' 2026-12-10T11:43:36Z 'REMOTE-SOURCE RECONCILIATION AND LOCAL CHANGE GENERATION'
+[2026-12-10T11:43:36Z] REMOTE-SOURCE RECONCILIATION AND LOCAL CHANGE GENERATION
++ generate-husky-nura-remote-changes.sh:23: log 'No cloning, checkout, fetch, push, commit, or remote writes.'
+++ generate-husky-nura-remote-changes.sh:19: date -u +%FT%TZ
++ generate-husky-nura-remote-changes.sh:19: printf '[%s] %s\n' 2026-12-10T11:43:36Z 'No cloning, checkout, fetch, push, commit, or remote writes.'
+[2026-12-10T11:43:36Z] No cloning, checkout, fetch, push, commit, or remote writes.
++ generate-husky-nura-remote-changes.sh:24: log 'No device access, flashing, reboot, or UFS media writes.'
+++ generate-husky-nura-remote-changes.sh:19: date -u +%FT%TZ
++ generate-husky-nura-remote-changes.sh:19: printf '[%s] %s\n' 2026-12-10T11:43:36Z 'No device access, flashing, reboot, or UFS media writes.'
+[2026-12-10T11:43:36Z] No device access, flashing, reboot, or UFS media writes.
++ generate-husky-nura-remote-changes.sh:25: log 'Output: /home/builder/husky-nura-remote-change-set-20261210T114336Z'
+++ generate-husky-nura-remote-changes.sh:19: date -u +%FT%TZ
++ generate-husky-nura-remote-changes.sh:19: printf '[%s] %s\n' 2026-12-10T11:43:36Z 'Output: /home/builder/husky-nura-remote-change-set-20261210T114336Z'
+[2026-12-10T11:43:36Z] Output: /home/builder/husky-nura-remote-change-set-20261210T114336Z
++ generate-husky-nura-remote-changes.sh:27: for cmd in gh jq rg rustc sha256sum base64 python3
++ generate-husky-nura-remote-changes.sh:28: command -v gh
++ generate-husky-nura-remote-changes.sh:27: for cmd in gh jq rg rustc sha256sum base64 python3
++ generate-husky-nura-remote-changes.sh:28: command -v jq
++ generate-husky-nura-remote-changes.sh:27: for cmd in gh jq rg rustc sha256sum base64 python3
++ generate-husky-nura-remote-changes.sh:28: command -v rg
++ generate-husky-nura-remote-changes.sh:27: for cmd in gh jq rg rustc sha256sum base64 python3
++ generate-husky-nura-remote-changes.sh:28: command -v rustc
++ generate-husky-nura-remote-changes.sh:27: for cmd in gh jq rg rustc sha256sum base64 python3
++ generate-husky-nura-remote-changes.sh:28: command -v sha256sum
++ generate-husky-nura-remote-changes.sh:27: for cmd in gh jq rg rustc sha256sum base64 python3
++ generate-husky-nura-remote-changes.sh:28: command -v base64
++ generate-husky-nura-remote-changes.sh:27: for cmd in gh jq rg rustc sha256sum base64 python3
++ generate-husky-nura-remote-changes.sh:28: command -v python3
++ generate-husky-nura-remote-changes.sh:31: gh auth status
+github.com
+  ✓ Logged in to github.com account mikethi (/home/builder/.config/gh/hosts.yml)
+  - Active account: true
+  - Git operations protocol: https
+  - Token: gho_************************************
+  - Token scopes: 'gist', 'read:org', 'repo', 'workflow'
++ generate-husky-nura-remote-changes.sh:32: rustc --version
+rustc 1.93.1 (01f6ddf75 2026-02-11) (built from a source tarball)
++ generate-husky-nura-remote-changes.sh:33: rg --version
++ generate-husky-nura-remote-changes.sh:33: head -n 1
+ripgrep 15.1.0
++ generate-husky-nura-remote-changes.sh:34: gh --version
++ generate-husky-nura-remote-changes.sh:34: head -n 1
+gh version 2.46.0 (2025-12-13 Ubuntu 2.46.0-4)
++ generate-husky-nura-remote-changes.sh:37: OMA_REPO=derekross/omamobile
++ generate-husky-nura-remote-changes.sh:38: OMA_BRANCH=main
++ generate-husky-nura-remote-changes.sh:39: NURA_REPO=mikethi/pmos-linux-postmarketos-zumapro
++ generate-husky-nura-remote-changes.sh:40: NURA_BRANCH=edge
+++ generate-husky-nura-remote-changes.sh:42: gh api repos/derekross/omamobile/branches/main --jq .commit.sha
++ generate-husky-nura-remote-changes.sh:42: OMA_SHA=cbd411b37724dd2cb7f6c12674baa1451c2bb8f4
+++ generate-husky-nura-remote-changes.sh:43: gh api repos/mikethi/pmos-linux-postmarketos-zumapro/branches/edge --jq .commit.sha
++ generate-husky-nura-remote-changes.sh:43: NURA_SHA=d837ea0e2f0d849fb02258ea29d25aae775c8821
++ generate-husky-nura-remote-changes.sh:45: [[ cbd411b37724dd2cb7f6c12674baa1451c2bb8f4 =~ ^[0-9a-f]{40}$ ]]
++ generate-husky-nura-remote-changes.sh:46: [[ d837ea0e2f0d849fb02258ea29d25aae775c8821 =~ ^[0-9a-f]{40}$ ]]
++ generate-husky-nura-remote-changes.sh:49: printf 'repository\tbranch\tcommit\n'
++ generate-husky-nura-remote-changes.sh:50: printf '%s\t%s\t%s\n' derekross/omamobile main cbd411b37724dd2cb7f6c12674baa1451c2bb8f4
++ generate-husky-nura-remote-changes.sh:51: printf '%s\t%s\t%s\n' mikethi/pmos-linux-postmarketos-zumapro edge d837ea0e2f0d849fb02258ea29d25aae775c8821
++ generate-husky-nura-remote-changes.sh:54: log 'Omamobile pinned to cbd411b37724dd2cb7f6c12674baa1451c2bb8f4'
+++ generate-husky-nura-remote-changes.sh:19: date -u +%FT%TZ
++ generate-husky-nura-remote-changes.sh:19: printf '[%s] %s\n' 2026-12-10T11:43:38Z 'Omamobile pinned to cbd411b37724dd2cb7f6c12674baa1451c2bb8f4'
+[2026-12-10T11:43:38Z] Omamobile pinned to cbd411b37724dd2cb7f6c12674baa1451c2bb8f4
++ generate-husky-nura-remote-changes.sh:55: log 'Nura pinned to d837ea0e2f0d849fb02258ea29d25aae775c8821'
+++ generate-husky-nura-remote-changes.sh:19: date -u +%FT%TZ
++ generate-husky-nura-remote-changes.sh:19: printf '[%s] %s\n' 2026-12-10T11:43:38Z 'Nura pinned to d837ea0e2f0d849fb02258ea29d25aae775c8821'
+[2026-12-10T11:43:38Z] Nura pinned to d837ea0e2f0d849fb02258ea29d25aae775c8821
++ generate-husky-nura-remote-changes.sh:58: gh api 'repos/derekross/omamobile/git/trees/cbd411b37724dd2cb7f6c12674baa1451c2bb8f4?recursive=1'
++ generate-husky-nura-remote-changes.sh:59: gh api 'repos/mikethi/pmos-linux-postmarketos-zumapro/git/trees/d837ea0e2f0d849fb02258ea29d25aae775c8821?recursive=1'
++ generate-husky-nura-remote-changes.sh:61: jq -e '.truncated == false' /home/builder/husky-nura-remote-change-set-20261210T114336Z/omamobile-tree.json
++ generate-husky-nura-remote-changes.sh:63: jq -e '.truncated == false' /home/builder/husky-nura-remote-change-set-20261210T114336Z/nura-tree.json
++ generate-husky-nura-remote-changes.sh:80: sort -u
++ generate-husky-nura-remote-changes.sh:68: jq -r $'\n  .tree[]\n  | select(.type == "blob")\n  | .path\n  | select(\n      . == "initramfs/init"\n      or . == "CONTRIBUTING.md"\n      or . == "AGENTS.md"\n      or . == "docs/RELEASES.md"\n      or test("^tests/storage-guard/")\n      or (test("^device/") and test("husky|zuma|device\\\\.conf|NOTES\\\\.md"; "i"))\n  )\n' /home/builder/husky-nura-remote-change-set-20261210T114336Z/omamobile-tree.json
++ generate-husky-nura-remote-changes.sh:82: jq -r $'\n  .tree[]\n  | select(.type == "blob")\n  | .path\n  | select(\n      test("husky|zuma|ufs|initramfs|deviceinfo|kernel"; "i")\n      and\n      (\n        test("(^|/)APKBUILD$")\n        or test("(^|/)README[^/]*$")\n        or test("(^|/)config[^/]*$")\n        or test("\\\\.dts$")\n        or test("\\\\.dtsi$")\n        or test("\\\\.patch$")\n        or test("init")\n        or test("deviceinfo")\n        or test("(^|/)\\\\.config$")\n      )\n  )\n' /home/builder/husky-nura-remote-change-set-20261210T114336Z/nura-tree.json
++ generate-husky-nura-remote-changes.sh:101: sort -u
+++ generate-husky-nura-remote-changes.sh:103: wc -l
++ generate-husky-nura-remote-changes.sh:103: OMA_COUNT=75
+++ generate-husky-nura-remote-changes.sh:104: wc -l
++ generate-husky-nura-remote-changes.sh:104: NURA_COUNT=2
++ generate-husky-nura-remote-changes.sh:106: log 'Selected Omamobile source files: 75'
+++ generate-husky-nura-remote-changes.sh:19: date -u +%FT%TZ
++ generate-husky-nura-remote-changes.sh:19: printf '[%s] %s\n' 2026-12-10T11:43:39Z 'Selected Omamobile source files: 75'
+[2026-12-10T11:43:39Z] Selected Omamobile source files: 75
++ generate-husky-nura-remote-changes.sh:107: log 'Selected Nura source files: 2'
+++ generate-husky-nura-remote-changes.sh:19: date -u +%FT%TZ
++ generate-husky-nura-remote-changes.sh:19: printf '[%s] %s\n' 2026-12-10T11:43:39Z 'Selected Nura source files: 2'
+[2026-12-10T11:43:39Z] Selected Nura source files: 2
++ generate-husky-nura-remote-changes.sh:109: ((  OMA_COUNT > 0  ))
++ generate-husky-nura-remote-changes.sh:110: ((  NURA_COUNT > 0  ))
++ generate-husky-nura-remote-changes.sh:111: ((  OMA_COUNT <= 250  ))
++ generate-husky-nura-remote-changes.sh:112: ((  NURA_COUNT <= 250  ))
++ generate-husky-nura-remote-changes.sh:146: fetch_snapshot derekross/omamobile cbd411b37724dd2cb7f6c12674baa1451c2bb8f4 /home/builder/husky-nura-remote-change-set-20261210T114336Z/omamobile-selected-paths.txt /home/builder/husky-nura-remote-change-set-20261210T114336Z/remote-snapshots/omamobile
++ generate-husky-nura-remote-changes.sh:117: local repo=derekross/omamobile sha=cbd411b37724dd2cb7f6c12674baa1451c2bb8f4 list=/home/builder/husky-nura-remote-change-set-20261210T114336Z/omamobile-selected-paths.txt destroot=/home/builder/husky-nura-remote-change-set-20261210T114336Z/remote-snapshots/omamobile
++ generate-husky-nura-remote-changes.sh:118: local rel dest parent
++ generate-husky-nura-remote-changes.sh:120: IFS=
++ generate-husky-nura-remote-changes.sh:120: read -r rel
++ generate-husky-nura-remote-changes.sh:121: [[ -n AGENTS.md ]]
++ generate-husky-nura-remote-changes.sh:122: case "$rel" in
++ generate-husky-nura-remote-changes.sh:128: dest=/home/builder/husky-nura-remote-change-set-20261210T114336Z/remote-snapshots/omamobile/AGENTS.md
+++ generate-husky-nura-remote-changes.sh:129: dirname /home/builder/husky-nura-remote-change-set-20261210T114336Z/remote-snapshots/omamobile/AGENTS.md
++ generate-husky-nura-remote-changes.sh:129: parent=/home/builder/husky-nura-remote-change-set-20261210T114336Z/remote-snapshots/omamobile
++ generate-husky-nura-remote-changes.sh:130: mkdir -p /home/builder/husky-nura-remote-change-set-20261210T114336Z/remote-snapshots/omamobile
++ generate-husky-nura-remote-changes.sh:132: log 'Reading derekross/omamobile@cbd411b37724dd2cb7f6c12674baa1451c2bb8f4:AGENTS.md'
+++ generate-husky-nura-remote-changes.sh:19: date -u +%FT%TZ
++ generate-husky-nura-remote-changes.sh:19: printf '[%s] %s\n' 2026-12-10T11:43:39Z 'Reading derekross/omamobile@cbd411b37724dd2cb7f6c12674baa1451c2bb8f4:AGENTS.md'
+[2026-12-10T11:43:39Z] Reading derekross/omamobile@cbd411b37724dd2cb7f6c12674baa1451c2bb8f4:AGENTS.md
++ generate-husky-nura-remote-changes.sh:133: gh api -H 'Accept: application/vnd.github.raw' 'repos/derekross/omamobile/contents/AGENTS.md?ref=cbd411b37724dd2cb7f6c12674baa1451c2bb8f4'
++ generate-husky-nura-remote-changes.sh:137: [[ -s /home/builder/husky-nura-remote-change-set-20261210T114336Z/remote-snapshots/omamobile/AGENTS.md ]]
++ generate-husky-nura-remote-changes.sh:140: python3 -c 'import pathlib,sys; sys.exit(0 if b"\0" in pathlib.Path(sys.argv[1]).read_bytes() else 1)' /home/builder/husky-nura-remote-change-set-20261210T114336Z/remote-snapshots/omamobile/AGENTS.md
++ generate-husky-nura-remote-changes.sh:120: IFS=
++ generate-husky-nura-remote-changes.sh:120: read -r rel
++ generate-husky-nura-remote-changes.sh:121: [[ -n CONTRIBUTING.md ]]
++ generate-husky-nura-remote-changes.sh:122: case "$rel" in
++ generate-husky-nura-remote-changes.sh:128: dest=/home/builder/husky-nura-remote-change-set-20261210T114336Z/remote-snapshots/omamobile/CONTRIBUTING.md
+++ generate-husky-nura-remote-changes.sh:129: dirname /home/builder/husky-nura-remote-change-set-20261210T114336Z/remote-snapshots/omamobile/CONTRIBUTING.md
++ generate-husky-nura-remote-changes.sh:129: parent=/home/builder/husky-nura-remote-change-set-20261210T114336Z/remote-snapshots/omamobile
++ generate-husky-nura-remote-changes.sh:130: mkdir -p /home/builder/husky-nura-remote-change-set-20261210T114336Z/remote-snapshots/omamobile
++ generate-husky-nura-remote-changes.sh:132: log 'Reading derekross/omamobile@cbd411b37724dd2cb7f6c12674baa1451c2bb8f4:CONTRIBUTING.md'
+++ generate-husky-nura-remote-changes.sh:19: date -u +%FT%TZ
++ generate-husky-nura-remote-changes.sh:19: printf '[%s] %s\n' 2026-12-10T11:43:40Z 'Reading derekross/omamobile@cbd411b37724dd2cb7f6c12674baa1451c2bb8f4:CONTRIBUTING.md'
+[2026-12-10T11:43:40Z] Reading derekross/omamobile@cbd411b37724dd2cb7f6c12674baa1451c2bb8f4:CONTRIBUTING.md
++ generate-husky-nura-remote-changes.sh:133: gh api -H 'Accept: application/vnd.github.raw' 'repos/derekross/omamobile/contents/CONTRIBUTING.md?ref=cbd411b37724dd2cb7f6c12674baa1451c2bb8f4'
++ generate-husky-nura-remote-changes.sh:137: [[ -s /home/builder/husky-nura-remote-change-set-20261210T114336Z/remote-snapshots/omamobile/CONTRIBUTING.md ]]
++ generate-husky-nura-remote-changes.sh:140: python3 -c 'import pathlib,sys; sys.exit(0 if b"\0" in pathlib.Path(sys.argv[1]).read_bytes() else 1)' /home/builder/husky-nura-remote-change-set-20261210T114336Z/remote-snapshots/omamobile/CONTRIBUTING.md
++ generate-husky-nura-remote-changes.sh:120: IFS=
++ generate-husky-nura-remote-changes.sh:120: read -r rel
++ generate-husky-nura-remote-changes.sh:121: [[ -n device/achilles6/NOTES.md ]]
++ generate-husky-nura-remote-changes.sh:122: case "$rel" in
++ generate-husky-nura-remote-changes.sh:128: dest=/home/builder/husky-nura-remote-change-set-20261210T114336Z/remote-snapshots/omamobile/device/achilles6/NOTES.md
+++ generate-husky-nura-remote-changes.sh:129: dirname /home/builder/husky-nura-remote-change-set-20261210T114336Z/remote-snapshots/omamobile/device/achilles6/NOTES.md
++ generate-husky-nura-remote-changes.sh:129: parent=/home/builder/husky-nura-remote-change-set-20261210T114336Z/remote-snapshots/omamobile/device/achilles6
++ generate-husky-nura-remote-changes.sh:130: mkdir -p /home/builder/husky-nura-remote-change-set-20261210T114336Z/remote-snapshots/omamobile/device/achilles6
++ generate-husky-nura-remote-changes.sh:132: log 'Reading derekross/omamobile@cbd411b37724dd2cb7f6c12674baa1451c2bb8f4:device/achilles6/NOTES.md'
+++ generate-husky-nura-remote-changes.sh:19: date -u +%FT%TZ
++ generate-husky-nura-remote-changes.sh:19: printf '[%s] %s\n' 2026-12-10T11:43:40Z 'Reading derekross/omamobile@cbd411b37724dd2cb7f6c12674baa1451c2bb8f4:device/achilles6/NOTES.md'
+[2026-12-10T11:43:40Z] Reading derekross/omamobile@cbd411b37724dd2cb7f6c12674baa1451c2bb8f4:device/achilles6/NOTES.md
++ generate-husky-nura-remote-changes.sh:133: gh api -H 'Accept: application/vnd.github.raw' 'repos/derekross/omamobile/contents/device/achilles6/NOTES.md?ref=cbd411b37724dd2cb7f6c12674baa1451c2bb8f4'
++ generate-husky-nura-remote-changes.sh:137: [[ -s /home/builder/husky-nura-remote-change-set-20261210T114336Z/remote-snapshots/omamobile/device/achilles6/NOTES.md ]]
++ generate-husky-nura-remote-changes.sh:140: python3 -c 'import pathlib,sys; sys.exit(0 if b"\0" in pathlib.Path(sys.argv[1]).read_bytes() else 1)' /home/builder/husky-nura-remote-change-set-20261210T114336Z/remote-snapshots/omamobile/device/achilles6/NOTES.md
++ generate-husky-nura-remote-changes.sh:120: IFS=
++ generate-husky-nura-remote-changes.sh:120: read -r rel
++ generate-husky-nura-remote-changes.sh:121: [[ -n device/achilles6/device.conf ]]
++ generate-husky-nura-remote-changes.sh:122: case "$rel" in
++ generate-husky-nura-remote-changes.sh:128: dest=/home/builder/husky-nura-remote-change-set-20261210T114336Z/remote-snapshots/omamobile/device/achilles6/device.conf
+++ generate-husky-nura-remote-changes.sh:129: dirname /home/builder/husky-nura-remote-change-set-20261210T114336Z/remote-snapshots/omamobile/device/achilles6/device.conf
++ generate-husky-nura-remote-changes.sh:129: parent=/home/builder/husky-nura-remote-change-set-20261210T114336Z/remote-snapshots/omamobile/device/achilles6
++ generate-husky-nura-remote-changes.sh:130: mkdir -p /home/builder/husky-nura-remote-change-set-20261210T114336Z/remote-snapshots/omamobile/device/achilles6
++ generate-husky-nura-remote-changes.sh:132: log 'Reading derekross/omamobile@cbd411b37724dd2cb7f6c12674baa1451c2bb8f4:device/achilles6/device.conf'
+++ generate-husky-nura-remote-changes.sh:19: date -u +%FT%TZ
++ generate-husky-nura-remote-changes.sh:19: printf '[%s] %s\n' 2026-12-10T11:43:41Z 'Reading derekross/omamobile@cbd411b37724dd2cb7f6c12674baa1451c2bb8f4:device/achilles6/device.conf'
+[2026-12-10T11:43:41Z] Reading derekross/omamobile@cbd411b37724dd2cb7f6c12674baa1451c2bb8f4:device/achilles6/device.conf
++ generate-husky-nura-remote-changes.sh:133: gh api -H 'Accept: application/vnd.github.raw' 'repos/derekross/omamobile/contents/device/achilles6/device.conf?ref=cbd411b37724dd2cb7f6c12674baa1451c2bb8f4'
++ generate-husky-nura-remote-changes.sh:137: [[ -s /home/builder/husky-nura-remote-change-set-20261210T114336Z/remote-snapshots/omamobile/device/achilles6/device.conf ]]
++ generate-husky-nura-remote-changes.sh:140: python3 -c 'import pathlib,sys; sys.exit(0 if b"\0" in pathlib.Path(sys.argv[1]).read_bytes() else 1)' /home/builder/husky-nura-remote-change-set-20261210T114336Z/remote-snapshots/omamobile/device/achilles6/device.conf
++ generate-husky-nura-remote-changes.sh:120: IFS=
++ generate-husky-nura-remote-changes.sh:120: read -r rel
++ generate-husky-nura-remote-changes.sh:121: [[ -n device/akita/NOTES.md ]]
++ generate-husky-nura-remote-changes.sh:122: case "$rel" in
++ generate-husky-nura-remote-changes.sh:128: dest=/home/builder/husky-nura-remote-change-set-20261210T114336Z/remote-snapshots/omamobile/device/akita/NOTES.md
+++ generate-husky-nura-remote-changes.sh:129: dirname /home/builder/husky-nura-remote-change-set-20261210T114336Z/remote-snapshots/omamobile/device/akita/NOTES.md
++ generate-husky-nura-remote-changes.sh:129: parent=/home/builder/husky-nura-remote-change-set-20261210T114336Z/remote-snapshots/omamobile/device/akita
++ generate-husky-nura-remote-changes.sh:130: mkdir -p /home/builder/husky-nura-remote-change-set-20261210T114336Z/remote-snapshots/omamobile/device/akita
++ generate-husky-nura-remote-changes.sh:132: log 'Reading derekross/omamobile@cbd411b37724dd2cb7f6c12674baa1451c2bb8f4:device/akita/NOTES.md'
+++ generate-husky-nura-remote-changes.sh:19: date -u +%FT%TZ
++ generate-husky-nura-remote-changes.sh:19: printf '[%s] %s\n' 2026-12-10T11:43:41Z 'Reading derekross/omamobile@cbd411b37724dd2cb7f6c12674baa1451c2bb8f4:device/akita/NOTES.md'
+[2026-12-10T11:43:41Z] Reading derekross/omamobile@cbd411b37724dd2cb7f6c12674baa1451c2bb8f4:device/akita/NOTES.md
++ generate-husky-nura-remote-changes.sh:133: gh api -H 'Accept: application/vnd.github.raw' 'repos/derekross/omamobile/contents/device/akita/NOTES.md?ref=cbd411b37724dd2cb7f6c12674baa1451c2bb8f4'
++ generate-husky-nura-remote-changes.sh:137: [[ -s /home/builder/husky-nura-remote-change-set-20261210T114336Z/remote-snapshots/omamobile/device/akita/NOTES.md ]]
++ generate-husky-nura-remote-changes.sh:140: python3 -c 'import pathlib,sys; sys.exit(0 if b"\0" in pathlib.Path(sys.argv[1]).read_bytes() else 1)' /home/builder/husky-nura-remote-change-set-20261210T114336Z/remote-snapshots/omamobile/device/akita/NOTES.md
++ generate-husky-nura-remote-changes.sh:120: IFS=
++ generate-husky-nura-remote-changes.sh:120: read -r rel
++ generate-husky-nura-remote-changes.sh:121: [[ -n device/akita/device.conf ]]
++ generate-husky-nura-remote-changes.sh:122: case "$rel" in
++ generate-husky-nura-remote-changes.sh:128: dest=/home/builder/husky-nura-remote-change-set-20261210T114336Z/remote-snapshots/omamobile/device/akita/device.conf
+++ generate-husky-nura-remote-changes.sh:129: dirname /home/builder/husky-nura-remote-change-set-20261210T114336Z/remote-snapshots/omamobile/device/akita/device.conf
++ generate-husky-nura-remote-changes.sh:129: parent=/home/builder/husky-nura-remote-change-set-20261210T114336Z/remote-snapshots/omamobile/device/akita
++ generate-husky-nura-remote-changes.sh:130: mkdir -p /home/builder/husky-nura-remote-change-set-20261210T114336Z/remote-snapshots/omamobile/device/akita
++ generate-husky-nura-remote-changes.sh:132: log 'Reading derekross/omamobile@cbd411b37724dd2cb7f6c12674baa1451c2bb8f4:device/akita/device.conf'
+++ generate-husky-nura-remote-changes.sh:19: date -u +%FT%TZ
++ generate-husky-nura-remote-changes.sh:19: printf '[%s] %s\n' 2026-12-10T11:43:42Z 'Reading derekross/omamobile@cbd411b37724dd2cb7f6c12674baa1451c2bb8f4:device/akita/device.conf'
+[2026-12-10T11:43:42Z] Reading derekross/omamobile@cbd411b37724dd2cb7f6c12674baa1451c2bb8f4:device/akita/device.conf
++ generate-husky-nura-remote-changes.sh:133: gh api -H 'Accept: application/vnd.github.raw' 'repos/derekross/omamobile/contents/device/akita/device.conf?ref=cbd411b37724dd2cb7f6c12674baa1451c2bb8f4'
++ generate-husky-nura-remote-changes.sh:137: [[ -s /home/builder/husky-nura-remote-change-set-20261210T114336Z/remote-snapshots/omamobile/device/akita/device.conf ]]
++ generate-husky-nura-remote-changes.sh:140: python3 -c 'import pathlib,sys; sys.exit(0 if b"\0" in pathlib.Path(sys.argv[1]).read_bytes() else 1)' /home/builder/husky-nura-remote-change-set-20261210T114336Z/remote-snapshots/omamobile/device/akita/device.conf
++ generate-husky-nura-remote-changes.sh:120: IFS=
++ generate-husky-nura-remote-changes.sh:120: read -r rel
++ generate-husky-nura-remote-changes.sh:121: [[ -n device/bluejay/NOTES.md ]]
++ generate-husky-nura-remote-changes.sh:122: case "$rel" in
++ generate-husky-nura-remote-changes.sh:128: dest=/home/builder/husky-nura-remote-change-set-20261210T114336Z/remote-snapshots/omamobile/device/bluejay/NOTES.md
+++ generate-husky-nura-remote-changes.sh:129: dirname /home/builder/husky-nura-remote-change-set-20261210T114336Z/remote-snapshots/omamobile/device/bluejay/NOTES.md
++ generate-husky-nura-remote-changes.sh:129: parent=/home/builder/husky-nura-remote-change-set-20261210T114336Z/remote-snapshots/omamobile/device/bluejay
++ generate-husky-nura-remote-changes.sh:130: mkdir -p /home/builder/husky-nura-remote-change-set-20261210T114336Z/remote-snapshots/omamobile/device/bluejay
++ generate-husky-nura-remote-changes.sh:132: log 'Reading derekross/omamobile@cbd411b37724dd2cb7f6c12674baa1451c2bb8f4:device/bluejay/NOTES.md'
+++ generate-husky-nura-remote-changes.sh:19: date -u +%FT%TZ
++ generate-husky-nura-remote-changes.sh:19: printf '[%s] %s\n' 2026-12-10T11:43:42Z 'Reading derekross/omamobile@cbd411b37724dd2cb7f6c12674baa1451c2bb8f4:device/bluejay/NOTES.md'
+[2026-12-10T11:43:42Z] Reading derekross/omamobile@cbd411b37724dd2cb7f6c12674baa1451c2bb8f4:device/bluejay/NOTES.md
++ generate-husky-nura-remote-changes.sh:133: gh api -H 'Accept: application/vnd.github.raw' 'repos/derekross/omamobile/contents/device/bluejay/NOTES.md?ref=cbd411b37724dd2cb7f6c12674baa1451c2bb8f4'
++ generate-husky-nura-remote-changes.sh:137: [[ -s /home/builder/husky-nura-remote-change-set-20261210T114336Z/remote-snapshots/omamobile/device/bluejay/NOTES.md ]]
++ generate-husky-nura-remote-changes.sh:140: python3 -c 'import pathlib,sys; sys.exit(0 if b"\0" in pathlib.Path(sys.argv[1]).read_bytes() else 1)' /home/builder/husky-nura-remote-change-set-20261210T114336Z/remote-snapshots/omamobile/device/bluejay/NOTES.md
++ generate-husky-nura-remote-changes.sh:120: IFS=
++ generate-husky-nura-remote-changes.sh:120: read -r rel
++ generate-husky-nura-remote-changes.sh:121: [[ -n device/bluejay/device.conf ]]
++ generate-husky-nura-remote-changes.sh:122: case "$rel" in
++ generate-husky-nura-remote-changes.sh:128: dest=/home/builder/husky-nura-remote-change-set-20261210T114336Z/remote-snapshots/omamobile/device/bluejay/device.conf
+++ generate-husky-nura-remote-changes.sh:129: dirname /home/builder/husky-nura-remote-change-set-20261210T114336Z/remote-snapshots/omamobile/device/bluejay/device.conf
++ generate-husky-nura-remote-changes.sh:129: parent=/home/builder/husky-nura-remote-change-set-20261210T114336Z/remote-snapshots/omamobile/device/bluejay
++ generate-husky-nura-remote-changes.sh:130: mkdir -p /home/builder/husky-nura-remote-change-set-20261210T114336Z/remote-snapshots/omamobile/device/bluejay
++ generate-husky-nura-remote-changes.sh:132: log 'Reading derekross/omamobile@cbd411b37724dd2cb7f6c12674baa1451c2bb8f4:device/bluejay/device.conf'
+++ generate-husky-nura-remote-changes.sh:19: date -u +%FT%TZ
++ generate-husky-nura-remote-changes.sh:19: printf '[%s] %s\n' 2026-12-10T11:43:43Z 'Reading derekross/omamobile@cbd411b37724dd2cb7f6c12674baa1451c2bb8f4:device/bluejay/device.conf'
+[2026-12-10T11:43:43Z] Reading derekross/omamobile@cbd411b37724dd2cb7f6c12674baa1451c2bb8f4:device/bluejay/device.conf
++ generate-husky-nura-remote-changes.sh:133: gh api -H 'Accept: application/vnd.github.raw' 'repos/derekross/omamobile/contents/device/bluejay/device.conf?ref=cbd411b37724dd2cb7f6c12674baa1451c2bb8f4'
++ generate-husky-nura-remote-changes.sh:137: [[ -s /home/builder/husky-nura-remote-change-set-20261210T114336Z/remote-snapshots/omamobile/device/bluejay/device.conf ]]
++ generate-husky-nura-remote-changes.sh:140: python3 -c 'import pathlib,sys; sys.exit(0 if b"\0" in pathlib.Path(sys.argv[1]).read_bytes() else 1)' /home/builder/husky-nura-remote-change-set-20261210T114336Z/remote-snapshots/omamobile/device/bluejay/device.conf
++ generate-husky-nura-remote-changes.sh:120: IFS=
++ generate-husky-nura-remote-changes.sh:120: read -r rel
++ generate-husky-nura-remote-changes.sh:121: [[ -n device/cheetah/NOTES.md ]]
++ generate-husky-nura-remote-changes.sh:122: case "$rel" in
++ generate-husky-nura-remote-changes.sh:128: dest=/home/builder/husky-nura-remote-change-set-20261210T114336Z/remote-snapshots/omamobile/device/cheetah/NOTES.md
+++ generate-husky-nura-remote-changes.sh:129: dirname /home/builder/husky-nura-remote-change-set-20261210T114336Z/remote-snapshots/omamobile/device/cheetah/NOTES.md
++ generate-husky-nura-remote-changes.sh:129: parent=/home/builder/husky-nura-remote-change-set-20261210T114336Z/remote-snapshots/omamobile/device/cheetah
++ generate-husky-nura-remote-changes.sh:130: mkdir -p /home/builder/husky-nura-remote-change-set-20261210T114336Z/remote-snapshots/omamobile/device/cheetah
++ generate-husky-nura-remote-changes.sh:132: log 'Reading derekross/omamobile@cbd411b37724dd2cb7f6c12674baa1451c2bb8f4:device/cheetah/NOTES.md'
+++ generate-husky-nura-remote-changes.sh:19: date -u +%FT%TZ
++ generate-husky-nura-remote-changes.sh:19: printf '[%s] %s\n' 2026-12-10T11:43:43Z 'Reading derekross/omamobile@cbd411b37724dd2cb7f6c12674baa1451c2bb8f4:device/cheetah/NOTES.md'
+[2026-12-10T11:43:43Z] Reading derekross/omamobile@cbd411b37724dd2cb7f6c12674baa1451c2bb8f4:device/cheetah/NOTES.md
++ generate-husky-nura-remote-changes.sh:133: gh api -H 'Accept: application/vnd.github.raw' 'repos/derekross/omamobile/contents/device/cheetah/NOTES.md?ref=cbd411b37724dd2cb7f6c12674baa1451c2bb8f4'
++ generate-husky-nura-remote-changes.sh:137: [[ -s /home/builder/husky-nura-remote-change-set-20261210T114336Z/remote-snapshots/omamobile/device/cheetah/NOTES.md ]]
++ generate-husky-nura-remote-changes.sh:140: python3 -c 'import pathlib,sys; sys.exit(0 if b"\0" in pathlib.Path(sys.argv[1]).read_bytes() else 1)' /home/builder/husky-nura-remote-change-set-20261210T114336Z/remote-snapshots/omamobile/device/cheetah/NOTES.md
++ generate-husky-nura-remote-changes.sh:120: IFS=
++ generate-husky-nura-remote-changes.sh:120: read -r rel
++ generate-husky-nura-remote-changes.sh:121: [[ -n device/cheetah/device.conf ]]
++ generate-husky-nura-remote-changes.sh:122: case "$rel" in
++ generate-husky-nura-remote-changes.sh:128: dest=/home/builder/husky-nura-remote-change-set-20261210T114336Z/remote-snapshots/omamobile/device/cheetah/device.conf
+++ generate-husky-nura-remote-changes.sh:129: dirname /home/builder/husky-nura-remote-change-set-20261210T114336Z/remote-snapshots/omamobile/device/cheetah/device.conf
++ generate-husky-nura-remote-changes.sh:129: parent=/home/builder/husky-nura-remote-change-set-20261210T114336Z/remote-snapshots/omamobile/device/cheetah
++ generate-husky-nura-remote-changes.sh:130: mkdir -p /home/builder/husky-nura-remote-change-set-20261210T114336Z/remote-snapshots/omamobile/device/cheetah
++ generate-husky-nura-remote-changes.sh:132: log 'Reading derekross/omamobile@cbd411b37724dd2cb7f6c12674baa1451c2bb8f4:device/cheetah/device.conf'
+++ generate-husky-nura-remote-changes.sh:19: date -u +%FT%TZ
++ generate-husky-nura-remote-changes.sh:19: printf '[%s] %s\n' 2026-12-10T11:43:44Z 'Reading derekross/omamobile@cbd411b37724dd2cb7f6c12674baa1451c2bb8f4:device/cheetah/device.conf'
+[2026-12-10T11:43:44Z] Reading derekross/omamobile@cbd411b37724dd2cb7f6c12674baa1451c2bb8f4:device/cheetah/device.conf
++ generate-husky-nura-remote-changes.sh:133: gh api -H 'Accept: application/vnd.github.raw' 'repos/derekross/omamobile/contents/device/cheetah/device.conf?ref=cbd411b37724dd2cb7f6c12674baa1451c2bb8f4'
++ generate-husky-nura-remote-changes.sh:137: [[ -s /home/builder/husky-nura-remote-change-set-20261210T114336Z/remote-snapshots/omamobile/device/cheetah/device.conf ]]
++ generate-husky-nura-remote-changes.sh:140: python3 -c 'import pathlib,sys; sys.exit(0 if b"\0" in pathlib.Path(sys.argv[1]).read_bytes() else 1)' /home/builder/husky-nura-remote-change-set-20261210T114336Z/remote-snapshots/omamobile/device/cheetah/device.conf
++ generate-husky-nura-remote-changes.sh:120: IFS=
++ generate-husky-nura-remote-changes.sh:120: read -r rel
++ generate-husky-nura-remote-changes.sh:121: [[ -n device/coral/NOTES.md ]]
++ generate-husky-nura-remote-changes.sh:122: case "$rel" in
++ generate-husky-nura-remote-changes.sh:128: dest=/home/builder/husky-nura-remote-change-set-20261210T114336Z/remote-snapshots/omamobile/device/coral/NOTES.md
+++ generate-husky-nura-remote-changes.sh:129: dirname /home/builder/husky-nura-remote-change-set-20261210T114336Z/remote-snapshots/omamobile/device/coral/NOTES.md
++ generate-husky-nura-remote-changes.sh:129: parent=/home/builder/husky-nura-remote-change-set-20261210T114336Z/remote-snapshots/omamobile/device/coral
++ generate-husky-nura-remote-changes.sh:130: mkdir -p /home/builder/husky-nura-remote-change-set-20261210T114336Z/remote-snapshots/omamobile/device/coral
++ generate-husky-nura-remote-changes.sh:132: log 'Reading derekross/omamobile@cbd411b37724dd2cb7f6c12674baa1451c2bb8f4:device/coral/NOTES.md'
+++ generate-husky-nura-remote-changes.sh:19: date -u +%FT%TZ
++ generate-husky-nura-remote-changes.sh:19: printf '[%s] %s\n' 2026-12-10T11:43:45Z 'Reading derekross/omamobile@cbd411b37724dd2cb7f6c12674baa1451c2bb8f4:device/coral/NOTES.md'
+[2026-12-10T11:43:45Z] Reading derekross/omamobile@cbd411b37724dd2cb7f6c12674baa1451c2bb8f4:device/coral/NOTES.md
++ generate-husky-nura-remote-changes.sh:133: gh api -H 'Accept: application/vnd.github.raw' 'repos/derekross/omamobile/contents/device/coral/NOTES.md?ref=cbd411b37724dd2cb7f6c12674baa1451c2bb8f4'
++ generate-husky-nura-remote-changes.sh:137: [[ -s /home/builder/husky-nura-remote-change-set-20261210T114336Z/remote-snapshots/omamobile/device/coral/NOTES.md ]]
++ generate-husky-nura-remote-changes.sh:140: python3 -c 'import pathlib,sys; sys.exit(0 if b"\0" in pathlib.Path(sys.argv[1]).read_bytes() else 1)' /home/builder/husky-nura-remote-change-set-20261210T114336Z/remote-snapshots/omamobile/device/coral/NOTES.md
++ generate-husky-nura-remote-changes.sh:120: IFS=
++ generate-husky-nura-remote-changes.sh:120: read -r rel
++ generate-husky-nura-remote-changes.sh:121: [[ -n device/coral/device.conf ]]
++ generate-husky-nura-remote-changes.sh:122: case "$rel" in
++ generate-husky-nura-remote-changes.sh:128: dest=/home/builder/husky-nura-remote-change-set-20261210T114336Z/remote-snapshots/omamobile/device/coral/device.conf
+++ generate-husky-nura-remote-changes.sh:129: dirname /home/builder/husky-nura-remote-change-set-20261210T114336Z/remote-snapshots/omamobile/device/coral/device.conf
++ generate-husky-nura-remote-changes.sh:129: parent=/home/builder/husky-nura-remote-change-set-20261210T114336Z/remote-snapshots/omamobile/device/coral
++ generate-husky-nura-remote-changes.sh:130: mkdir -p /home/builder/husky-nura-remote-change-set-20261210T114336Z/remote-snapshots/omamobile/device/coral
++ generate-husky-nura-remote-changes.sh:132: log 'Reading derekross/omamobile@cbd411b37724dd2cb7f6c12674baa1451c2bb8f4:device/coral/device.conf'
+++ generate-husky-nura-remote-changes.sh:19: date -u +%FT%TZ
++ generate-husky-nura-remote-changes.sh:19: printf '[%s] %s\n' 2026-12-10T11:43:45Z 'Reading derekross/omamobile@cbd411b37724dd2cb7f6c12674baa1451c2bb8f4:device/coral/device.conf'
+[2026-12-10T11:43:45Z] Reading derekross/omamobile@cbd411b37724dd2cb7f6c12674baa1451c2bb8f4:device/coral/device.conf
++ generate-husky-nura-remote-changes.sh:133: gh api -H 'Accept: application/vnd.github.raw' 'repos/derekross/omamobile/contents/device/coral/device.conf?ref=cbd411b37724dd2cb7f6c12674baa1451c2bb8f4'
++ generate-husky-nura-remote-changes.sh:137: [[ -s /home/builder/husky-nura-remote-change-set-20261210T114336Z/remote-snapshots/omamobile/device/coral/device.conf ]]
++ generate-husky-nura-remote-changes.sh:140: python3 -c 'import pathlib,sys; sys.exit(0 if b"\0" in pathlib.Path(sys.argv[1]).read_bytes() else 1)' /home/builder/husky-nura-remote-change-set-20261210T114336Z/remote-snapshots/omamobile/device/coral/device.conf
++ generate-husky-nura-remote-changes.sh:120: IFS=
++ generate-husky-nura-remote-changes.sh:120: read -r rel
++ generate-husky-nura-remote-changes.sh:121: [[ -n device/dipper/NOTES.md ]]
++ generate-husky-nura-remote-changes.sh:122: case "$rel" in
++ generate-husky-nura-remote-changes.sh:128: dest=/home/builder/husky-nura-remote-change-set-20261210T114336Z/remote-snapshots/omamobile/device/dipper/NOTES.md
+++ generate-husky-nura-remote-changes.sh:129: dirname /home/builder/husky-nura-remote-change-set-20261210T114336Z/remote-snapshots/omamobile/device/dipper/NOTES.md
++ generate-husky-nura-remote-changes.sh:129: parent=/home/builder/husky-nura-remote-change-set-20261210T114336Z/remote-snapshots/omamobile/device/dipper
++ generate-husky-nura-remote-changes.sh:130: mkdir -p /home/builder/husky-nura-remote-change-set-20261210T114336Z/remote-snapshots/omamobile/device/dipper
++ generate-husky-nura-remote-changes.sh:132: log 'Reading derekross/omamobile@cbd411b37724dd2cb7f6c12674baa1451c2bb8f4:device/dipper/NOTES.md'
+++ generate-husky-nura-remote-changes.sh:19: date -u +%FT%TZ
++ generate-husky-nura-remote-changes.sh:19: printf '[%s] %s\n' 2026-12-10T11:43:46Z 'Reading derekross/omamobile@cbd411b37724dd2cb7f6c12674baa1451c2bb8f4:device/dipper/NOTES.md'
+[2026-12-10T11:43:46Z] Reading derekross/omamobile@cbd411b37724dd2cb7f6c12674baa1451c2bb8f4:device/dipper/NOTES.md
++ generate-husky-nura-remote-changes.sh:133: gh api -H 'Accept: application/vnd.github.raw' 'repos/derekross/omamobile/contents/device/dipper/NOTES.md?ref=cbd411b37724dd2cb7f6c12674baa1451c2bb8f4'
++ generate-husky-nura-remote-changes.sh:137: [[ -s /home/builder/husky-nura-remote-change-set-20261210T114336Z/remote-snapshots/omamobile/device/dipper/NOTES.md ]]
++ generate-husky-nura-remote-changes.sh:140: python3 -c 'import pathlib,sys; sys.exit(0 if b"\0" in pathlib.Path(sys.argv[1]).read_bytes() else 1)' /home/builder/husky-nura-remote-change-set-20261210T114336Z/remote-snapshots/omamobile/device/dipper/NOTES.md
++ generate-husky-nura-remote-changes.sh:120: IFS=
++ generate-husky-nura-remote-changes.sh:120: read -r rel
++ generate-husky-nura-remote-changes.sh:121: [[ -n device/dipper/device.conf ]]
++ generate-husky-nura-remote-changes.sh:122: case "$rel" in
++ generate-husky-nura-remote-changes.sh:128: dest=/home/builder/husky-nura-remote-change-set-20261210T114336Z/remote-snapshots/omamobile/device/dipper/device.conf
+++ generate-husky-nura-remote-changes.sh:129: dirname /home/builder/husky-nura-remote-change-set-20261210T114336Z/remote-snapshots/omamobile/device/dipper/device.conf
++ generate-husky-nura-remote-changes.sh:129: parent=/home/builder/husky-nura-remote-change-set-20261210T114336Z/remote-snapshots/omamobile/device/dipper
++ generate-husky-nura-remote-changes.sh:130: mkdir -p /home/builder/husky-nura-remote-change-set-20261210T114336Z/remote-snapshots/omamobile/device/dipper
++ generate-husky-nura-remote-changes.sh:132: log 'Reading derekross/omamobile@cbd411b37724dd2cb7f6c12674baa1451c2bb8f4:device/dipper/device.conf'
+++ generate-husky-nura-remote-changes.sh:19: date -u +%FT%TZ
++ generate-husky-nura-remote-changes.sh:19: printf '[%s] %s\n' 2026-12-10T11:43:46Z 'Reading derekross/omamobile@cbd411b37724dd2cb7f6c12674baa1451c2bb8f4:device/dipper/device.conf'
+[2026-12-10T11:43:46Z] Reading derekross/omamobile@cbd411b37724dd2cb7f6c12674baa1451c2bb8f4:device/dipper/device.conf
++ generate-husky-nura-remote-changes.sh:133: gh api -H 'Accept: application/vnd.github.raw' 'repos/derekross/omamobile/contents/device/dipper/device.conf?ref=cbd411b37724dd2cb7f6c12674baa1451c2bb8f4'
++ generate-husky-nura-remote-changes.sh:137: [[ -s /home/builder/husky-nura-remote-change-set-20261210T114336Z/remote-snapshots/omamobile/device/dipper/device.conf ]]
++ generate-husky-nura-remote-changes.sh:140: python3 -c 'import pathlib,sys; sys.exit(0 if b"\0" in pathlib.Path(sys.argv[1]).read_bytes() else 1)' /home/builder/husky-nura-remote-change-set-20261210T114336Z/remote-snapshots/omamobile/device/dipper/device.conf
++ generate-husky-nura-remote-changes.sh:120: IFS=
++ generate-husky-nura-remote-changes.sh:120: read -r rel
++ generate-husky-nura-remote-changes.sh:121: [[ -n device/dodge/NOTES.md ]]
++ generate-husky-nura-remote-changes.sh:122: case "$rel" in
++ generate-husky-nura-remote-changes.sh:128: dest=/home/builder/husky-nura-remote-change-set-20261210T114336Z/remote-snapshots/omamobile/device/dodge/NOTES.md
+++ generate-husky-nura-remote-changes.sh:129: dirname /home/builder/husky-nura-remote-change-set-20261210T114336Z/remote-snapshots/omamobile/device/dodge/NOTES.md
++ generate-husky-nura-remote-changes.sh:129: parent=/home/builder/husky-nura-remote-change-set-20261210T114336Z/remote-snapshots/omamobile/device/dodge
++ generate-husky-nura-remote-changes.sh:130: mkdir -p /home/builder/husky-nura-remote-change-set-20261210T114336Z/remote-snapshots/omamobile/device/dodge
++ generate-husky-nura-remote-changes.sh:132: log 'Reading derekross/omamobile@cbd411b37724dd2cb7f6c12674baa1451c2bb8f4:device/dodge/NOTES.md'
+++ generate-husky-nura-remote-changes.sh:19: date -u +%FT%TZ
++ generate-husky-nura-remote-changes.sh:19: printf '[%s] %s\n' 2026-12-10T11:43:47Z 'Reading derekross/omamobile@cbd411b37724dd2cb7f6c12674baa1451c2bb8f4:device/dodge/NOTES.md'
+[2026-12-10T11:43:47Z] Reading derekross/omamobile@cbd411b37724dd2cb7f6c12674baa1451c2bb8f4:device/dodge/NOTES.md
++ generate-husky-nura-remote-changes.sh:133: gh api -H 'Accept: application/vnd.github.raw' 'repos/derekross/omamobile/contents/device/dodge/NOTES.md?ref=cbd411b37724dd2cb7f6c12674baa1451c2bb8f4'
++ generate-husky-nura-remote-changes.sh:137: [[ -s /home/builder/husky-nura-remote-change-set-20261210T114336Z/remote-snapshots/omamobile/device/dodge/NOTES.md ]]
++ generate-husky-nura-remote-changes.sh:140: python3 -c 'import pathlib,sys; sys.exit(0 if b"\0" in pathlib.Path(sys.argv[1]).read_bytes() else 1)' /home/builder/husky-nura-remote-change-set-20261210T114336Z/remote-snapshots/omamobile/device/dodge/NOTES.md
++ generate-husky-nura-remote-changes.sh:120: IFS=
++ generate-husky-nura-remote-changes.sh:120: read -r rel
++ generate-husky-nura-remote-changes.sh:121: [[ -n device/dodge/device.conf ]]
++ generate-husky-nura-remote-changes.sh:122: case "$rel" in
++ generate-husky-nura-remote-changes.sh:128: dest=/home/builder/husky-nura-remote-change-set-20261210T114336Z/remote-snapshots/omamobile/device/dodge/device.conf
+++ generate-husky-nura-remote-changes.sh:129: dirname /home/builder/husky-nura-remote-change-set-20261210T114336Z/remote-snapshots/omamobile/device/dodge/device.conf
++ generate-husky-nura-remote-changes.sh:129: parent=/home/builder/husky-nura-remote-change-set-20261210T114336Z/remote-snapshots/omamobile/device/dodge
++ generate-husky-nura-remote-changes.sh:130: mkdir -p /home/builder/husky-nura-remote-change-set-20261210T114336Z/remote-snapshots/omamobile/device/dodge
++ generate-husky-nura-remote-changes.sh:132: log 'Reading derekross/omamobile@cbd411b37724dd2cb7f6c12674baa1451c2bb8f4:device/dodge/device.conf'
+++ generate-husky-nura-remote-changes.sh:19: date -u +%FT%TZ
++ generate-husky-nura-remote-changes.sh:19: printf '[%s] %s\n' 2026-12-10T11:43:47Z 'Reading derekross/omamobile@cbd411b37724dd2cb7f6c12674baa1451c2bb8f4:device/dodge/device.conf'
+[2026-12-10T11:43:47Z] Reading derekross/omamobile@cbd411b37724dd2cb7f6c12674baa1451c2bb8f4:device/dodge/device.conf
++ generate-husky-nura-remote-changes.sh:133: gh api -H 'Accept: application/vnd.github.raw' 'repos/derekross/omamobile/contents/device/dodge/device.conf?ref=cbd411b37724dd2cb7f6c12674baa1451c2bb8f4'
++ generate-husky-nura-remote-changes.sh:137: [[ -s /home/builder/husky-nura-remote-change-set-20261210T114336Z/remote-snapshots/omamobile/device/dodge/device.conf ]]
++ generate-husky-nura-remote-changes.sh:140: python3 -c 'import pathlib,sys; sys.exit(0 if b"\0" in pathlib.Path(sys.argv[1]).read_bytes() else 1)' /home/builder/husky-nura-remote-change-set-20261210T114336Z/remote-snapshots/omamobile/device/dodge/device.conf
++ generate-husky-nura-remote-changes.sh:120: IFS=
++ generate-husky-nura-remote-changes.sh:120: read -r rel
++ generate-husky-nura-remote-changes.sh:121: [[ -n device/enchilada/NOTES.md ]]
++ generate-husky-nura-remote-changes.sh:122: case "$rel" in
++ generate-husky-nura-remote-changes.sh:128: dest=/home/builder/husky-nura-remote-change-set-20261210T114336Z/remote-snapshots/omamobile/device/enchilada/NOTES.md
+++ generate-husky-nura-remote-changes.sh:129: dirname /home/builder/husky-nura-remote-change-set-20261210T114336Z/remote-snapshots/omamobile/device/enchilada/NOTES.md
++ generate-husky-nura-remote-changes.sh:129: parent=/home/builder/husky-nura-remote-change-set-20261210T114336Z/remote-snapshots/omamobile/device/enchilada
++ generate-husky-nura-remote-changes.sh:130: mkdir -p /home/builder/husky-nura-remote-change-set-20261210T114336Z/remote-snapshots/omamobile/device/enchilada
++ generate-husky-nura-remote-changes.sh:132: log 'Reading derekross/omamobile@cbd411b37724dd2cb7f6c12674baa1451c2bb8f4:device/enchilada/NOTES.md'
+++ generate-husky-nura-remote-changes.sh:19: date -u +%FT%TZ
++ generate-husky-nura-remote-changes.sh:19: printf '[%s] %s\n' 2026-12-10T11:43:48Z 'Reading derekross/omamobile@cbd411b37724dd2cb7f6c12674baa1451c2bb8f4:device/enchilada/NOTES.md'
+[2026-12-10T11:43:48Z] Reading derekross/omamobile@cbd411b37724dd2cb7f6c12674baa1451c2bb8f4:device/enchilada/NOTES.md
++ generate-husky-nura-remote-changes.sh:133: gh api -H 'Accept: application/vnd.github.raw' 'repos/derekross/omamobile/contents/device/enchilada/NOTES.md?ref=cbd411b37724dd2cb7f6c12674baa1451c2bb8f4'
++ generate-husky-nura-remote-changes.sh:137: [[ -s /home/builder/husky-nura-remote-change-set-20261210T114336Z/remote-snapshots/omamobile/device/enchilada/NOTES.md ]]
++ generate-husky-nura-remote-changes.sh:140: python3 -c 'import pathlib,sys; sys.exit(0 if b"\0" in pathlib.Path(sys.argv[1]).read_bytes() else 1)' /home/builder/husky-nura-remote-change-set-20261210T114336Z/remote-snapshots/omamobile/device/enchilada/NOTES.md
++ generate-husky-nura-remote-changes.sh:120: IFS=
++ generate-husky-nura-remote-changes.sh:120: read -r rel
++ generate-husky-nura-remote-changes.sh:121: [[ -n device/enchilada/device.conf ]]
++ generate-husky-nura-remote-changes.sh:122: case "$rel" in
++ generate-husky-nura-remote-changes.sh:128: dest=/home/builder/husky-nura-remote-change-set-20261210T114336Z/remote-snapshots/omamobile/device/enchilada/device.conf
+++ generate-husky-nura-remote-changes.sh:129: dirname /home/builder/husky-nura-remote-change-set-20261210T114336Z/remote-snapshots/omamobile/device/enchilada/device.conf
++ generate-husky-nura-remote-changes.sh:129: parent=/home/builder/husky-nura-remote-change-set-20261210T114336Z/remote-snapshots/omamobile/device/enchilada
++ generate-husky-nura-remote-changes.sh:130: mkdir -p /home/builder/husky-nura-remote-change-set-20261210T114336Z/remote-snapshots/omamobile/device/enchilada
++ generate-husky-nura-remote-changes.sh:132: log 'Reading derekross/omamobile@cbd411b37724dd2cb7f6c12674baa1451c2bb8f4:device/enchilada/device.conf'
+++ generate-husky-nura-remote-changes.sh:19: date -u +%FT%TZ
++ generate-husky-nura-remote-changes.sh:19: printf '[%s] %s\n' 2026-12-10T11:43:48Z 'Reading derekross/omamobile@cbd411b37724dd2cb7f6c12674baa1451c2bb8f4:device/enchilada/device.conf'
+[2026-12-10T11:43:48Z] Reading derekross/omamobile@cbd411b37724dd2cb7f6c12674baa1451c2bb8f4:device/enchilada/device.conf
++ generate-husky-nura-remote-changes.sh:133: gh api -H 'Accept: application/vnd.github.raw' 'repos/derekross/omamobile/contents/device/enchilada/device.conf?ref=cbd411b37724dd2cb7f6c12674baa1451c2bb8f4'
++ generate-husky-nura-remote-changes.sh:137: [[ -s /home/builder/husky-nura-remote-change-set-20261210T114336Z/remote-snapshots/omamobile/device/enchilada/device.conf ]]
++ generate-husky-nura-remote-changes.sh:140: python3 -c 'import pathlib,sys; sys.exit(0 if b"\0" in pathlib.Path(sys.argv[1]).read_bytes() else 1)' /home/builder/husky-nura-remote-change-set-20261210T114336Z/remote-snapshots/omamobile/device/enchilada/device.conf
++ generate-husky-nura-remote-changes.sh:120: IFS=
++ generate-husky-nura-remote-changes.sh:120: read -r rel
++ generate-husky-nura-remote-changes.sh:121: [[ -n device/felix/NOTES.md ]]
++ generate-husky-nura-remote-changes.sh:122: case "$rel" in
++ generate-husky-nura-remote-changes.sh:128: dest=/home/builder/husky-nura-remote-change-set-20261210T114336Z/remote-snapshots/omamobile/device/felix/NOTES.md
+++ generate-husky-nura-remote-changes.sh:129: dirname /home/builder/husky-nura-remote-change-set-20261210T114336Z/remote-snapshots/omamobile/device/felix/NOTES.md
++ generate-husky-nura-remote-changes.sh:129: parent=/home/builder/husky-nura-remote-change-set-20261210T114336Z/remote-snapshots/omamobile/device/felix
++ generate-husky-nura-remote-changes.sh:130: mkdir -p /home/builder/husky-nura-remote-change-set-20261210T114336Z/remote-snapshots/omamobile/device/felix
++ generate-husky-nura-remote-changes.sh:132: log 'Reading derekross/omamobile@cbd411b37724dd2cb7f6c12674baa1451c2bb8f4:device/felix/NOTES.md'
+++ generate-husky-nura-remote-changes.sh:19: date -u +%FT%TZ
++ generate-husky-nura-remote-changes.sh:19: printf '[%s] %s\n' 2026-12-10T11:43:49Z 'Reading derekross/omamobile@cbd411b37724dd2cb7f6c12674baa1451c2bb8f4:device/felix/NOTES.md'
+[2026-12-10T11:43:49Z] Reading derekross/omamobile@cbd411b37724dd2cb7f6c12674baa1451c2bb8f4:device/felix/NOTES.md
++ generate-husky-nura-remote-changes.sh:133: gh api -H 'Accept: application/vnd.github.raw' 'repos/derekross/omamobile/contents/device/felix/NOTES.md?ref=cbd411b37724dd2cb7f6c12674baa1451c2bb8f4'
++ generate-husky-nura-remote-changes.sh:137: [[ -s /home/builder/husky-nura-remote-change-set-20261210T114336Z/remote-snapshots/omamobile/device/felix/NOTES.md ]]
++ generate-husky-nura-remote-changes.sh:140: python3 -c 'import pathlib,sys; sys.exit(0 if b"\0" in pathlib.Path(sys.argv[1]).read_bytes() else 1)' /home/builder/husky-nura-remote-change-set-20261210T114336Z/remote-snapshots/omamobile/device/felix/NOTES.md
++ generate-husky-nura-remote-changes.sh:120: IFS=
++ generate-husky-nura-remote-changes.sh:120: read -r rel
++ generate-husky-nura-remote-changes.sh:121: [[ -n device/felix/device.conf ]]
++ generate-husky-nura-remote-changes.sh:122: case "$rel" in
++ generate-husky-nura-remote-changes.sh:128: dest=/home/builder/husky-nura-remote-change-set-20261210T114336Z/remote-snapshots/omamobile/device/felix/device.conf
+++ generate-husky-nura-remote-changes.sh:129: dirname /home/builder/husky-nura-remote-change-set-20261210T114336Z/remote-snapshots/omamobile/device/felix/device.conf
++ generate-husky-nura-remote-changes.sh:129: parent=/home/builder/husky-nura-remote-change-set-20261210T114336Z/remote-snapshots/omamobile/device/felix
++ generate-husky-nura-remote-changes.sh:130: mkdir -p /home/builder/husky-nura-remote-change-set-20261210T114336Z/remote-snapshots/omamobile/device/felix
++ generate-husky-nura-remote-changes.sh:132: log 'Reading derekross/omamobile@cbd411b37724dd2cb7f6c12674baa1451c2bb8f4:device/felix/device.conf'
+++ generate-husky-nura-remote-changes.sh:19: date -u +%FT%TZ
++ generate-husky-nura-remote-changes.sh:19: printf '[%s] %s\n' 2026-12-10T11:43:49Z 'Reading derekross/omamobile@cbd411b37724dd2cb7f6c12674baa1451c2bb8f4:device/felix/device.conf'
+[2026-12-10T11:43:49Z] Reading derekross/omamobile@cbd411b37724dd2cb7f6c12674baa1451c2bb8f4:device/felix/device.conf
++ generate-husky-nura-remote-changes.sh:133: gh api -H 'Accept: application/vnd.github.raw' 'repos/derekross/omamobile/contents/device/felix/device.conf?ref=cbd411b37724dd2cb7f6c12674baa1451c2bb8f4'
++ generate-husky-nura-remote-changes.sh:137: [[ -s /home/builder/husky-nura-remote-change-set-20261210T114336Z/remote-snapshots/omamobile/device/felix/device.conf ]]
++ generate-husky-nura-remote-changes.sh:140: python3 -c 'import pathlib,sys; sys.exit(0 if b"\0" in pathlib.Path(sys.argv[1]).read_bytes() else 1)' /home/builder/husky-nura-remote-change-set-20261210T114336Z/remote-snapshots/omamobile/device/felix/device.conf
++ generate-husky-nura-remote-changes.sh:120: IFS=
++ generate-husky-nura-remote-changes.sh:120: read -r rel
++ generate-husky-nura-remote-changes.sh:121: [[ -n device/flame/device.conf ]]
++ generate-husky-nura-remote-changes.sh:122: case "$rel" in
++ generate-husky-nura-remote-changes.sh:128: dest=/home/builder/husky-nura-remote-change-set-20261210T114336Z/remote-snapshots/omamobile/device/flame/device.conf
+++ generate-husky-nura-remote-changes.sh:129: dirname /home/builder/husky-nura-remote-change-set-20261210T114336Z/remote-snapshots/omamobile/device/flame/device.conf
++ generate-husky-nura-remote-changes.sh:129: parent=/home/builder/husky-nura-remote-change-set-20261210T114336Z/remote-snapshots/omamobile/device/flame
++ generate-husky-nura-remote-changes.sh:130: mkdir -p /home/builder/husky-nura-remote-change-set-20261210T114336Z/remote-snapshots/omamobile/device/flame
++ generate-husky-nura-remote-changes.sh:132: log 'Reading derekross/omamobile@cbd411b37724dd2cb7f6c12674baa1451c2bb8f4:device/flame/device.conf'
+++ generate-husky-nura-remote-changes.sh:19: date -u +%FT%TZ
++ generate-husky-nura-remote-changes.sh:19: printf '[%s] %s\n' 2026-12-10T11:43:50Z 'Reading derekross/omamobile@cbd411b37724dd2cb7f6c12674baa1451c2bb8f4:device/flame/device.conf'
+[2026-12-10T11:43:50Z] Reading derekross/omamobile@cbd411b37724dd2cb7f6c12674baa1451c2bb8f4:device/flame/device.conf
++ generate-husky-nura-remote-changes.sh:133: gh api -H 'Accept: application/vnd.github.raw' 'repos/derekross/omamobile/contents/device/flame/device.conf?ref=cbd411b37724dd2cb7f6c12674baa1451c2bb8f4'
++ generate-husky-nura-remote-changes.sh:137: [[ -s /home/builder/husky-nura-remote-change-set-20261210T114336Z/remote-snapshots/omamobile/device/flame/device.conf ]]
++ generate-husky-nura-remote-changes.sh:140: python3 -c 'import pathlib,sys; sys.exit(0 if b"\0" in pathlib.Path(sys.argv[1]).read_bytes() else 1)' /home/builder/husky-nura-remote-change-set-20261210T114336Z/remote-snapshots/omamobile/device/flame/device.conf
++ generate-husky-nura-remote-changes.sh:120: IFS=
++ generate-husky-nura-remote-changes.sh:120: read -r rel
++ generate-husky-nura-remote-changes.sh:121: [[ -n device/gta7litewifi/NOTES.md ]]
++ generate-husky-nura-remote-changes.sh:122: case "$rel" in
++ generate-husky-nura-remote-changes.sh:128: dest=/home/builder/husky-nura-remote-change-set-20261210T114336Z/remote-snapshots/omamobile/device/gta7litewifi/NOTES.md
+++ generate-husky-nura-remote-changes.sh:129: dirname /home/builder/husky-nura-remote-change-set-20261210T114336Z/remote-snapshots/omamobile/device/gta7litewifi/NOTES.md
++ generate-husky-nura-remote-changes.sh:129: parent=/home/builder/husky-nura-remote-change-set-20261210T114336Z/remote-snapshots/omamobile/device/gta7litewifi
++ generate-husky-nura-remote-changes.sh:130: mkdir -p /home/builder/husky-nura-remote-change-set-20261210T114336Z/remote-snapshots/omamobile/device/gta7litewifi
++ generate-husky-nura-remote-changes.sh:132: log 'Reading derekross/omamobile@cbd411b37724dd2cb7f6c12674baa1451c2bb8f4:device/gta7litewifi/NOTES.md'
+++ generate-husky-nura-remote-changes.sh:19: date -u +%FT%TZ
++ generate-husky-nura-remote-changes.sh:19: printf '[%s] %s\n' 2026-12-10T11:43:50Z 'Reading derekross/omamobile@cbd411b37724dd2cb7f6c12674baa1451c2bb8f4:device/gta7litewifi/NOTES.md'
+[2026-12-10T11:43:50Z] Reading derekross/omamobile@cbd411b37724dd2cb7f6c12674baa1451c2bb8f4:device/gta7litewifi/NOTES.md
++ generate-husky-nura-remote-changes.sh:133: gh api -H 'Accept: application/vnd.github.raw' 'repos/derekross/omamobile/contents/device/gta7litewifi/NOTES.md?ref=cbd411b37724dd2cb7f6c12674baa1451c2bb8f4'
++ generate-husky-nura-remote-changes.sh:137: [[ -s /home/builder/husky-nura-remote-change-set-20261210T114336Z/remote-snapshots/omamobile/device/gta7litewifi/NOTES.md ]]
++ generate-husky-nura-remote-changes.sh:140: python3 -c 'import pathlib,sys; sys.exit(0 if b"\0" in pathlib.Path(sys.argv[1]).read_bytes() else 1)' /home/builder/husky-nura-remote-change-set-20261210T114336Z/remote-snapshots/omamobile/device/gta7litewifi/NOTES.md
++ generate-husky-nura-remote-changes.sh:120: IFS=
++ generate-husky-nura-remote-changes.sh:120: read -r rel
++ generate-husky-nura-remote-changes.sh:121: [[ -n device/gta7litewifi/device.conf ]]
++ generate-husky-nura-remote-changes.sh:122: case "$rel" in
++ generate-husky-nura-remote-changes.sh:128: dest=/home/builder/husky-nura-remote-change-set-20261210T114336Z/remote-snapshots/omamobile/device/gta7litewifi/device.conf
+++ generate-husky-nura-remote-changes.sh:129: dirname /home/builder/husky-nura-remote-change-set-20261210T114336Z/remote-snapshots/omamobile/device/gta7litewifi/device.conf
++ generate-husky-nura-remote-changes.sh:129: parent=/home/builder/husky-nura-remote-change-set-20261210T114336Z/remote-snapshots/omamobile/device/gta7litewifi
++ generate-husky-nura-remote-changes.sh:130: mkdir -p /home/builder/husky-nura-remote-change-set-20261210T114336Z/remote-snapshots/omamobile/device/gta7litewifi
++ generate-husky-nura-remote-changes.sh:132: log 'Reading derekross/omamobile@cbd411b37724dd2cb7f6c12674baa1451c2bb8f4:device/gta7litewifi/device.conf'
+++ generate-husky-nura-remote-changes.sh:19: date -u +%FT%TZ
++ generate-husky-nura-remote-changes.sh:19: printf '[%s] %s\n' 2026-12-10T11:43:51Z 'Reading derekross/omamobile@cbd411b37724dd2cb7f6c12674baa1451c2bb8f4:device/gta7litewifi/device.conf'
+[2026-12-10T11:43:51Z] Reading derekross/omamobile@cbd411b37724dd2cb7f6c12674baa1451c2bb8f4:device/gta7litewifi/device.conf
++ generate-husky-nura-remote-changes.sh:133: gh api -H 'Accept: application/vnd.github.raw' 'repos/derekross/omamobile/contents/device/gta7litewifi/device.conf?ref=cbd411b37724dd2cb7f6c12674baa1451c2bb8f4'
++ generate-husky-nura-remote-changes.sh:137: [[ -s /home/builder/husky-nura-remote-change-set-20261210T114336Z/remote-snapshots/omamobile/device/gta7litewifi/device.conf ]]
++ generate-husky-nura-remote-changes.sh:140: python3 -c 'import pathlib,sys; sys.exit(0 if b"\0" in pathlib.Path(sys.argv[1]).read_bytes() else 1)' /home/builder/husky-nura-remote-change-set-20261210T114336Z/remote-snapshots/omamobile/device/gta7litewifi/device.conf
++ generate-husky-nura-remote-changes.sh:120: IFS=
++ generate-husky-nura-remote-changes.sh:120: read -r rel
++ generate-husky-nura-remote-changes.sh:121: [[ -n device/husky/AOC-PLAN.md ]]
++ generate-husky-nura-remote-changes.sh:122: case "$rel" in
++ generate-husky-nura-remote-changes.sh:128: dest=/home/builder/husky-nura-remote-change-set-20261210T114336Z/remote-snapshots/omamobile/device/husky/AOC-PLAN.md
+++ generate-husky-nura-remote-changes.sh:129: dirname /home/builder/husky-nura-remote-change-set-20261210T114336Z/remote-snapshots/omamobile/device/husky/AOC-PLAN.md
++ generate-husky-nura-remote-changes.sh:129: parent=/home/builder/husky-nura-remote-change-set-20261210T114336Z/remote-snapshots/omamobile/device/husky
++ generate-husky-nura-remote-changes.sh:130: mkdir -p /home/builder/husky-nura-remote-change-set-20261210T114336Z/remote-snapshots/omamobile/device/husky
++ generate-husky-nura-remote-changes.sh:132: log 'Reading derekross/omamobile@cbd411b37724dd2cb7f6c12674baa1451c2bb8f4:device/husky/AOC-PLAN.md'
+++ generate-husky-nura-remote-changes.sh:19: date -u +%FT%TZ
++ generate-husky-nura-remote-changes.sh:19: printf '[%s] %s\n' 2026-12-10T11:43:51Z 'Reading derekross/omamobile@cbd411b37724dd2cb7f6c12674baa1451c2bb8f4:device/husky/AOC-PLAN.md'
+[2026-12-10T11:43:51Z] Reading derekross/omamobile@cbd411b37724dd2cb7f6c12674baa1451c2bb8f4:device/husky/AOC-PLAN.md
++ generate-husky-nura-remote-changes.sh:133: gh api -H 'Accept: application/vnd.github.raw' 'repos/derekross/omamobile/contents/device/husky/AOC-PLAN.md?ref=cbd411b37724dd2cb7f6c12674baa1451c2bb8f4'
++ generate-husky-nura-remote-changes.sh:137: [[ -s /home/builder/husky-nura-remote-change-set-20261210T114336Z/remote-snapshots/omamobile/device/husky/AOC-PLAN.md ]]
++ generate-husky-nura-remote-changes.sh:140: python3 -c 'import pathlib,sys; sys.exit(0 if b"\0" in pathlib.Path(sys.argv[1]).read_bytes() else 1)' /home/builder/husky-nura-remote-change-set-20261210T114336Z/remote-snapshots/omamobile/device/husky/AOC-PLAN.md
++ generate-husky-nura-remote-changes.sh:120: IFS=
++ generate-husky-nura-remote-changes.sh:120: read -r rel
++ generate-husky-nura-remote-changes.sh:121: [[ -n device/husky/BATTERY-NOTES.md ]]
++ generate-husky-nura-remote-changes.sh:122: case "$rel" in
++ generate-husky-nura-remote-changes.sh:128: dest=/home/builder/husky-nura-remote-change-set-20261210T114336Z/remote-snapshots/omamobile/device/husky/BATTERY-NOTES.md
+++ generate-husky-nura-remote-changes.sh:129: dirname /home/builder/husky-nura-remote-change-set-20261210T114336Z/remote-snapshots/omamobile/device/husky/BATTERY-NOTES.md
++ generate-husky-nura-remote-changes.sh:129: parent=/home/builder/husky-nura-remote-change-set-20261210T114336Z/remote-snapshots/omamobile/device/husky
++ generate-husky-nura-remote-changes.sh:130: mkdir -p /home/builder/husky-nura-remote-change-set-20261210T114336Z/remote-snapshots/omamobile/device/husky
++ generate-husky-nura-remote-changes.sh:132: log 'Reading derekross/omamobile@cbd411b37724dd2cb7f6c12674baa1451c2bb8f4:device/husky/BATTERY-NOTES.md'
+++ generate-husky-nura-remote-changes.sh:19: date -u +%FT%TZ
++ generate-husky-nura-remote-changes.sh:19: printf '[%s] %s\n' 2026-12-10T11:43:52Z 'Reading derekross/omamobile@cbd411b37724dd2cb7f6c12674baa1451c2bb8f4:device/husky/BATTERY-NOTES.md'
+[2026-12-10T11:43:52Z] Reading derekross/omamobile@cbd411b37724dd2cb7f6c12674baa1451c2bb8f4:device/husky/BATTERY-NOTES.md
++ generate-husky-nura-remote-changes.sh:133: gh api -H 'Accept: application/vnd.github.raw' 'repos/derekross/omamobile/contents/device/husky/BATTERY-NOTES.md?ref=cbd411b37724dd2cb7f6c12674baa1451c2bb8f4'
++ generate-husky-nura-remote-changes.sh:137: [[ -s /home/builder/husky-nura-remote-change-set-20261210T114336Z/remote-snapshots/omamobile/device/husky/BATTERY-NOTES.md ]]
++ generate-husky-nura-remote-changes.sh:140: python3 -c 'import pathlib,sys; sys.exit(0 if b"\0" in pathlib.Path(sys.argv[1]).read_bytes() else 1)' /home/builder/husky-nura-remote-change-set-20261210T114336Z/remote-snapshots/omamobile/device/husky/BATTERY-NOTES.md
++ generate-husky-nura-remote-changes.sh:120: IFS=
++ generate-husky-nura-remote-changes.sh:120: read -r rel
++ generate-husky-nura-remote-changes.sh:121: [[ -n device/husky/BRINGUP-M1.md ]]
++ generate-husky-nura-remote-changes.sh:122: case "$rel" in
++ generate-husky-nura-remote-changes.sh:128: dest=/home/builder/husky-nura-remote-change-set-20261210T114336Z/remote-snapshots/omamobile/device/husky/BRINGUP-M1.md
+++ generate-husky-nura-remote-changes.sh:129: dirname /home/builder/husky-nura-remote-change-set-20261210T114336Z/remote-snapshots/omamobile/device/husky/BRINGUP-M1.md
++ generate-husky-nura-remote-changes.sh:129: parent=/home/builder/husky-nura-remote-change-set-20261210T114336Z/remote-snapshots/omamobile/device/husky
++ generate-husky-nura-remote-changes.sh:130: mkdir -p /home/builder/husky-nura-remote-change-set-20261210T114336Z/remote-snapshots/omamobile/device/husky
++ generate-husky-nura-remote-changes.sh:132: log 'Reading derekross/omamobile@cbd411b37724dd2cb7f6c12674baa1451c2bb8f4:device/husky/BRINGUP-M1.md'
+++ generate-husky-nura-remote-changes.sh:19: date -u +%FT%TZ
++ generate-husky-nura-remote-changes.sh:19: printf '[%s] %s\n' 2026-12-10T11:43:52Z 'Reading derekross/omamobile@cbd411b37724dd2cb7f6c12674baa1451c2bb8f4:device/husky/BRINGUP-M1.md'
+[2026-12-10T11:43:52Z] Reading derekross/omamobile@cbd411b37724dd2cb7f6c12674baa1451c2bb8f4:device/husky/BRINGUP-M1.md
++ generate-husky-nura-remote-changes.sh:133: gh api -H 'Accept: application/vnd.github.raw' 'repos/derekross/omamobile/contents/device/husky/BRINGUP-M1.md?ref=cbd411b37724dd2cb7f6c12674baa1451c2bb8f4'
++ generate-husky-nura-remote-changes.sh:137: [[ -s /home/builder/husky-nura-remote-change-set-20261210T114336Z/remote-snapshots/omamobile/device/husky/BRINGUP-M1.md ]]
++ generate-husky-nura-remote-changes.sh:140: python3 -c 'import pathlib,sys; sys.exit(0 if b"\0" in pathlib.Path(sys.argv[1]).read_bytes() else 1)' /home/builder/husky-nura-remote-change-set-20261210T114336Z/remote-snapshots/omamobile/device/husky/BRINGUP-M1.md
++ generate-husky-nura-remote-changes.sh:120: IFS=
++ generate-husky-nura-remote-changes.sh:120: read -r rel
++ generate-husky-nura-remote-changes.sh:121: [[ -n device/husky/FINGERPRINT-PLAN.md ]]
++ generate-husky-nura-remote-changes.sh:122: case "$rel" in
++ generate-husky-nura-remote-changes.sh:128: dest=/home/builder/husky-nura-remote-change-set-20261210T114336Z/remote-snapshots/omamobile/device/husky/FINGERPRINT-PLAN.md
+++ generate-husky-nura-remote-changes.sh:129: dirname /home/builder/husky-nura-remote-change-set-20261210T114336Z/remote-snapshots/omamobile/device/husky/FINGERPRINT-PLAN.md
++ generate-husky-nura-remote-changes.sh:129: parent=/home/builder/husky-nura-remote-change-set-20261210T114336Z/remote-snapshots/omamobile/device/husky
++ generate-husky-nura-remote-changes.sh:130: mkdir -p /home/builder/husky-nura-remote-change-set-20261210T114336Z/remote-snapshots/omamobile/device/husky
++ generate-husky-nura-remote-changes.sh:132: log 'Reading derekross/omamobile@cbd411b37724dd2cb7f6c12674baa1451c2bb8f4:device/husky/FINGERPRINT-PLAN.md'
+++ generate-husky-nura-remote-changes.sh:19: date -u +%FT%TZ
++ generate-husky-nura-remote-changes.sh:19: printf '[%s] %s\n' 2026-12-10T11:43:53Z 'Reading derekross/omamobile@cbd411b37724dd2cb7f6c12674baa1451c2bb8f4:device/husky/FINGERPRINT-PLAN.md'
+[2026-12-10T11:43:53Z] Reading derekross/omamobile@cbd411b37724dd2cb7f6c12674baa1451c2bb8f4:device/husky/FINGERPRINT-PLAN.md
++ generate-husky-nura-remote-changes.sh:133: gh api -H 'Accept: application/vnd.github.raw' 'repos/derekross/omamobile/contents/device/husky/FINGERPRINT-PLAN.md?ref=cbd411b37724dd2cb7f6c12674baa1451c2bb8f4'
++ generate-husky-nura-remote-changes.sh:137: [[ -s /home/builder/husky-nura-remote-change-set-20261210T114336Z/remote-snapshots/omamobile/device/husky/FINGERPRINT-PLAN.md ]]
++ generate-husky-nura-remote-changes.sh:140: python3 -c 'import pathlib,sys; sys.exit(0 if b"\0" in pathlib.Path(sys.argv[1]).read_bytes() else 1)' /home/builder/husky-nura-remote-change-set-20261210T114336Z/remote-snapshots/omamobile/device/husky/FINGERPRINT-PLAN.md
++ generate-husky-nura-remote-changes.sh:120: IFS=
++ generate-husky-nura-remote-changes.sh:120: read -r rel
++ generate-husky-nura-remote-changes.sh:121: [[ -n device/husky/GNSS-PLAN.md ]]
++ generate-husky-nura-remote-changes.sh:122: case "$rel" in
++ generate-husky-nura-remote-changes.sh:128: dest=/home/builder/husky-nura-remote-change-set-20261210T114336Z/remote-snapshots/omamobile/device/husky/GNSS-PLAN.md
+++ generate-husky-nura-remote-changes.sh:129: dirname /home/builder/husky-nura-remote-change-set-20261210T114336Z/remote-snapshots/omamobile/device/husky/GNSS-PLAN.md
++ generate-husky-nura-remote-changes.sh:129: parent=/home/builder/husky-nura-remote-change-set-20261210T114336Z/remote-snapshots/omamobile/device/husky
++ generate-husky-nura-remote-changes.sh:130: mkdir -p /home/builder/husky-nura-remote-change-set-20261210T114336Z/remote-snapshots/omamobile/device/husky
++ generate-husky-nura-remote-changes.sh:132: log 'Reading derekross/omamobile@cbd411b37724dd2cb7f6c12674baa1451c2bb8f4:device/husky/GNSS-PLAN.md'
+++ generate-husky-nura-remote-changes.sh:19: date -u +%FT%TZ
++ generate-husky-nura-remote-changes.sh:19: printf '[%s] %s\n' 2026-12-10T11:43:54Z 'Reading derekross/omamobile@cbd411b37724dd2cb7f6c12674baa1451c2bb8f4:device/husky/GNSS-PLAN.md'
+[2026-12-10T11:43:54Z] Reading derekross/omamobile@cbd411b37724dd2cb7f6c12674baa1451c2bb8f4:device/husky/GNSS-PLAN.md
++ generate-husky-nura-remote-changes.sh:133: gh api -H 'Accept: application/vnd.github.raw' 'repos/derekross/omamobile/contents/device/husky/GNSS-PLAN.md?ref=cbd411b37724dd2cb7f6c12674baa1451c2bb8f4'
++ generate-husky-nura-remote-changes.sh:137: [[ -s /home/builder/husky-nura-remote-change-set-20261210T114336Z/remote-snapshots/omamobile/device/husky/GNSS-PLAN.md ]]
++ generate-husky-nura-remote-changes.sh:140: python3 -c 'import pathlib,sys; sys.exit(0 if b"\0" in pathlib.Path(sys.argv[1]).read_bytes() else 1)' /home/builder/husky-nura-remote-change-set-20261210T114336Z/remote-snapshots/omamobile/device/husky/GNSS-PLAN.md
++ generate-husky-nura-remote-changes.sh:120: IFS=
++ generate-husky-nura-remote-changes.sh:120: read -r rel
++ generate-husky-nura-remote-changes.sh:121: [[ -n device/husky/MODEM-PLAN.md ]]
++ generate-husky-nura-remote-changes.sh:122: case "$rel" in
++ generate-husky-nura-remote-changes.sh:128: dest=/home/builder/husky-nura-remote-change-set-20261210T114336Z/remote-snapshots/omamobile/device/husky/MODEM-PLAN.md
+++ generate-husky-nura-remote-changes.sh:129: dirname /home/builder/husky-nura-remote-change-set-20261210T114336Z/remote-snapshots/omamobile/device/husky/MODEM-PLAN.md
++ generate-husky-nura-remote-changes.sh:129: parent=/home/builder/husky-nura-remote-change-set-20261210T114336Z/remote-snapshots/omamobile/device/husky
++ generate-husky-nura-remote-changes.sh:130: mkdir -p /home/builder/husky-nura-remote-change-set-20261210T114336Z/remote-snapshots/omamobile/device/husky
++ generate-husky-nura-remote-changes.sh:132: log 'Reading derekross/omamobile@cbd411b37724dd2cb7f6c12674baa1451c2bb8f4:device/husky/MODEM-PLAN.md'
+++ generate-husky-nura-remote-changes.sh:19: date -u +%FT%TZ
++ generate-husky-nura-remote-changes.sh:19: printf '[%s] %s\n' 2026-12-10T11:43:54Z 'Reading derekross/omamobile@cbd411b37724dd2cb7f6c12674baa1451c2bb8f4:device/husky/MODEM-PLAN.md'
+[2026-12-10T11:43:54Z] Reading derekross/omamobile@cbd411b37724dd2cb7f6c12674baa1451c2bb8f4:device/husky/MODEM-PLAN.md
++ generate-husky-nura-remote-changes.sh:133: gh api -H 'Accept: application/vnd.github.raw' 'repos/derekross/omamobile/contents/device/husky/MODEM-PLAN.md?ref=cbd411b37724dd2cb7f6c12674baa1451c2bb8f4'
++ generate-husky-nura-remote-changes.sh:137: [[ -s /home/builder/husky-nura-remote-change-set-20261210T114336Z/remote-snapshots/omamobile/device/husky/MODEM-PLAN.md ]]
++ generate-husky-nura-remote-changes.sh:140: python3 -c 'import pathlib,sys; sys.exit(0 if b"\0" in pathlib.Path(sys.argv[1]).read_bytes() else 1)' /home/builder/husky-nura-remote-change-set-20261210T114336Z/remote-snapshots/omamobile/device/husky/MODEM-PLAN.md
++ generate-husky-nura-remote-changes.sh:120: IFS=
++ generate-husky-nura-remote-changes.sh:120: read -r rel
++ generate-husky-nura-remote-changes.sh:121: [[ -n device/husky/NOTES.md ]]
++ generate-husky-nura-remote-changes.sh:122: case "$rel" in
++ generate-husky-nura-remote-changes.sh:128: dest=/home/builder/husky-nura-remote-change-set-20261210T114336Z/remote-snapshots/omamobile/device/husky/NOTES.md
+++ generate-husky-nura-remote-changes.sh:129: dirname /home/builder/husky-nura-remote-change-set-20261210T114336Z/remote-snapshots/omamobile/device/husky/NOTES.md
++ generate-husky-nura-remote-changes.sh:129: parent=/home/builder/husky-nura-remote-change-set-20261210T114336Z/remote-snapshots/omamobile/device/husky
++ generate-husky-nura-remote-changes.sh:130: mkdir -p /home/builder/husky-nura-remote-change-set-20261210T114336Z/remote-snapshots/omamobile/device/husky
++ generate-husky-nura-remote-changes.sh:132: log 'Reading derekross/omamobile@cbd411b37724dd2cb7f6c12674baa1451c2bb8f4:device/husky/NOTES.md'
+++ generate-husky-nura-remote-changes.sh:19: date -u +%FT%TZ
++ generate-husky-nura-remote-changes.sh:19: printf '[%s] %s\n' 2026-12-10T11:43:55Z 'Reading derekross/omamobile@cbd411b37724dd2cb7f6c12674baa1451c2bb8f4:device/husky/NOTES.md'
+[2026-12-10T11:43:55Z] Reading derekross/omamobile@cbd411b37724dd2cb7f6c12674baa1451c2bb8f4:device/husky/NOTES.md
++ generate-husky-nura-remote-changes.sh:133: gh api -H 'Accept: application/vnd.github.raw' 'repos/derekross/omamobile/contents/device/husky/NOTES.md?ref=cbd411b37724dd2cb7f6c12674baa1451c2bb8f4'
++ generate-husky-nura-remote-changes.sh:137: [[ -s /home/builder/husky-nura-remote-change-set-20261210T114336Z/remote-snapshots/omamobile/device/husky/NOTES.md ]]
++ generate-husky-nura-remote-changes.sh:140: python3 -c 'import pathlib,sys; sys.exit(0 if b"\0" in pathlib.Path(sys.argv[1]).read_bytes() else 1)' /home/builder/husky-nura-remote-change-set-20261210T114336Z/remote-snapshots/omamobile/device/husky/NOTES.md
++ generate-husky-nura-remote-changes.sh:120: IFS=
++ generate-husky-nura-remote-changes.sh:120: read -r rel
++ generate-husky-nura-remote-changes.sh:121: [[ -n device/husky/ROADMAP.md ]]
++ generate-husky-nura-remote-changes.sh:122: case "$rel" in
++ generate-husky-nura-remote-changes.sh:128: dest=/home/builder/husky-nura-remote-change-set-20261210T114336Z/remote-snapshots/omamobile/device/husky/ROADMAP.md
+++ generate-husky-nura-remote-changes.sh:129: dirname /home/builder/husky-nura-remote-change-set-20261210T114336Z/remote-snapshots/omamobile/device/husky/ROADMAP.md
++ generate-husky-nura-remote-changes.sh:129: parent=/home/builder/husky-nura-remote-change-set-20261210T114336Z/remote-snapshots/omamobile/device/husky
++ generate-husky-nura-remote-changes.sh:130: mkdir -p /home/builder/husky-nura-remote-change-set-20261210T114336Z/remote-snapshots/omamobile/device/husky
++ generate-husky-nura-remote-changes.sh:132: log 'Reading derekross/omamobile@cbd411b37724dd2cb7f6c12674baa1451c2bb8f4:device/husky/ROADMAP.md'
+++ generate-husky-nura-remote-changes.sh:19: date -u +%FT%TZ
++ generate-husky-nura-remote-changes.sh:19: printf '[%s] %s\n' 2026-12-10T11:43:55Z 'Reading derekross/omamobile@cbd411b37724dd2cb7f6c12674baa1451c2bb8f4:device/husky/ROADMAP.md'
+[2026-12-10T11:43:55Z] Reading derekross/omamobile@cbd411b37724dd2cb7f6c12674baa1451c2bb8f4:device/husky/ROADMAP.md
++ generate-husky-nura-remote-changes.sh:133: gh api -H 'Accept: application/vnd.github.raw' 'repos/derekross/omamobile/contents/device/husky/ROADMAP.md?ref=cbd411b37724dd2cb7f6c12674baa1451c2bb8f4'
++ generate-husky-nura-remote-changes.sh:137: [[ -s /home/builder/husky-nura-remote-change-set-20261210T114336Z/remote-snapshots/omamobile/device/husky/ROADMAP.md ]]
++ generate-husky-nura-remote-changes.sh:140: python3 -c 'import pathlib,sys; sys.exit(0 if b"\0" in pathlib.Path(sys.argv[1]).read_bytes() else 1)' /home/builder/husky-nura-remote-change-set-20261210T114336Z/remote-snapshots/omamobile/device/husky/ROADMAP.md
++ generate-husky-nura-remote-changes.sh:120: IFS=
++ generate-husky-nura-remote-changes.sh:120: read -r rel
++ generate-husky-nura-remote-changes.sh:121: [[ -n device/husky/SENSORS-PLAN.md ]]
++ generate-husky-nura-remote-changes.sh:122: case "$rel" in
++ generate-husky-nura-remote-changes.sh:128: dest=/home/builder/husky-nura-remote-change-set-20261210T114336Z/remote-snapshots/omamobile/device/husky/SENSORS-PLAN.md
+++ generate-husky-nura-remote-changes.sh:129: dirname /home/builder/husky-nura-remote-change-set-20261210T114336Z/remote-snapshots/omamobile/device/husky/SENSORS-PLAN.md
++ generate-husky-nura-remote-changes.sh:129: parent=/home/builder/husky-nura-remote-change-set-20261210T114336Z/remote-snapshots/omamobile/device/husky
++ generate-husky-nura-remote-changes.sh:130: mkdir -p /home/builder/husky-nura-remote-change-set-20261210T114336Z/remote-snapshots/omamobile/device/husky
++ generate-husky-nura-remote-changes.sh:132: log 'Reading derekross/omamobile@cbd411b37724dd2cb7f6c12674baa1451c2bb8f4:device/husky/SENSORS-PLAN.md'
+++ generate-husky-nura-remote-changes.sh:19: date -u +%FT%TZ
++ generate-husky-nura-remote-changes.sh:19: printf '[%s] %s\n' 2026-12-10T11:43:56Z 'Reading derekross/omamobile@cbd411b37724dd2cb7f6c12674baa1451c2bb8f4:device/husky/SENSORS-PLAN.md'
+[2026-12-10T11:43:56Z] Reading derekross/omamobile@cbd411b37724dd2cb7f6c12674baa1451c2bb8f4:device/husky/SENSORS-PLAN.md
++ generate-husky-nura-remote-changes.sh:133: gh api -H 'Accept: application/vnd.github.raw' 'repos/derekross/omamobile/contents/device/husky/SENSORS-PLAN.md?ref=cbd411b37724dd2cb7f6c12674baa1451c2bb8f4'
++ generate-husky-nura-remote-changes.sh:137: [[ -s /home/builder/husky-nura-remote-change-set-20261210T114336Z/remote-snapshots/omamobile/device/husky/SENSORS-PLAN.md ]]
++ generate-husky-nura-remote-changes.sh:140: python3 -c 'import pathlib,sys; sys.exit(0 if b"\0" in pathlib.Path(sys.argv[1]).read_bytes() else 1)' /home/builder/husky-nura-remote-change-set-20261210T114336Z/remote-snapshots/omamobile/device/husky/SENSORS-PLAN.md
++ generate-husky-nura-remote-changes.sh:120: IFS=
++ generate-husky-nura-remote-changes.sh:120: read -r rel
++ generate-husky-nura-remote-changes.sh:121: [[ -n device/husky/SUSPEND-PLAN.md ]]
++ generate-husky-nura-remote-changes.sh:122: case "$rel" in
++ generate-husky-nura-remote-changes.sh:128: dest=/home/builder/husky-nura-remote-change-set-20261210T114336Z/remote-snapshots/omamobile/device/husky/SUSPEND-PLAN.md
+++ generate-husky-nura-remote-changes.sh:129: dirname /home/builder/husky-nura-remote-change-set-20261210T114336Z/remote-snapshots/omamobile/device/husky/SUSPEND-PLAN.md
++ generate-husky-nura-remote-changes.sh:129: parent=/home/builder/husky-nura-remote-change-set-20261210T114336Z/remote-snapshots/omamobile/device/husky
++ generate-husky-nura-remote-changes.sh:130: mkdir -p /home/builder/husky-nura-remote-change-set-20261210T114336Z/remote-snapshots/omamobile/device/husky
++ generate-husky-nura-remote-changes.sh:132: log 'Reading derekross/omamobile@cbd411b37724dd2cb7f6c12674baa1451c2bb8f4:device/husky/SUSPEND-PLAN.md'
+++ generate-husky-nura-remote-changes.sh:19: date -u +%FT%TZ
++ generate-husky-nura-remote-changes.sh:19: printf '[%s] %s\n' 2026-12-10T11:43:57Z 'Reading derekross/omamobile@cbd411b37724dd2cb7f6c12674baa1451c2bb8f4:device/husky/SUSPEND-PLAN.md'
+[2026-12-10T11:43:57Z] Reading derekross/omamobile@cbd411b37724dd2cb7f6c12674baa1451c2bb8f4:device/husky/SUSPEND-PLAN.md
++ generate-husky-nura-remote-changes.sh:133: gh api -H 'Accept: application/vnd.github.raw' 'repos/derekross/omamobile/contents/device/husky/SUSPEND-PLAN.md?ref=cbd411b37724dd2cb7f6c12674baa1451c2bb8f4'
++ generate-husky-nura-remote-changes.sh:137: [[ -s /home/builder/husky-nura-remote-change-set-20261210T114336Z/remote-snapshots/omamobile/device/husky/SUSPEND-PLAN.md ]]
++ generate-husky-nura-remote-changes.sh:140: python3 -c 'import pathlib,sys; sys.exit(0 if b"\0" in pathlib.Path(sys.argv[1]).read_bytes() else 1)' /home/builder/husky-nura-remote-change-set-20261210T114336Z/remote-snapshots/omamobile/device/husky/SUSPEND-PLAN.md
++ generate-husky-nura-remote-changes.sh:120: IFS=
++ generate-husky-nura-remote-changes.sh:120: read -r rel
++ generate-husky-nura-remote-changes.sh:121: [[ -n device/husky/UFS-PLAN.md ]]
++ generate-husky-nura-remote-changes.sh:122: case "$rel" in
++ generate-husky-nura-remote-changes.sh:128: dest=/home/builder/husky-nura-remote-change-set-20261210T114336Z/remote-snapshots/omamobile/device/husky/UFS-PLAN.md
+++ generate-husky-nura-remote-changes.sh:129: dirname /home/builder/husky-nura-remote-change-set-20261210T114336Z/remote-snapshots/omamobile/device/husky/UFS-PLAN.md
++ generate-husky-nura-remote-changes.sh:129: parent=/home/builder/husky-nura-remote-change-set-20261210T114336Z/remote-snapshots/omamobile/device/husky
++ generate-husky-nura-remote-changes.sh:130: mkdir -p /home/builder/husky-nura-remote-change-set-20261210T114336Z/remote-snapshots/omamobile/device/husky
++ generate-husky-nura-remote-changes.sh:132: log 'Reading derekross/omamobile@cbd411b37724dd2cb7f6c12674baa1451c2bb8f4:device/husky/UFS-PLAN.md'
+++ generate-husky-nura-remote-changes.sh:19: date -u +%FT%TZ
++ generate-husky-nura-remote-changes.sh:19: printf '[%s] %s\n' 2026-12-10T11:43:57Z 'Reading derekross/omamobile@cbd411b37724dd2cb7f6c12674baa1451c2bb8f4:device/husky/UFS-PLAN.md'
+[2026-12-10T11:43:57Z] Reading derekross/omamobile@cbd411b37724dd2cb7f6c12674baa1451c2bb8f4:device/husky/UFS-PLAN.md
++ generate-husky-nura-remote-changes.sh:133: gh api -H 'Accept: application/vnd.github.raw' 'repos/derekross/omamobile/contents/device/husky/UFS-PLAN.md?ref=cbd411b37724dd2cb7f6c12674baa1451c2bb8f4'
++ generate-husky-nura-remote-changes.sh:137: [[ -s /home/builder/husky-nura-remote-change-set-20261210T114336Z/remote-snapshots/omamobile/device/husky/UFS-PLAN.md ]]
++ generate-husky-nura-remote-changes.sh:140: python3 -c 'import pathlib,sys; sys.exit(0 if b"\0" in pathlib.Path(sys.argv[1]).read_bytes() else 1)' /home/builder/husky-nura-remote-change-set-20261210T114336Z/remote-snapshots/omamobile/device/husky/UFS-PLAN.md
++ generate-husky-nura-remote-changes.sh:120: IFS=
++ generate-husky-nura-remote-changes.sh:120: read -r rel
++ generate-husky-nura-remote-changes.sh:121: [[ -n device/husky/bringup/s5b.sh ]]
++ generate-husky-nura-remote-changes.sh:122: case "$rel" in
++ generate-husky-nura-remote-changes.sh:128: dest=/home/builder/husky-nura-remote-change-set-20261210T114336Z/remote-snapshots/omamobile/device/husky/bringup/s5b.sh
+++ generate-husky-nura-remote-changes.sh:129: dirname /home/builder/husky-nura-remote-change-set-20261210T114336Z/remote-snapshots/omamobile/device/husky/bringup/s5b.sh
++ generate-husky-nura-remote-changes.sh:129: parent=/home/builder/husky-nura-remote-change-set-20261210T114336Z/remote-snapshots/omamobile/device/husky/bringup
++ generate-husky-nura-remote-changes.sh:130: mkdir -p /home/builder/husky-nura-remote-change-set-20261210T114336Z/remote-snapshots/omamobile/device/husky/bringup
++ generate-husky-nura-remote-changes.sh:132: log 'Reading derekross/omamobile@cbd411b37724dd2cb7f6c12674baa1451c2bb8f4:device/husky/bringup/s5b.sh'
+++ generate-husky-nura-remote-changes.sh:19: date -u +%FT%TZ
++ generate-husky-nura-remote-changes.sh:19: printf '[%s] %s\n' 2026-12-10T11:43:58Z 'Reading derekross/omamobile@cbd411b37724dd2cb7f6c12674baa1451c2bb8f4:device/husky/bringup/s5b.sh'
+[2026-12-10T11:43:58Z] Reading derekross/omamobile@cbd411b37724dd2cb7f6c12674baa1451c2bb8f4:device/husky/bringup/s5b.sh
++ generate-husky-nura-remote-changes.sh:133: gh api -H 'Accept: application/vnd.github.raw' 'repos/derekross/omamobile/contents/device/husky/bringup/s5b.sh?ref=cbd411b37724dd2cb7f6c12674baa1451c2bb8f4'
++ generate-husky-nura-remote-changes.sh:137: [[ -s /home/builder/husky-nura-remote-change-set-20261210T114336Z/remote-snapshots/omamobile/device/husky/bringup/s5b.sh ]]
++ generate-husky-nura-remote-changes.sh:140: python3 -c 'import pathlib,sys; sys.exit(0 if b"\0" in pathlib.Path(sys.argv[1]).read_bytes() else 1)' /home/builder/husky-nura-remote-change-set-20261210T114336Z/remote-snapshots/omamobile/device/husky/bringup/s5b.sh
++ generate-husky-nura-remote-changes.sh:120: IFS=
++ generate-husky-nura-remote-changes.sh:120: read -r rel
++ generate-husky-nura-remote-changes.sh:121: [[ -n device/husky/bringup/s5c-control.sh ]]
++ generate-husky-nura-remote-changes.sh:122: case "$rel" in
++ generate-husky-nura-remote-changes.sh:128: dest=/home/builder/husky-nura-remote-change-set-20261210T114336Z/remote-snapshots/omamobile/device/husky/bringup/s5c-control.sh
+++ generate-husky-nura-remote-changes.sh:129: dirname /home/builder/husky-nura-remote-change-set-20261210T114336Z/remote-snapshots/omamobile/device/husky/bringup/s5c-control.sh
++ generate-husky-nura-remote-changes.sh:129: parent=/home/builder/husky-nura-remote-change-set-20261210T114336Z/remote-snapshots/omamobile/device/husky/bringup
++ generate-husky-nura-remote-changes.sh:130: mkdir -p /home/builder/husky-nura-remote-change-set-20261210T114336Z/remote-snapshots/omamobile/device/husky/bringup
++ generate-husky-nura-remote-changes.sh:132: log 'Reading derekross/omamobile@cbd411b37724dd2cb7f6c12674baa1451c2bb8f4:device/husky/bringup/s5c-control.sh'
+++ generate-husky-nura-remote-changes.sh:19: date -u +%FT%TZ
++ generate-husky-nura-remote-changes.sh:19: printf '[%s] %s\n' 2026-12-10T11:43:58Z 'Reading derekross/omamobile@cbd411b37724dd2cb7f6c12674baa1451c2bb8f4:device/husky/bringup/s5c-control.sh'
+[2026-12-10T11:43:58Z] Reading derekross/omamobile@cbd411b37724dd2cb7f6c12674baa1451c2bb8f4:device/husky/bringup/s5c-control.sh
++ generate-husky-nura-remote-changes.sh:133: gh api -H 'Accept: application/vnd.github.raw' 'repos/derekross/omamobile/contents/device/husky/bringup/s5c-control.sh?ref=cbd411b37724dd2cb7f6c12674baa1451c2bb8f4'
++ generate-husky-nura-remote-changes.sh:137: [[ -s /home/builder/husky-nura-remote-change-set-20261210T114336Z/remote-snapshots/omamobile/device/husky/bringup/s5c-control.sh ]]
++ generate-husky-nura-remote-changes.sh:140: python3 -c 'import pathlib,sys; sys.exit(0 if b"\0" in pathlib.Path(sys.argv[1]).read_bytes() else 1)' /home/builder/husky-nura-remote-change-set-20261210T114336Z/remote-snapshots/omamobile/device/husky/bringup/s5c-control.sh
++ generate-husky-nura-remote-changes.sh:120: IFS=
++ generate-husky-nura-remote-changes.sh:120: read -r rel
++ generate-husky-nura-remote-changes.sh:121: [[ -n device/husky/bringup/s5c.sh ]]
++ generate-husky-nura-remote-changes.sh:122: case "$rel" in
++ generate-husky-nura-remote-changes.sh:128: dest=/home/builder/husky-nura-remote-change-set-20261210T114336Z/remote-snapshots/omamobile/device/husky/bringup/s5c.sh
+++ generate-husky-nura-remote-changes.sh:129: dirname /home/builder/husky-nura-remote-change-set-20261210T114336Z/remote-snapshots/omamobile/device/husky/bringup/s5c.sh
++ generate-husky-nura-remote-changes.sh:129: parent=/home/builder/husky-nura-remote-change-set-20261210T114336Z/remote-snapshots/omamobile/device/husky/bringup
++ generate-husky-nura-remote-changes.sh:130: mkdir -p /home/builder/husky-nura-remote-change-set-20261210T114336Z/remote-snapshots/omamobile/device/husky/bringup
++ generate-husky-nura-remote-changes.sh:132: log 'Reading derekross/omamobile@cbd411b37724dd2cb7f6c12674baa1451c2bb8f4:device/husky/bringup/s5c.sh'
+++ generate-husky-nura-remote-changes.sh:19: date -u +%FT%TZ
++ generate-husky-nura-remote-changes.sh:19: printf '[%s] %s\n' 2026-12-10T11:43:59Z 'Reading derekross/omamobile@cbd411b37724dd2cb7f6c12674baa1451c2bb8f4:device/husky/bringup/s5c.sh'
+[2026-12-10T11:43:59Z] Reading derekross/omamobile@cbd411b37724dd2cb7f6c12674baa1451c2bb8f4:device/husky/bringup/s5c.sh
++ generate-husky-nura-remote-changes.sh:133: gh api -H 'Accept: application/vnd.github.raw' 'repos/derekross/omamobile/contents/device/husky/bringup/s5c.sh?ref=cbd411b37724dd2cb7f6c12674baa1451c2bb8f4'
++ generate-husky-nura-remote-changes.sh:137: [[ -s /home/builder/husky-nura-remote-change-set-20261210T114336Z/remote-snapshots/omamobile/device/husky/bringup/s5c.sh ]]
++ generate-husky-nura-remote-changes.sh:140: python3 -c 'import pathlib,sys; sys.exit(0 if b"\0" in pathlib.Path(sys.argv[1]).read_bytes() else 1)' /home/builder/husky-nura-remote-change-set-20261210T114336Z/remote-snapshots/omamobile/device/husky/bringup/s5c.sh
++ generate-husky-nura-remote-changes.sh:120: IFS=
++ generate-husky-nura-remote-changes.sh:120: read -r rel
++ generate-husky-nura-remote-changes.sh:121: [[ -n device/husky/bringup/s5d.sh ]]
++ generate-husky-nura-remote-changes.sh:122: case "$rel" in
++ generate-husky-nura-remote-changes.sh:128: dest=/home/builder/husky-nura-remote-change-set-20261210T114336Z/remote-snapshots/omamobile/device/husky/bringup/s5d.sh
+++ generate-husky-nura-remote-changes.sh:129: dirname /home/builder/husky-nura-remote-change-set-20261210T114336Z/remote-snapshots/omamobile/device/husky/bringup/s5d.sh
++ generate-husky-nura-remote-changes.sh:129: parent=/home/builder/husky-nura-remote-change-set-20261210T114336Z/remote-snapshots/omamobile/device/husky/bringup
++ generate-husky-nura-remote-changes.sh:130: mkdir -p /home/builder/husky-nura-remote-change-set-20261210T114336Z/remote-snapshots/omamobile/device/husky/bringup
++ generate-husky-nura-remote-changes.sh:132: log 'Reading derekross/omamobile@cbd411b37724dd2cb7f6c12674baa1451c2bb8f4:device/husky/bringup/s5d.sh'
+++ generate-husky-nura-remote-changes.sh:19: date -u +%FT%TZ
++ generate-husky-nura-remote-changes.sh:19: printf '[%s] %s\n' 2026-12-10T11:43:59Z 'Reading derekross/omamobile@cbd411b37724dd2cb7f6c12674baa1451c2bb8f4:device/husky/bringup/s5d.sh'
+[2026-12-10T11:43:59Z] Reading derekross/omamobile@cbd411b37724dd2cb7f6c12674baa1451c2bb8f4:device/husky/bringup/s5d.sh
++ generate-husky-nura-remote-changes.sh:133: gh api -H 'Accept: application/vnd.github.raw' 'repos/derekross/omamobile/contents/device/husky/bringup/s5d.sh?ref=cbd411b37724dd2cb7f6c12674baa1451c2bb8f4'
++ generate-husky-nura-remote-changes.sh:137: [[ -s /home/builder/husky-nura-remote-change-set-20261210T114336Z/remote-snapshots/omamobile/device/husky/bringup/s5d.sh ]]
++ generate-husky-nura-remote-changes.sh:140: python3 -c 'import pathlib,sys; sys.exit(0 if b"\0" in pathlib.Path(sys.argv[1]).read_bytes() else 1)' /home/builder/husky-nura-remote-change-set-20261210T114336Z/remote-snapshots/omamobile/device/husky/bringup/s5d.sh
++ generate-husky-nura-remote-changes.sh:120: IFS=
++ generate-husky-nura-remote-changes.sh:120: read -r rel
++ generate-husky-nura-remote-changes.sh:121: [[ -n device/husky/bringup/s5e.sh ]]
++ generate-husky-nura-remote-changes.sh:122: case "$rel" in
++ generate-husky-nura-remote-changes.sh:128: dest=/home/builder/husky-nura-remote-change-set-20261210T114336Z/remote-snapshots/omamobile/device/husky/bringup/s5e.sh
+++ generate-husky-nura-remote-changes.sh:129: dirname /home/builder/husky-nura-remote-change-set-20261210T114336Z/remote-snapshots/omamobile/device/husky/bringup/s5e.sh
++ generate-husky-nura-remote-changes.sh:129: parent=/home/builder/husky-nura-remote-change-set-20261210T114336Z/remote-snapshots/omamobile/device/husky/bringup
++ generate-husky-nura-remote-changes.sh:130: mkdir -p /home/builder/husky-nura-remote-change-set-20261210T114336Z/remote-snapshots/omamobile/device/husky/bringup
++ generate-husky-nura-remote-changes.sh:132: log 'Reading derekross/omamobile@cbd411b37724dd2cb7f6c12674baa1451c2bb8f4:device/husky/bringup/s5e.sh'
+++ generate-husky-nura-remote-changes.sh:19: date -u +%FT%TZ
++ generate-husky-nura-remote-changes.sh:19: printf '[%s] %s\n' 2026-12-10T11:44:00Z 'Reading derekross/omamobile@cbd411b37724dd2cb7f6c12674baa1451c2bb8f4:device/husky/bringup/s5e.sh'
+[2026-12-10T11:44:00Z] Reading derekross/omamobile@cbd411b37724dd2cb7f6c12674baa1451c2bb8f4:device/husky/bringup/s5e.sh
++ generate-husky-nura-remote-changes.sh:133: gh api -H 'Accept: application/vnd.github.raw' 'repos/derekross/omamobile/contents/device/husky/bringup/s5e.sh?ref=cbd411b37724dd2cb7f6c12674baa1451c2bb8f4'
++ generate-husky-nura-remote-changes.sh:137: [[ -s /home/builder/husky-nura-remote-change-set-20261210T114336Z/remote-snapshots/omamobile/device/husky/bringup/s5e.sh ]]
++ generate-husky-nura-remote-changes.sh:140: python3 -c 'import pathlib,sys; sys.exit(0 if b"\0" in pathlib.Path(sys.argv[1]).read_bytes() else 1)' /home/builder/husky-nura-remote-change-set-20261210T114336Z/remote-snapshots/omamobile/device/husky/bringup/s5e.sh
++ generate-husky-nura-remote-changes.sh:120: IFS=
++ generate-husky-nura-remote-changes.sh:120: read -r rel
++ generate-husky-nura-remote-changes.sh:121: [[ -n device/husky/build-u3-root ]]
++ generate-husky-nura-remote-changes.sh:122: case "$rel" in
++ generate-husky-nura-remote-changes.sh:128: dest=/home/builder/husky-nura-remote-change-set-20261210T114336Z/remote-snapshots/omamobile/device/husky/build-u3-root
+++ generate-husky-nura-remote-changes.sh:129: dirname /home/builder/husky-nura-remote-change-set-20261210T114336Z/remote-snapshots/omamobile/device/husky/build-u3-root
++ generate-husky-nura-remote-changes.sh:129: parent=/home/builder/husky-nura-remote-change-set-20261210T114336Z/remote-snapshots/omamobile/device/husky
++ generate-husky-nura-remote-changes.sh:130: mkdir -p /home/builder/husky-nura-remote-change-set-20261210T114336Z/remote-snapshots/omamobile/device/husky
++ generate-husky-nura-remote-changes.sh:132: log 'Reading derekross/omamobile@cbd411b37724dd2cb7f6c12674baa1451c2bb8f4:device/husky/build-u3-root'
+++ generate-husky-nura-remote-changes.sh:19: date -u +%FT%TZ
++ generate-husky-nura-remote-changes.sh:19: printf '[%s] %s\n' 2026-12-10T11:44:00Z 'Reading derekross/omamobile@cbd411b37724dd2cb7f6c12674baa1451c2bb8f4:device/husky/build-u3-root'
+[2026-12-10T11:44:00Z] Reading derekross/omamobile@cbd411b37724dd2cb7f6c12674baa1451c2bb8f4:device/husky/build-u3-root
++ generate-husky-nura-remote-changes.sh:133: gh api -H 'Accept: application/vnd.github.raw' 'repos/derekross/omamobile/contents/device/husky/build-u3-root?ref=cbd411b37724dd2cb7f6c12674baa1451c2bb8f4'
++ generate-husky-nura-remote-changes.sh:137: [[ -s /home/builder/husky-nura-remote-change-set-20261210T114336Z/remote-snapshots/omamobile/device/husky/build-u3-root ]]
++ generate-husky-nura-remote-changes.sh:140: python3 -c 'import pathlib,sys; sys.exit(0 if b"\0" in pathlib.Path(sys.argv[1]).read_bytes() else 1)' /home/builder/husky-nura-remote-change-set-20261210T114336Z/remote-snapshots/omamobile/device/husky/build-u3-root
++ generate-husky-nura-remote-changes.sh:120: IFS=
++ generate-husky-nura-remote-changes.sh:120: read -r rel
++ generate-husky-nura-remote-changes.sh:121: [[ -n device/husky/device.conf ]]
++ generate-husky-nura-remote-changes.sh:122: case "$rel" in
++ generate-husky-nura-remote-changes.sh:128: dest=/home/builder/husky-nura-remote-change-set-20261210T114336Z/remote-snapshots/omamobile/device/husky/device.conf
+++ generate-husky-nura-remote-changes.sh:129: dirname /home/builder/husky-nura-remote-change-set-20261210T114336Z/remote-snapshots/omamobile/device/husky/device.conf
++ generate-husky-nura-remote-changes.sh:129: parent=/home/builder/husky-nura-remote-change-set-20261210T114336Z/remote-snapshots/omamobile/device/husky
++ generate-husky-nura-remote-changes.sh:130: mkdir -p /home/builder/husky-nura-remote-change-set-20261210T114336Z/remote-snapshots/omamobile/device/husky
++ generate-husky-nura-remote-changes.sh:132: log 'Reading derekross/omamobile@cbd411b37724dd2cb7f6c12674baa1451c2bb8f4:device/husky/device.conf'
+++ generate-husky-nura-remote-changes.sh:19: date -u +%FT%TZ
++ generate-husky-nura-remote-changes.sh:19: printf '[%s] %s\n' 2026-12-10T11:44:01Z 'Reading derekross/omamobile@cbd411b37724dd2cb7f6c12674baa1451c2bb8f4:device/husky/device.conf'
+[2026-12-10T11:44:01Z] Reading derekross/omamobile@cbd411b37724dd2cb7f6c12674baa1451c2bb8f4:device/husky/device.conf
++ generate-husky-nura-remote-changes.sh:133: gh api -H 'Accept: application/vnd.github.raw' 'repos/derekross/omamobile/contents/device/husky/device.conf?ref=cbd411b37724dd2cb7f6c12674baa1451c2bb8f4'
++ generate-husky-nura-remote-changes.sh:137: [[ -s /home/builder/husky-nura-remote-change-set-20261210T114336Z/remote-snapshots/omamobile/device/husky/device.conf ]]
++ generate-husky-nura-remote-changes.sh:140: python3 -c 'import pathlib,sys; sys.exit(0 if b"\0" in pathlib.Path(sys.argv[1]).read_bytes() else 1)' /home/builder/husky-nura-remote-change-set-20261210T114336Z/remote-snapshots/omamobile/device/husky/device.conf
++ generate-husky-nura-remote-changes.sh:120: IFS=
++ generate-husky-nura-remote-changes.sh:120: read -r rel
++ generate-husky-nura-remote-changes.sh:121: [[ -n device/husky/husky-m1-overlay.dts ]]
++ generate-husky-nura-remote-changes.sh:122: case "$rel" in
++ generate-husky-nura-remote-changes.sh:128: dest=/home/builder/husky-nura-remote-change-set-20261210T114336Z/remote-snapshots/omamobile/device/husky/husky-m1-overlay.dts
+++ generate-husky-nura-remote-changes.sh:129: dirname /home/builder/husky-nura-remote-change-set-20261210T114336Z/remote-snapshots/omamobile/device/husky/husky-m1-overlay.dts
++ generate-husky-nura-remote-changes.sh:129: parent=/home/builder/husky-nura-remote-change-set-20261210T114336Z/remote-snapshots/omamobile/device/husky
++ generate-husky-nura-remote-changes.sh:130: mkdir -p /home/builder/husky-nura-remote-change-set-20261210T114336Z/remote-snapshots/omamobile/device/husky
++ generate-husky-nura-remote-changes.sh:132: log 'Reading derekross/omamobile@cbd411b37724dd2cb7f6c12674baa1451c2bb8f4:device/husky/husky-m1-overlay.dts'
+++ generate-husky-nura-remote-changes.sh:19: date -u +%FT%TZ
++ generate-husky-nura-remote-changes.sh:19: printf '[%s] %s\n' 2026-12-10T11:44:01Z 'Reading derekross/omamobile@cbd411b37724dd2cb7f6c12674baa1451c2bb8f4:device/husky/husky-m1-overlay.dts'
+[2026-12-10T11:44:01Z] Reading derekross/omamobile@cbd411b37724dd2cb7f6c12674baa1451c2bb8f4:device/husky/husky-m1-overlay.dts
++ generate-husky-nura-remote-changes.sh:133: gh api -H 'Accept: application/vnd.github.raw' 'repos/derekross/omamobile/contents/device/husky/husky-m1-overlay.dts?ref=cbd411b37724dd2cb7f6c12674baa1451c2bb8f4'
++ generate-husky-nura-remote-changes.sh:137: [[ -s /home/builder/husky-nura-remote-change-set-20261210T114336Z/remote-snapshots/omamobile/device/husky/husky-m1-overlay.dts ]]
++ generate-husky-nura-remote-changes.sh:140: python3 -c 'import pathlib,sys; sys.exit(0 if b"\0" in pathlib.Path(sys.argv[1]).read_bytes() else 1)' /home/builder/husky-nura-remote-change-set-20261210T114336Z/remote-snapshots/omamobile/device/husky/husky-m1-overlay.dts
++ generate-husky-nura-remote-changes.sh:120: IFS=
++ generate-husky-nura-remote-changes.sh:120: read -r rel
++ generate-husky-nura-remote-changes.sh:121: [[ -n device/husky/kernel.config ]]
++ generate-husky-nura-remote-changes.sh:122: case "$rel" in
++ generate-husky-nura-remote-changes.sh:128: dest=/home/builder/husky-nura-remote-change-set-20261210T114336Z/remote-snapshots/omamobile/device/husky/kernel.config
+++ generate-husky-nura-remote-changes.sh:129: dirname /home/builder/husky-nura-remote-change-set-20261210T114336Z/remote-snapshots/omamobile/device/husky/kernel.config
++ generate-husky-nura-remote-changes.sh:129: parent=/home/builder/husky-nura-remote-change-set-20261210T114336Z/remote-snapshots/omamobile/device/husky
++ generate-husky-nura-remote-changes.sh:130: mkdir -p /home/builder/husky-nura-remote-change-set-20261210T114336Z/remote-snapshots/omamobile/device/husky
++ generate-husky-nura-remote-changes.sh:132: log 'Reading derekross/omamobile@cbd411b37724dd2cb7f6c12674baa1451c2bb8f4:device/husky/kernel.config'
+++ generate-husky-nura-remote-changes.sh:19: date -u +%FT%TZ
++ generate-husky-nura-remote-changes.sh:19: printf '[%s] %s\n' 2026-12-10T11:44:02Z 'Reading derekross/omamobile@cbd411b37724dd2cb7f6c12674baa1451c2bb8f4:device/husky/kernel.config'
+[2026-12-10T11:44:02Z] Reading derekross/omamobile@cbd411b37724dd2cb7f6c12674baa1451c2bb8f4:device/husky/kernel.config
++ generate-husky-nura-remote-changes.sh:133: gh api -H 'Accept: application/vnd.github.raw' 'repos/derekross/omamobile/contents/device/husky/kernel.config?ref=cbd411b37724dd2cb7f6c12674baa1451c2bb8f4'
++ generate-husky-nura-remote-changes.sh:137: [[ -s /home/builder/husky-nura-remote-change-set-20261210T114336Z/remote-snapshots/omamobile/device/husky/kernel.config ]]
++ generate-husky-nura-remote-changes.sh:140: python3 -c 'import pathlib,sys; sys.exit(0 if b"\0" in pathlib.Path(sys.argv[1]).read_bytes() else 1)' /home/builder/husky-nura-remote-change-set-20261210T114336Z/remote-snapshots/omamobile/device/husky/kernel.config
++ generate-husky-nura-remote-changes.sh:120: IFS=
++ generate-husky-nura-remote-changes.sh:120: read -r rel
++ generate-husky-nura-remote-changes.sh:121: [[ -n device/husky/overlays/battery-clk-test.dtso ]]
++ generate-husky-nura-remote-changes.sh:122: case "$rel" in
++ generate-husky-nura-remote-changes.sh:128: dest=/home/builder/husky-nura-remote-change-set-20261210T114336Z/remote-snapshots/omamobile/device/husky/overlays/battery-clk-test.dtso
+++ generate-husky-nura-remote-changes.sh:129: dirname /home/builder/husky-nura-remote-change-set-20261210T114336Z/remote-snapshots/omamobile/device/husky/overlays/battery-clk-test.dtso
++ generate-husky-nura-remote-changes.sh:129: parent=/home/builder/husky-nura-remote-change-set-20261210T114336Z/remote-snapshots/omamobile/device/husky/overlays
++ generate-husky-nura-remote-changes.sh:130: mkdir -p /home/builder/husky-nura-remote-change-set-20261210T114336Z/remote-snapshots/omamobile/device/husky/overlays
++ generate-husky-nura-remote-changes.sh:132: log 'Reading derekross/omamobile@cbd411b37724dd2cb7f6c12674baa1451c2bb8f4:device/husky/overlays/battery-clk-test.dtso'
+++ generate-husky-nura-remote-changes.sh:19: date -u +%FT%TZ
++ generate-husky-nura-remote-changes.sh:19: printf '[%s] %s\n' 2026-12-10T11:44:02Z 'Reading derekross/omamobile@cbd411b37724dd2cb7f6c12674baa1451c2bb8f4:device/husky/overlays/battery-clk-test.dtso'
+[2026-12-10T11:44:02Z] Reading derekross/omamobile@cbd411b37724dd2cb7f6c12674baa1451c2bb8f4:device/husky/overlays/battery-clk-test.dtso
++ generate-husky-nura-remote-changes.sh:133: gh api -H 'Accept: application/vnd.github.raw' 'repos/derekross/omamobile/contents/device/husky/overlays/battery-clk-test.dtso?ref=cbd411b37724dd2cb7f6c12674baa1451c2bb8f4'
++ generate-husky-nura-remote-changes.sh:137: [[ -s /home/builder/husky-nura-remote-change-set-20261210T114336Z/remote-snapshots/omamobile/device/husky/overlays/battery-clk-test.dtso ]]
++ generate-husky-nura-remote-changes.sh:140: python3 -c 'import pathlib,sys; sys.exit(0 if b"\0" in pathlib.Path(sys.argv[1]).read_bytes() else 1)' /home/builder/husky-nura-remote-change-set-20261210T114336Z/remote-snapshots/omamobile/device/husky/overlays/battery-clk-test.dtso
++ generate-husky-nura-remote-changes.sh:120: IFS=
++ generate-husky-nura-remote-changes.sh:120: read -r rel
++ generate-husky-nura-remote-changes.sh:121: [[ -n device/husky/overlays/battery-i2c-test.dtso ]]
++ generate-husky-nura-remote-changes.sh:122: case "$rel" in
++ generate-husky-nura-remote-changes.sh:128: dest=/home/builder/husky-nura-remote-change-set-20261210T114336Z/remote-snapshots/omamobile/device/husky/overlays/battery-i2c-test.dtso
+++ generate-husky-nura-remote-changes.sh:129: dirname /home/builder/husky-nura-remote-change-set-20261210T114336Z/remote-snapshots/omamobile/device/husky/overlays/battery-i2c-test.dtso
++ generate-husky-nura-remote-changes.sh:129: parent=/home/builder/husky-nura-remote-change-set-20261210T114336Z/remote-snapshots/omamobile/device/husky/overlays
++ generate-husky-nura-remote-changes.sh:130: mkdir -p /home/builder/husky-nura-remote-change-set-20261210T114336Z/remote-snapshots/omamobile/device/husky/overlays
++ generate-husky-nura-remote-changes.sh:132: log 'Reading derekross/omamobile@cbd411b37724dd2cb7f6c12674baa1451c2bb8f4:device/husky/overlays/battery-i2c-test.dtso'
+++ generate-husky-nura-remote-changes.sh:19: date -u +%FT%TZ
++ generate-husky-nura-remote-changes.sh:19: printf '[%s] %s\n' 2026-12-10T11:44:03Z 'Reading derekross/omamobile@cbd411b37724dd2cb7f6c12674baa1451c2bb8f4:device/husky/overlays/battery-i2c-test.dtso'
+[2026-12-10T11:44:03Z] Reading derekross/omamobile@cbd411b37724dd2cb7f6c12674baa1451c2bb8f4:device/husky/overlays/battery-i2c-test.dtso
++ generate-husky-nura-remote-changes.sh:133: gh api -H 'Accept: application/vnd.github.raw' 'repos/derekross/omamobile/contents/device/husky/overlays/battery-i2c-test.dtso?ref=cbd411b37724dd2cb7f6c12674baa1451c2bb8f4'
++ generate-husky-nura-remote-changes.sh:137: [[ -s /home/builder/husky-nura-remote-change-set-20261210T114336Z/remote-snapshots/omamobile/device/husky/overlays/battery-i2c-test.dtso ]]
++ generate-husky-nura-remote-changes.sh:140: python3 -c 'import pathlib,sys; sys.exit(0 if b"\0" in pathlib.Path(sys.argv[1]).read_bytes() else 1)' /home/builder/husky-nura-remote-change-set-20261210T114336Z/remote-snapshots/omamobile/device/husky/overlays/battery-i2c-test.dtso
++ generate-husky-nura-remote-changes.sh:120: IFS=
++ generate-husky-nura-remote-changes.sh:120: read -r rel
++ generate-husky-nura-remote-changes.sh:121: [[ -n device/husky/overlays/gauge-model-atl.dtso ]]
++ generate-husky-nura-remote-changes.sh:122: case "$rel" in
++ generate-husky-nura-remote-changes.sh:128: dest=/home/builder/husky-nura-remote-change-set-20261210T114336Z/remote-snapshots/omamobile/device/husky/overlays/gauge-model-atl.dtso
+++ generate-husky-nura-remote-changes.sh:129: dirname /home/builder/husky-nura-remote-change-set-20261210T114336Z/remote-snapshots/omamobile/device/husky/overlays/gauge-model-atl.dtso
++ generate-husky-nura-remote-changes.sh:129: parent=/home/builder/husky-nura-remote-change-set-20261210T114336Z/remote-snapshots/omamobile/device/husky/overlays
++ generate-husky-nura-remote-changes.sh:130: mkdir -p /home/builder/husky-nura-remote-change-set-20261210T114336Z/remote-snapshots/omamobile/device/husky/overlays
++ generate-husky-nura-remote-changes.sh:132: log 'Reading derekross/omamobile@cbd411b37724dd2cb7f6c12674baa1451c2bb8f4:device/husky/overlays/gauge-model-atl.dtso'
+++ generate-husky-nura-remote-changes.sh:19: date -u +%FT%TZ
++ generate-husky-nura-remote-changes.sh:19: printf '[%s] %s\n' 2026-12-10T11:44:03Z 'Reading derekross/omamobile@cbd411b37724dd2cb7f6c12674baa1451c2bb8f4:device/husky/overlays/gauge-model-atl.dtso'
+[2026-12-10T11:44:03Z] Reading derekross/omamobile@cbd411b37724dd2cb7f6c12674baa1451c2bb8f4:device/husky/overlays/gauge-model-atl.dtso
++ generate-husky-nura-remote-changes.sh:133: gh api -H 'Accept: application/vnd.github.raw' 'repos/derekross/omamobile/contents/device/husky/overlays/gauge-model-atl.dtso?ref=cbd411b37724dd2cb7f6c12674baa1451c2bb8f4'
++ generate-husky-nura-remote-changes.sh:137: [[ -s /home/builder/husky-nura-remote-change-set-20261210T114336Z/remote-snapshots/omamobile/device/husky/overlays/gauge-model-atl.dtso ]]
++ generate-husky-nura-remote-changes.sh:140: python3 -c 'import pathlib,sys; sys.exit(0 if b"\0" in pathlib.Path(sys.argv[1]).read_bytes() else 1)' /home/builder/husky-nura-remote-change-set-20261210T114336Z/remote-snapshots/omamobile/device/husky/overlays/gauge-model-atl.dtso
++ generate-husky-nura-remote-changes.sh:120: IFS=
++ generate-husky-nura-remote-changes.sh:120: read -r rel
++ generate-husky-nura-remote-changes.sh:121: [[ -n device/husky/overlays/gauge-model.dtso ]]
++ generate-husky-nura-remote-changes.sh:122: case "$rel" in
++ generate-husky-nura-remote-changes.sh:128: dest=/home/builder/husky-nura-remote-change-set-20261210T114336Z/remote-snapshots/omamobile/device/husky/overlays/gauge-model.dtso
+++ generate-husky-nura-remote-changes.sh:129: dirname /home/builder/husky-nura-remote-change-set-20261210T114336Z/remote-snapshots/omamobile/device/husky/overlays/gauge-model.dtso
++ generate-husky-nura-remote-changes.sh:129: parent=/home/builder/husky-nura-remote-change-set-20261210T114336Z/remote-snapshots/omamobile/device/husky/overlays
++ generate-husky-nura-remote-changes.sh:130: mkdir -p /home/builder/husky-nura-remote-change-set-20261210T114336Z/remote-snapshots/omamobile/device/husky/overlays
++ generate-husky-nura-remote-changes.sh:132: log 'Reading derekross/omamobile@cbd411b37724dd2cb7f6c12674baa1451c2bb8f4:device/husky/overlays/gauge-model.dtso'
+++ generate-husky-nura-remote-changes.sh:19: date -u +%FT%TZ
++ generate-husky-nura-remote-changes.sh:19: printf '[%s] %s\n' 2026-12-10T11:44:03Z 'Reading derekross/omamobile@cbd411b37724dd2cb7f6c12674baa1451c2bb8f4:device/husky/overlays/gauge-model.dtso'
+[2026-12-10T11:44:03Z] Reading derekross/omamobile@cbd411b37724dd2cb7f6c12674baa1451c2bb8f4:device/husky/overlays/gauge-model.dtso
++ generate-husky-nura-remote-changes.sh:133: gh api -H 'Accept: application/vnd.github.raw' 'repos/derekross/omamobile/contents/device/husky/overlays/gauge-model.dtso?ref=cbd411b37724dd2cb7f6c12674baa1451c2bb8f4'
++ generate-husky-nura-remote-changes.sh:137: [[ -s /home/builder/husky-nura-remote-change-set-20261210T114336Z/remote-snapshots/omamobile/device/husky/overlays/gauge-model.dtso ]]
++ generate-husky-nura-remote-changes.sh:140: python3 -c 'import pathlib,sys; sys.exit(0 if b"\0" in pathlib.Path(sys.argv[1]).read_bytes() else 1)' /home/builder/husky-nura-remote-change-set-20261210T114336Z/remote-snapshots/omamobile/device/husky/overlays/gauge-model.dtso
++ generate-husky-nura-remote-changes.sh:120: IFS=
++ generate-husky-nura-remote-changes.sh:120: read -r rel
++ generate-husky-nura-remote-changes.sh:121: [[ -n device/husky/overlays/gnss-bus-test.dtso ]]
++ generate-husky-nura-remote-changes.sh:122: case "$rel" in
++ generate-husky-nura-remote-changes.sh:128: dest=/home/builder/husky-nura-remote-change-set-20261210T114336Z/remote-snapshots/omamobile/device/husky/overlays/gnss-bus-test.dtso
+++ generate-husky-nura-remote-changes.sh:129: dirname /home/builder/husky-nura-remote-change-set-20261210T114336Z/remote-snapshots/omamobile/device/husky/overlays/gnss-bus-test.dtso
++ generate-husky-nura-remote-changes.sh:129: parent=/home/builder/husky-nura-remote-change-set-20261210T114336Z/remote-snapshots/omamobile/device/husky/overlays
++ generate-husky-nura-remote-changes.sh:130: mkdir -p /home/builder/husky-nura-remote-change-set-20261210T114336Z/remote-snapshots/omamobile/device/husky/overlays
++ generate-husky-nura-remote-changes.sh:132: log 'Reading derekross/omamobile@cbd411b37724dd2cb7f6c12674baa1451c2bb8f4:device/husky/overlays/gnss-bus-test.dtso'
+++ generate-husky-nura-remote-changes.sh:19: date -u +%FT%TZ
++ generate-husky-nura-remote-changes.sh:19: printf '[%s] %s\n' 2026-12-10T11:44:04Z 'Reading derekross/omamobile@cbd411b37724dd2cb7f6c12674baa1451c2bb8f4:device/husky/overlays/gnss-bus-test.dtso'
+[2026-12-10T11:44:04Z] Reading derekross/omamobile@cbd411b37724dd2cb7f6c12674baa1451c2bb8f4:device/husky/overlays/gnss-bus-test.dtso
++ generate-husky-nura-remote-changes.sh:133: gh api -H 'Accept: application/vnd.github.raw' 'repos/derekross/omamobile/contents/device/husky/overlays/gnss-bus-test.dtso?ref=cbd411b37724dd2cb7f6c12674baa1451c2bb8f4'
++ generate-husky-nura-remote-changes.sh:137: [[ -s /home/builder/husky-nura-remote-change-set-20261210T114336Z/remote-snapshots/omamobile/device/husky/overlays/gnss-bus-test.dtso ]]
++ generate-husky-nura-remote-changes.sh:140: python3 -c 'import pathlib,sys; sys.exit(0 if b"\0" in pathlib.Path(sys.argv[1]).read_bytes() else 1)' /home/builder/husky-nura-remote-change-set-20261210T114336Z/remote-snapshots/omamobile/device/husky/overlays/gnss-bus-test.dtso
++ generate-husky-nura-remote-changes.sh:120: IFS=
++ generate-husky-nura-remote-changes.sh:120: read -r rel
++ generate-husky-nura-remote-changes.sh:121: [[ -n device/husky/overlays/gnss-pmic-test.dtso ]]
++ generate-husky-nura-remote-changes.sh:122: case "$rel" in
++ generate-husky-nura-remote-changes.sh:128: dest=/home/builder/husky-nura-remote-change-set-20261210T114336Z/remote-snapshots/omamobile/device/husky/overlays/gnss-pmic-test.dtso
+++ generate-husky-nura-remote-changes.sh:129: dirname /home/builder/husky-nura-remote-change-set-20261210T114336Z/remote-snapshots/omamobile/device/husky/overlays/gnss-pmic-test.dtso
++ generate-husky-nura-remote-changes.sh:129: parent=/home/builder/husky-nura-remote-change-set-20261210T114336Z/remote-snapshots/omamobile/device/husky/overlays
++ generate-husky-nura-remote-changes.sh:130: mkdir -p /home/builder/husky-nura-remote-change-set-20261210T114336Z/remote-snapshots/omamobile/device/husky/overlays
++ generate-husky-nura-remote-changes.sh:132: log 'Reading derekross/omamobile@cbd411b37724dd2cb7f6c12674baa1451c2bb8f4:device/husky/overlays/gnss-pmic-test.dtso'
+++ generate-husky-nura-remote-changes.sh:19: date -u +%FT%TZ
++ generate-husky-nura-remote-changes.sh:19: printf '[%s] %s\n' 2026-12-10T11:44:04Z 'Reading derekross/omamobile@cbd411b37724dd2cb7f6c12674baa1451c2bb8f4:device/husky/overlays/gnss-pmic-test.dtso'
+[2026-12-10T11:44:04Z] Reading derekross/omamobile@cbd411b37724dd2cb7f6c12674baa1451c2bb8f4:device/husky/overlays/gnss-pmic-test.dtso
++ generate-husky-nura-remote-changes.sh:133: gh api -H 'Accept: application/vnd.github.raw' 'repos/derekross/omamobile/contents/device/husky/overlays/gnss-pmic-test.dtso?ref=cbd411b37724dd2cb7f6c12674baa1451c2bb8f4'
++ generate-husky-nura-remote-changes.sh:137: [[ -s /home/builder/husky-nura-remote-change-set-20261210T114336Z/remote-snapshots/omamobile/device/husky/overlays/gnss-pmic-test.dtso ]]
++ generate-husky-nura-remote-changes.sh:140: python3 -c 'import pathlib,sys; sys.exit(0 if b"\0" in pathlib.Path(sys.argv[1]).read_bytes() else 1)' /home/builder/husky-nura-remote-change-set-20261210T114336Z/remote-snapshots/omamobile/device/husky/overlays/gnss-pmic-test.dtso
++ generate-husky-nura-remote-changes.sh:120: IFS=
++ generate-husky-nura-remote-changes.sh:120: read -r rel
++ generate-husky-nura-remote-changes.sh:121: [[ -n device/husky/overlays/gnss-test.dtso ]]
++ generate-husky-nura-remote-changes.sh:122: case "$rel" in
++ generate-husky-nura-remote-changes.sh:128: dest=/home/builder/husky-nura-remote-change-set-20261210T114336Z/remote-snapshots/omamobile/device/husky/overlays/gnss-test.dtso
+++ generate-husky-nura-remote-changes.sh:129: dirname /home/builder/husky-nura-remote-change-set-20261210T114336Z/remote-snapshots/omamobile/device/husky/overlays/gnss-test.dtso
++ generate-husky-nura-remote-changes.sh:129: parent=/home/builder/husky-nura-remote-change-set-20261210T114336Z/remote-snapshots/omamobile/device/husky/overlays
++ generate-husky-nura-remote-changes.sh:130: mkdir -p /home/builder/husky-nura-remote-change-set-20261210T114336Z/remote-snapshots/omamobile/device/husky/overlays
++ generate-husky-nura-remote-changes.sh:132: log 'Reading derekross/omamobile@cbd411b37724dd2cb7f6c12674baa1451c2bb8f4:device/husky/overlays/gnss-test.dtso'
+++ generate-husky-nura-remote-changes.sh:19: date -u +%FT%TZ
++ generate-husky-nura-remote-changes.sh:19: printf '[%s] %s\n' 2026-12-10T11:44:05Z 'Reading derekross/omamobile@cbd411b37724dd2cb7f6c12674baa1451c2bb8f4:device/husky/overlays/gnss-test.dtso'
+[2026-12-10T11:44:05Z] Reading derekross/omamobile@cbd411b37724dd2cb7f6c12674baa1451c2bb8f4:device/husky/overlays/gnss-test.dtso
++ generate-husky-nura-remote-changes.sh:133: gh api -H 'Accept: application/vnd.github.raw' 'repos/derekross/omamobile/contents/device/husky/overlays/gnss-test.dtso?ref=cbd411b37724dd2cb7f6c12674baa1451c2bb8f4'
++ generate-husky-nura-remote-changes.sh:137: [[ -s /home/builder/husky-nura-remote-change-set-20261210T114336Z/remote-snapshots/omamobile/device/husky/overlays/gnss-test.dtso ]]
++ generate-husky-nura-remote-changes.sh:140: python3 -c 'import pathlib,sys; sys.exit(0 if b"\0" in pathlib.Path(sys.argv[1]).read_bytes() else 1)' /home/builder/husky-nura-remote-change-set-20261210T114336Z/remote-snapshots/omamobile/device/husky/overlays/gnss-test.dtso
++ generate-husky-nura-remote-changes.sh:120: IFS=
++ generate-husky-nura-remote-changes.sh:120: read -r rel
++ generate-husky-nura-remote-changes.sh:121: [[ -n device/husky/overlays/klog.dtso ]]
++ generate-husky-nura-remote-changes.sh:122: case "$rel" in
++ generate-husky-nura-remote-changes.sh:128: dest=/home/builder/husky-nura-remote-change-set-20261210T114336Z/remote-snapshots/omamobile/device/husky/overlays/klog.dtso
+++ generate-husky-nura-remote-changes.sh:129: dirname /home/builder/husky-nura-remote-change-set-20261210T114336Z/remote-snapshots/omamobile/device/husky/overlays/klog.dtso
++ generate-husky-nura-remote-changes.sh:129: parent=/home/builder/husky-nura-remote-change-set-20261210T114336Z/remote-snapshots/omamobile/device/husky/overlays
++ generate-husky-nura-remote-changes.sh:130: mkdir -p /home/builder/husky-nura-remote-change-set-20261210T114336Z/remote-snapshots/omamobile/device/husky/overlays
++ generate-husky-nura-remote-changes.sh:132: log 'Reading derekross/omamobile@cbd411b37724dd2cb7f6c12674baa1451c2bb8f4:device/husky/overlays/klog.dtso'
+++ generate-husky-nura-remote-changes.sh:19: date -u +%FT%TZ
++ generate-husky-nura-remote-changes.sh:19: printf '[%s] %s\n' 2026-12-10T11:44:05Z 'Reading derekross/omamobile@cbd411b37724dd2cb7f6c12674baa1451c2bb8f4:device/husky/overlays/klog.dtso'
+[2026-12-10T11:44:05Z] Reading derekross/omamobile@cbd411b37724dd2cb7f6c12674baa1451c2bb8f4:device/husky/overlays/klog.dtso
++ generate-husky-nura-remote-changes.sh:133: gh api -H 'Accept: application/vnd.github.raw' 'repos/derekross/omamobile/contents/device/husky/overlays/klog.dtso?ref=cbd411b37724dd2cb7f6c12674baa1451c2bb8f4'
++ generate-husky-nura-remote-changes.sh:137: [[ -s /home/builder/husky-nura-remote-change-set-20261210T114336Z/remote-snapshots/omamobile/device/husky/overlays/klog.dtso ]]
++ generate-husky-nura-remote-changes.sh:140: python3 -c 'import pathlib,sys; sys.exit(0 if b"\0" in pathlib.Path(sys.argv[1]).read_bytes() else 1)' /home/builder/husky-nura-remote-change-set-20261210T114336Z/remote-snapshots/omamobile/device/husky/overlays/klog.dtso
++ generate-husky-nura-remote-changes.sh:120: IFS=
++ generate-husky-nura-remote-changes.sh:120: read -r rel
++ generate-husky-nura-remote-changes.sh:121: [[ -n device/husky/overlays/modem-s1-link.dtso ]]
++ generate-husky-nura-remote-changes.sh:122: case "$rel" in
++ generate-husky-nura-remote-changes.sh:128: dest=/home/builder/husky-nura-remote-change-set-20261210T114336Z/remote-snapshots/omamobile/device/husky/overlays/modem-s1-link.dtso
+++ generate-husky-nura-remote-changes.sh:129: dirname /home/builder/husky-nura-remote-change-set-20261210T114336Z/remote-snapshots/omamobile/device/husky/overlays/modem-s1-link.dtso
++ generate-husky-nura-remote-changes.sh:129: parent=/home/builder/husky-nura-remote-change-set-20261210T114336Z/remote-snapshots/omamobile/device/husky/overlays
++ generate-husky-nura-remote-changes.sh:130: mkdir -p /home/builder/husky-nura-remote-change-set-20261210T114336Z/remote-snapshots/omamobile/device/husky/overlays
++ generate-husky-nura-remote-changes.sh:132: log 'Reading derekross/omamobile@cbd411b37724dd2cb7f6c12674baa1451c2bb8f4:device/husky/overlays/modem-s1-link.dtso'
+++ generate-husky-nura-remote-changes.sh:19: date -u +%FT%TZ
++ generate-husky-nura-remote-changes.sh:19: printf '[%s] %s\n' 2026-12-10T11:44:06Z 'Reading derekross/omamobile@cbd411b37724dd2cb7f6c12674baa1451c2bb8f4:device/husky/overlays/modem-s1-link.dtso'
+[2026-12-10T11:44:06Z] Reading derekross/omamobile@cbd411b37724dd2cb7f6c12674baa1451c2bb8f4:device/husky/overlays/modem-s1-link.dtso
++ generate-husky-nura-remote-changes.sh:133: gh api -H 'Accept: application/vnd.github.raw' 'repos/derekross/omamobile/contents/device/husky/overlays/modem-s1-link.dtso?ref=cbd411b37724dd2cb7f6c12674baa1451c2bb8f4'
++ generate-husky-nura-remote-changes.sh:137: [[ -s /home/builder/husky-nura-remote-change-set-20261210T114336Z/remote-snapshots/omamobile/device/husky/overlays/modem-s1-link.dtso ]]
++ generate-husky-nura-remote-changes.sh:140: python3 -c 'import pathlib,sys; sys.exit(0 if b"\0" in pathlib.Path(sys.argv[1]).read_bytes() else 1)' /home/builder/husky-nura-remote-change-set-20261210T114336Z/remote-snapshots/omamobile/device/husky/overlays/modem-s1-link.dtso
++ generate-husky-nura-remote-changes.sh:120: IFS=
++ generate-husky-nura-remote-changes.sh:120: read -r rel
++ generate-husky-nura-remote-changes.sh:121: [[ -n device/husky/overlays/modem-s2-lines.dtso ]]
++ generate-husky-nura-remote-changes.sh:122: case "$rel" in
++ generate-husky-nura-remote-changes.sh:128: dest=/home/builder/husky-nura-remote-change-set-20261210T114336Z/remote-snapshots/omamobile/device/husky/overlays/modem-s2-lines.dtso
+++ generate-husky-nura-remote-changes.sh:129: dirname /home/builder/husky-nura-remote-change-set-20261210T114336Z/remote-snapshots/omamobile/device/husky/overlays/modem-s2-lines.dtso
++ generate-husky-nura-remote-changes.sh:129: parent=/home/builder/husky-nura-remote-change-set-20261210T114336Z/remote-snapshots/omamobile/device/husky/overlays
++ generate-husky-nura-remote-changes.sh:130: mkdir -p /home/builder/husky-nura-remote-change-set-20261210T114336Z/remote-snapshots/omamobile/device/husky/overlays
++ generate-husky-nura-remote-changes.sh:132: log 'Reading derekross/omamobile@cbd411b37724dd2cb7f6c12674baa1451c2bb8f4:device/husky/overlays/modem-s2-lines.dtso'
+++ generate-husky-nura-remote-changes.sh:19: date -u +%FT%TZ
++ generate-husky-nura-remote-changes.sh:19: printf '[%s] %s\n' 2026-12-10T11:44:06Z 'Reading derekross/omamobile@cbd411b37724dd2cb7f6c12674baa1451c2bb8f4:device/husky/overlays/modem-s2-lines.dtso'
+[2026-12-10T11:44:06Z] Reading derekross/omamobile@cbd411b37724dd2cb7f6c12674baa1451c2bb8f4:device/husky/overlays/modem-s2-lines.dtso
++ generate-husky-nura-remote-changes.sh:133: gh api -H 'Accept: application/vnd.github.raw' 'repos/derekross/omamobile/contents/device/husky/overlays/modem-s2-lines.dtso?ref=cbd411b37724dd2cb7f6c12674baa1451c2bb8f4'
++ generate-husky-nura-remote-changes.sh:137: [[ -s /home/builder/husky-nura-remote-change-set-20261210T114336Z/remote-snapshots/omamobile/device/husky/overlays/modem-s2-lines.dtso ]]
++ generate-husky-nura-remote-changes.sh:140: python3 -c 'import pathlib,sys; sys.exit(0 if b"\0" in pathlib.Path(sys.argv[1]).read_bytes() else 1)' /home/builder/husky-nura-remote-change-set-20261210T114336Z/remote-snapshots/omamobile/device/husky/overlays/modem-s2-lines.dtso
++ generate-husky-nura-remote-changes.sh:120: IFS=
++ generate-husky-nura-remote-changes.sh:120: read -r rel
++ generate-husky-nura-remote-changes.sh:121: [[ -n device/husky/overlays/modem-s4-cpif.dtso ]]
++ generate-husky-nura-remote-changes.sh:122: case "$rel" in
++ generate-husky-nura-remote-changes.sh:128: dest=/home/builder/husky-nura-remote-change-set-20261210T114336Z/remote-snapshots/omamobile/device/husky/overlays/modem-s4-cpif.dtso
+++ generate-husky-nura-remote-changes.sh:129: dirname /home/builder/husky-nura-remote-change-set-20261210T114336Z/remote-snapshots/omamobile/device/husky/overlays/modem-s4-cpif.dtso
++ generate-husky-nura-remote-changes.sh:129: parent=/home/builder/husky-nura-remote-change-set-20261210T114336Z/remote-snapshots/omamobile/device/husky/overlays
++ generate-husky-nura-remote-changes.sh:130: mkdir -p /home/builder/husky-nura-remote-change-set-20261210T114336Z/remote-snapshots/omamobile/device/husky/overlays
++ generate-husky-nura-remote-changes.sh:132: log 'Reading derekross/omamobile@cbd411b37724dd2cb7f6c12674baa1451c2bb8f4:device/husky/overlays/modem-s4-cpif.dtso'
+++ generate-husky-nura-remote-changes.sh:19: date -u +%FT%TZ
++ generate-husky-nura-remote-changes.sh:19: printf '[%s] %s\n' 2026-12-10T11:44:07Z 'Reading derekross/omamobile@cbd411b37724dd2cb7f6c12674baa1451c2bb8f4:device/husky/overlays/modem-s4-cpif.dtso'
+[2026-12-10T11:44:07Z] Reading derekross/omamobile@cbd411b37724dd2cb7f6c12674baa1451c2bb8f4:device/husky/overlays/modem-s4-cpif.dtso
++ generate-husky-nura-remote-changes.sh:133: gh api -H 'Accept: application/vnd.github.raw' 'repos/derekross/omamobile/contents/device/husky/overlays/modem-s4-cpif.dtso?ref=cbd411b37724dd2cb7f6c12674baa1451c2bb8f4'
++ generate-husky-nura-remote-changes.sh:137: [[ -s /home/builder/husky-nura-remote-change-set-20261210T114336Z/remote-snapshots/omamobile/device/husky/overlays/modem-s4-cpif.dtso ]]
++ generate-husky-nura-remote-changes.sh:140: python3 -c 'import pathlib,sys; sys.exit(0 if b"\0" in pathlib.Path(sys.argv[1]).read_bytes() else 1)' /home/builder/husky-nura-remote-change-set-20261210T114336Z/remote-snapshots/omamobile/device/husky/overlays/modem-s4-cpif.dtso
++ generate-husky-nura-remote-changes.sh:120: IFS=
++ generate-husky-nura-remote-changes.sh:120: read -r rel
++ generate-husky-nura-remote-changes.sh:121: [[ -n device/husky/overlays/pack-eeprom-test.dtso ]]
++ generate-husky-nura-remote-changes.sh:122: case "$rel" in
++ generate-husky-nura-remote-changes.sh:128: dest=/home/builder/husky-nura-remote-change-set-20261210T114336Z/remote-snapshots/omamobile/device/husky/overlays/pack-eeprom-test.dtso
+++ generate-husky-nura-remote-changes.sh:129: dirname /home/builder/husky-nura-remote-change-set-20261210T114336Z/remote-snapshots/omamobile/device/husky/overlays/pack-eeprom-test.dtso
++ generate-husky-nura-remote-changes.sh:129: parent=/home/builder/husky-nura-remote-change-set-20261210T114336Z/remote-snapshots/omamobile/device/husky/overlays
++ generate-husky-nura-remote-changes.sh:130: mkdir -p /home/builder/husky-nura-remote-change-set-20261210T114336Z/remote-snapshots/omamobile/device/husky/overlays
++ generate-husky-nura-remote-changes.sh:132: log 'Reading derekross/omamobile@cbd411b37724dd2cb7f6c12674baa1451c2bb8f4:device/husky/overlays/pack-eeprom-test.dtso'
+++ generate-husky-nura-remote-changes.sh:19: date -u +%FT%TZ
++ generate-husky-nura-remote-changes.sh:19: printf '[%s] %s\n' 2026-12-10T11:44:07Z 'Reading derekross/omamobile@cbd411b37724dd2cb7f6c12674baa1451c2bb8f4:device/husky/overlays/pack-eeprom-test.dtso'
+[2026-12-10T11:44:07Z] Reading derekross/omamobile@cbd411b37724dd2cb7f6c12674baa1451c2bb8f4:device/husky/overlays/pack-eeprom-test.dtso
++ generate-husky-nura-remote-changes.sh:133: gh api -H 'Accept: application/vnd.github.raw' 'repos/derekross/omamobile/contents/device/husky/overlays/pack-eeprom-test.dtso?ref=cbd411b37724dd2cb7f6c12674baa1451c2bb8f4'
++ generate-husky-nura-remote-changes.sh:137: [[ -s /home/builder/husky-nura-remote-change-set-20261210T114336Z/remote-snapshots/omamobile/device/husky/overlays/pack-eeprom-test.dtso ]]
++ generate-husky-nura-remote-changes.sh:140: python3 -c 'import pathlib,sys; sys.exit(0 if b"\0" in pathlib.Path(sys.argv[1]).read_bytes() else 1)' /home/builder/husky-nura-remote-change-set-20261210T114336Z/remote-snapshots/omamobile/device/husky/overlays/pack-eeprom-test.dtso
++ generate-husky-nura-remote-changes.sh:120: IFS=
++ generate-husky-nura-remote-changes.sh:120: read -r rel
++ generate-husky-nura-remote-changes.sh:121: [[ -n device/husky/overlays/panic-probe.dtso ]]
++ generate-husky-nura-remote-changes.sh:122: case "$rel" in
++ generate-husky-nura-remote-changes.sh:128: dest=/home/builder/husky-nura-remote-change-set-20261210T114336Z/remote-snapshots/omamobile/device/husky/overlays/panic-probe.dtso
+++ generate-husky-nura-remote-changes.sh:129: dirname /home/builder/husky-nura-remote-change-set-20261210T114336Z/remote-snapshots/omamobile/device/husky/overlays/panic-probe.dtso
++ generate-husky-nura-remote-changes.sh:129: parent=/home/builder/husky-nura-remote-change-set-20261210T114336Z/remote-snapshots/omamobile/device/husky/overlays
++ generate-husky-nura-remote-changes.sh:130: mkdir -p /home/builder/husky-nura-remote-change-set-20261210T114336Z/remote-snapshots/omamobile/device/husky/overlays
++ generate-husky-nura-remote-changes.sh:132: log 'Reading derekross/omamobile@cbd411b37724dd2cb7f6c12674baa1451c2bb8f4:device/husky/overlays/panic-probe.dtso'
+++ generate-husky-nura-remote-changes.sh:19: date -u +%FT%TZ
++ generate-husky-nura-remote-changes.sh:19: printf '[%s] %s\n' 2026-12-10T11:44:08Z 'Reading derekross/omamobile@cbd411b37724dd2cb7f6c12674baa1451c2bb8f4:device/husky/overlays/panic-probe.dtso'
+[2026-12-10T11:44:08Z] Reading derekross/omamobile@cbd411b37724dd2cb7f6c12674baa1451c2bb8f4:device/husky/overlays/panic-probe.dtso
++ generate-husky-nura-remote-changes.sh:133: gh api -H 'Accept: application/vnd.github.raw' 'repos/derekross/omamobile/contents/device/husky/overlays/panic-probe.dtso?ref=cbd411b37724dd2cb7f6c12674baa1451c2bb8f4'
++ generate-husky-nura-remote-changes.sh:137: [[ -s /home/builder/husky-nura-remote-change-set-20261210T114336Z/remote-snapshots/omamobile/device/husky/overlays/panic-probe.dtso ]]
++ generate-husky-nura-remote-changes.sh:140: python3 -c 'import pathlib,sys; sys.exit(0 if b"\0" in pathlib.Path(sys.argv[1]).read_bytes() else 1)' /home/builder/husky-nura-remote-change-set-20261210T114336Z/remote-snapshots/omamobile/device/husky/overlays/panic-probe.dtso
++ generate-husky-nura-remote-changes.sh:120: IFS=
++ generate-husky-nura-remote-changes.sh:120: read -r rel
++ generate-husky-nura-remote-changes.sh:121: [[ -n device/kodiak/BRINGUP-NOTES.md ]]
++ generate-husky-nura-remote-changes.sh:122: case "$rel" in
++ generate-husky-nura-remote-changes.sh:128: dest=/home/builder/husky-nura-remote-change-set-20261210T114336Z/remote-snapshots/omamobile/device/kodiak/BRINGUP-NOTES.md
+++ generate-husky-nura-remote-changes.sh:129: dirname /home/builder/husky-nura-remote-change-set-20261210T114336Z/remote-snapshots/omamobile/device/kodiak/BRINGUP-NOTES.md
++ generate-husky-nura-remote-changes.sh:129: parent=/home/builder/husky-nura-remote-change-set-20261210T114336Z/remote-snapshots/omamobile/device/kodiak
++ generate-husky-nura-remote-changes.sh:130: mkdir -p /home/builder/husky-nura-remote-change-set-20261210T114336Z/remote-snapshots/omamobile/device/kodiak
++ generate-husky-nura-remote-changes.sh:132: log 'Reading derekross/omamobile@cbd411b37724dd2cb7f6c12674baa1451c2bb8f4:device/kodiak/BRINGUP-NOTES.md'
+++ generate-husky-nura-remote-changes.sh:19: date -u +%FT%TZ
++ generate-husky-nura-remote-changes.sh:19: printf '[%s] %s\n' 2026-12-10T11:44:08Z 'Reading derekross/omamobile@cbd411b37724dd2cb7f6c12674baa1451c2bb8f4:device/kodiak/BRINGUP-NOTES.md'
+[2026-12-10T11:44:08Z] Reading derekross/omamobile@cbd411b37724dd2cb7f6c12674baa1451c2bb8f4:device/kodiak/BRINGUP-NOTES.md
++ generate-husky-nura-remote-changes.sh:133: gh api -H 'Accept: application/vnd.github.raw' 'repos/derekross/omamobile/contents/device/kodiak/BRINGUP-NOTES.md?ref=cbd411b37724dd2cb7f6c12674baa1451c2bb8f4'
++ generate-husky-nura-remote-changes.sh:137: [[ -s /home/builder/husky-nura-remote-change-set-20261210T114336Z/remote-snapshots/omamobile/device/kodiak/BRINGUP-NOTES.md ]]
++ generate-husky-nura-remote-changes.sh:140: python3 -c 'import pathlib,sys; sys.exit(0 if b"\0" in pathlib.Path(sys.argv[1]).read_bytes() else 1)' /home/builder/husky-nura-remote-change-set-20261210T114336Z/remote-snapshots/omamobile/device/kodiak/BRINGUP-NOTES.md
++ generate-husky-nura-remote-changes.sh:120: IFS=
++ generate-husky-nura-remote-changes.sh:120: read -r rel
++ generate-husky-nura-remote-changes.sh:121: [[ -n device/kodiak/NOTES.md ]]
++ generate-husky-nura-remote-changes.sh:122: case "$rel" in
++ generate-husky-nura-remote-changes.sh:128: dest=/home/builder/husky-nura-remote-change-set-20261210T114336Z/remote-snapshots/omamobile/device/kodiak/NOTES.md
+++ generate-husky-nura-remote-changes.sh:129: dirname /home/builder/husky-nura-remote-change-set-20261210T114336Z/remote-snapshots/omamobile/device/kodiak/NOTES.md
++ generate-husky-nura-remote-changes.sh:129: parent=/home/builder/husky-nura-remote-change-set-20261210T114336Z/remote-snapshots/omamobile/device/kodiak
++ generate-husky-nura-remote-changes.sh:130: mkdir -p /home/builder/husky-nura-remote-change-set-20261210T114336Z/remote-snapshots/omamobile/device/kodiak
++ generate-husky-nura-remote-changes.sh:132: log 'Reading derekross/omamobile@cbd411b37724dd2cb7f6c12674baa1451c2bb8f4:device/kodiak/NOTES.md'
+++ generate-husky-nura-remote-changes.sh:19: date -u +%FT%TZ
++ generate-husky-nura-remote-changes.sh:19: printf '[%s] %s\n' 2026-12-10T11:44:08Z 'Reading derekross/omamobile@cbd411b37724dd2cb7f6c12674baa1451c2bb8f4:device/kodiak/NOTES.md'
+[2026-12-10T11:44:08Z] Reading derekross/omamobile@cbd411b37724dd2cb7f6c12674baa1451c2bb8f4:device/kodiak/NOTES.md
++ generate-husky-nura-remote-changes.sh:133: gh api -H 'Accept: application/vnd.github.raw' 'repos/derekross/omamobile/contents/device/kodiak/NOTES.md?ref=cbd411b37724dd2cb7f6c12674baa1451c2bb8f4'
++ generate-husky-nura-remote-changes.sh:137: [[ -s /home/builder/husky-nura-remote-change-set-20261210T114336Z/remote-snapshots/omamobile/device/kodiak/NOTES.md ]]
++ generate-husky-nura-remote-changes.sh:140: python3 -c 'import pathlib,sys; sys.exit(0 if b"\0" in pathlib.Path(sys.argv[1]).read_bytes() else 1)' /home/builder/husky-nura-remote-change-set-20261210T114336Z/remote-snapshots/omamobile/device/kodiak/NOTES.md
++ generate-husky-nura-remote-changes.sh:120: IFS=
++ generate-husky-nura-remote-changes.sh:120: read -r rel
++ generate-husky-nura-remote-changes.sh:121: [[ -n device/kodiak/device.conf ]]
++ generate-husky-nura-remote-changes.sh:122: case "$rel" in
++ generate-husky-nura-remote-changes.sh:128: dest=/home/builder/husky-nura-remote-change-set-20261210T114336Z/remote-snapshots/omamobile/device/kodiak/device.conf
+++ generate-husky-nura-remote-changes.sh:129: dirname /home/builder/husky-nura-remote-change-set-20261210T114336Z/remote-snapshots/omamobile/device/kodiak/device.conf
++ generate-husky-nura-remote-changes.sh:129: parent=/home/builder/husky-nura-remote-change-set-20261210T114336Z/remote-snapshots/omamobile/device/kodiak
++ generate-husky-nura-remote-changes.sh:130: mkdir -p /home/builder/husky-nura-remote-change-set-20261210T114336Z/remote-snapshots/omamobile/device/kodiak
++ generate-husky-nura-remote-changes.sh:132: log 'Reading derekross/omamobile@cbd411b37724dd2cb7f6c12674baa1451c2bb8f4:device/kodiak/device.conf'
+++ generate-husky-nura-remote-changes.sh:19: date -u +%FT%TZ
++ generate-husky-nura-remote-changes.sh:19: printf '[%s] %s\n' 2026-12-10T11:44:09Z 'Reading derekross/omamobile@cbd411b37724dd2cb7f6c12674baa1451c2bb8f4:device/kodiak/device.conf'
+[2026-12-10T11:44:09Z] Reading derekross/omamobile@cbd411b37724dd2cb7f6c12674baa1451c2bb8f4:device/kodiak/device.conf
++ generate-husky-nura-remote-changes.sh:133: gh api -H 'Accept: application/vnd.github.raw' 'repos/derekross/omamobile/contents/device/kodiak/device.conf?ref=cbd411b37724dd2cb7f6c12674baa1451c2bb8f4'
++ generate-husky-nura-remote-changes.sh:137: [[ -s /home/builder/husky-nura-remote-change-set-20261210T114336Z/remote-snapshots/omamobile/device/kodiak/device.conf ]]
++ generate-husky-nura-remote-changes.sh:140: python3 -c 'import pathlib,sys; sys.exit(0 if b"\0" in pathlib.Path(sys.argv[1]).read_bytes() else 1)' /home/builder/husky-nura-remote-change-set-20261210T114336Z/remote-snapshots/omamobile/device/kodiak/device.conf
++ generate-husky-nura-remote-changes.sh:120: IFS=
++ generate-husky-nura-remote-changes.sh:120: read -r rel
++ generate-husky-nura-remote-changes.sh:121: [[ -n device/lynx/NOTES.md ]]
++ generate-husky-nura-remote-changes.sh:122: case "$rel" in
++ generate-husky-nura-remote-changes.sh:128: dest=/home/builder/husky-nura-remote-change-set-20261210T114336Z/remote-snapshots/omamobile/device/lynx/NOTES.md
+++ generate-husky-nura-remote-changes.sh:129: dirname /home/builder/husky-nura-remote-change-set-20261210T114336Z/remote-snapshots/omamobile/device/lynx/NOTES.md
++ generate-husky-nura-remote-changes.sh:129: parent=/home/builder/husky-nura-remote-change-set-20261210T114336Z/remote-snapshots/omamobile/device/lynx
++ generate-husky-nura-remote-changes.sh:130: mkdir -p /home/builder/husky-nura-remote-change-set-20261210T114336Z/remote-snapshots/omamobile/device/lynx
++ generate-husky-nura-remote-changes.sh:132: log 'Reading derekross/omamobile@cbd411b37724dd2cb7f6c12674baa1451c2bb8f4:device/lynx/NOTES.md'
+++ generate-husky-nura-remote-changes.sh:19: date -u +%FT%TZ
++ generate-husky-nura-remote-changes.sh:19: printf '[%s] %s\n' 2026-12-10T11:44:09Z 'Reading derekross/omamobile@cbd411b37724dd2cb7f6c12674baa1451c2bb8f4:device/lynx/NOTES.md'
+[2026-12-10T11:44:09Z] Reading derekross/omamobile@cbd411b37724dd2cb7f6c12674baa1451c2bb8f4:device/lynx/NOTES.md
++ generate-husky-nura-remote-changes.sh:133: gh api -H 'Accept: application/vnd.github.raw' 'repos/derekross/omamobile/contents/device/lynx/NOTES.md?ref=cbd411b37724dd2cb7f6c12674baa1451c2bb8f4'
++ generate-husky-nura-remote-changes.sh:137: [[ -s /home/builder/husky-nura-remote-change-set-20261210T114336Z/remote-snapshots/omamobile/device/lynx/NOTES.md ]]
++ generate-husky-nura-remote-changes.sh:140: python3 -c 'import pathlib,sys; sys.exit(0 if b"\0" in pathlib.Path(sys.argv[1]).read_bytes() else 1)' /home/builder/husky-nura-remote-change-set-20261210T114336Z/remote-snapshots/omamobile/device/lynx/NOTES.md
++ generate-husky-nura-remote-changes.sh:120: IFS=
++ generate-husky-nura-remote-changes.sh:120: read -r rel
++ generate-husky-nura-remote-changes.sh:121: [[ -n device/lynx/device.conf ]]
++ generate-husky-nura-remote-changes.sh:122: case "$rel" in
++ generate-husky-nura-remote-changes.sh:128: dest=/home/builder/husky-nura-remote-change-set-20261210T114336Z/remote-snapshots/omamobile/device/lynx/device.conf
+++ generate-husky-nura-remote-changes.sh:129: dirname /home/builder/husky-nura-remote-change-set-20261210T114336Z/remote-snapshots/omamobile/device/lynx/device.conf
++ generate-husky-nura-remote-changes.sh:129: parent=/home/builder/husky-nura-remote-change-set-20261210T114336Z/remote-snapshots/omamobile/device/lynx
++ generate-husky-nura-remote-changes.sh:130: mkdir -p /home/builder/husky-nura-remote-change-set-20261210T114336Z/remote-snapshots/omamobile/device/lynx
++ generate-husky-nura-remote-changes.sh:132: log 'Reading derekross/omamobile@cbd411b37724dd2cb7f6c12674baa1451c2bb8f4:device/lynx/device.conf'
+++ generate-husky-nura-remote-changes.sh:19: date -u +%FT%TZ
++ generate-husky-nura-remote-changes.sh:19: printf '[%s] %s\n' 2026-12-10T11:44:10Z 'Reading derekross/omamobile@cbd411b37724dd2cb7f6c12674baa1451c2bb8f4:device/lynx/device.conf'
+[2026-12-10T11:44:10Z] Reading derekross/omamobile@cbd411b37724dd2cb7f6c12674baa1451c2bb8f4:device/lynx/device.conf
++ generate-husky-nura-remote-changes.sh:133: gh api -H 'Accept: application/vnd.github.raw' 'repos/derekross/omamobile/contents/device/lynx/device.conf?ref=cbd411b37724dd2cb7f6c12674baa1451c2bb8f4'
++ generate-husky-nura-remote-changes.sh:137: [[ -s /home/builder/husky-nura-remote-change-set-20261210T114336Z/remote-snapshots/omamobile/device/lynx/device.conf ]]
++ generate-husky-nura-remote-changes.sh:140: python3 -c 'import pathlib,sys; sys.exit(0 if b"\0" in pathlib.Path(sys.argv[1]).read_bytes() else 1)' /home/builder/husky-nura-remote-change-set-20261210T114336Z/remote-snapshots/omamobile/device/lynx/device.conf
++ generate-husky-nura-remote-changes.sh:120: IFS=
++ generate-husky-nura-remote-changes.sh:120: read -r rel
++ generate-husky-nura-remote-changes.sh:121: [[ -n device/mustang/NOTES.md ]]
++ generate-husky-nura-remote-changes.sh:122: case "$rel" in
++ generate-husky-nura-remote-changes.sh:128: dest=/home/builder/husky-nura-remote-change-set-20261210T114336Z/remote-snapshots/omamobile/device/mustang/NOTES.md
+++ generate-husky-nura-remote-changes.sh:129: dirname /home/builder/husky-nura-remote-change-set-20261210T114336Z/remote-snapshots/omamobile/device/mustang/NOTES.md
++ generate-husky-nura-remote-changes.sh:129: parent=/home/builder/husky-nura-remote-change-set-20261210T114336Z/remote-snapshots/omamobile/device/mustang
++ generate-husky-nura-remote-changes.sh:130: mkdir -p /home/builder/husky-nura-remote-change-set-20261210T114336Z/remote-snapshots/omamobile/device/mustang
++ generate-husky-nura-remote-changes.sh:132: log 'Reading derekross/omamobile@cbd411b37724dd2cb7f6c12674baa1451c2bb8f4:device/mustang/NOTES.md'
+++ generate-husky-nura-remote-changes.sh:19: date -u +%FT%TZ
++ generate-husky-nura-remote-changes.sh:19: printf '[%s] %s\n' 2026-12-10T11:44:10Z 'Reading derekross/omamobile@cbd411b37724dd2cb7f6c12674baa1451c2bb8f4:device/mustang/NOTES.md'
+[2026-12-10T11:44:10Z] Reading derekross/omamobile@cbd411b37724dd2cb7f6c12674baa1451c2bb8f4:device/mustang/NOTES.md
++ generate-husky-nura-remote-changes.sh:133: gh api -H 'Accept: application/vnd.github.raw' 'repos/derekross/omamobile/contents/device/mustang/NOTES.md?ref=cbd411b37724dd2cb7f6c12674baa1451c2bb8f4'
++ generate-husky-nura-remote-changes.sh:137: [[ -s /home/builder/husky-nura-remote-change-set-20261210T114336Z/remote-snapshots/omamobile/device/mustang/NOTES.md ]]
++ generate-husky-nura-remote-changes.sh:140: python3 -c 'import pathlib,sys; sys.exit(0 if b"\0" in pathlib.Path(sys.argv[1]).read_bytes() else 1)' /home/builder/husky-nura-remote-change-set-20261210T114336Z/remote-snapshots/omamobile/device/mustang/NOTES.md
++ generate-husky-nura-remote-changes.sh:120: IFS=
++ generate-husky-nura-remote-changes.sh:120: read -r rel
++ generate-husky-nura-remote-changes.sh:121: [[ -n device/oriole/NOTES.md ]]
++ generate-husky-nura-remote-changes.sh:122: case "$rel" in
++ generate-husky-nura-remote-changes.sh:128: dest=/home/builder/husky-nura-remote-change-set-20261210T114336Z/remote-snapshots/omamobile/device/oriole/NOTES.md
+++ generate-husky-nura-remote-changes.sh:129: dirname /home/builder/husky-nura-remote-change-set-20261210T114336Z/remote-snapshots/omamobile/device/oriole/NOTES.md
++ generate-husky-nura-remote-changes.sh:129: parent=/home/builder/husky-nura-remote-change-set-20261210T114336Z/remote-snapshots/omamobile/device/oriole
++ generate-husky-nura-remote-changes.sh:130: mkdir -p /home/builder/husky-nura-remote-change-set-20261210T114336Z/remote-snapshots/omamobile/device/oriole
++ generate-husky-nura-remote-changes.sh:132: log 'Reading derekross/omamobile@cbd411b37724dd2cb7f6c12674baa1451c2bb8f4:device/oriole/NOTES.md'
+++ generate-husky-nura-remote-changes.sh:19: date -u +%FT%TZ
++ generate-husky-nura-remote-changes.sh:19: printf '[%s] %s\n' 2026-12-10T11:44:11Z 'Reading derekross/omamobile@cbd411b37724dd2cb7f6c12674baa1451c2bb8f4:device/oriole/NOTES.md'
+[2026-12-10T11:44:11Z] Reading derekross/omamobile@cbd411b37724dd2cb7f6c12674baa1451c2bb8f4:device/oriole/NOTES.md
++ generate-husky-nura-remote-changes.sh:133: gh api -H 'Accept: application/vnd.github.raw' 'repos/derekross/omamobile/contents/device/oriole/NOTES.md?ref=cbd411b37724dd2cb7f6c12674baa1451c2bb8f4'
++ generate-husky-nura-remote-changes.sh:137: [[ -s /home/builder/husky-nura-remote-change-set-20261210T114336Z/remote-snapshots/omamobile/device/oriole/NOTES.md ]]
++ generate-husky-nura-remote-changes.sh:140: python3 -c 'import pathlib,sys; sys.exit(0 if b"\0" in pathlib.Path(sys.argv[1]).read_bytes() else 1)' /home/builder/husky-nura-remote-change-set-20261210T114336Z/remote-snapshots/omamobile/device/oriole/NOTES.md
++ generate-husky-nura-remote-changes.sh:120: IFS=
++ generate-husky-nura-remote-changes.sh:120: read -r rel
++ generate-husky-nura-remote-changes.sh:121: [[ -n device/oriole/device.conf ]]
++ generate-husky-nura-remote-changes.sh:122: case "$rel" in
++ generate-husky-nura-remote-changes.sh:128: dest=/home/builder/husky-nura-remote-change-set-20261210T114336Z/remote-snapshots/omamobile/device/oriole/device.conf
+++ generate-husky-nura-remote-changes.sh:129: dirname /home/builder/husky-nura-remote-change-set-20261210T114336Z/remote-snapshots/omamobile/device/oriole/device.conf
++ generate-husky-nura-remote-changes.sh:129: parent=/home/builder/husky-nura-remote-change-set-20261210T114336Z/remote-snapshots/omamobile/device/oriole
++ generate-husky-nura-remote-changes.sh:130: mkdir -p /home/builder/husky-nura-remote-change-set-20261210T114336Z/remote-snapshots/omamobile/device/oriole
++ generate-husky-nura-remote-changes.sh:132: log 'Reading derekross/omamobile@cbd411b37724dd2cb7f6c12674baa1451c2bb8f4:device/oriole/device.conf'
+++ generate-husky-nura-remote-changes.sh:19: date -u +%FT%TZ
++ generate-husky-nura-remote-changes.sh:19: printf '[%s] %s\n' 2026-12-10T11:44:11Z 'Reading derekross/omamobile@cbd411b37724dd2cb7f6c12674baa1451c2bb8f4:device/oriole/device.conf'
+[2026-12-10T11:44:11Z] Reading derekross/omamobile@cbd411b37724dd2cb7f6c12674baa1451c2bb8f4:device/oriole/device.conf
++ generate-husky-nura-remote-changes.sh:133: gh api -H 'Accept: application/vnd.github.raw' 'repos/derekross/omamobile/contents/device/oriole/device.conf?ref=cbd411b37724dd2cb7f6c12674baa1451c2bb8f4'
++ generate-husky-nura-remote-changes.sh:137: [[ -s /home/builder/husky-nura-remote-change-set-20261210T114336Z/remote-snapshots/omamobile/device/oriole/device.conf ]]
++ generate-husky-nura-remote-changes.sh:140: python3 -c 'import pathlib,sys; sys.exit(0 if b"\0" in pathlib.Path(sys.argv[1]).read_bytes() else 1)' /home/builder/husky-nura-remote-change-set-20261210T114336Z/remote-snapshots/omamobile/device/oriole/device.conf
++ generate-husky-nura-remote-changes.sh:120: IFS=
++ generate-husky-nura-remote-changes.sh:120: read -r rel
++ generate-husky-nura-remote-changes.sh:121: [[ -n device/panther/NOTES.md ]]
++ generate-husky-nura-remote-changes.sh:122: case "$rel" in
++ generate-husky-nura-remote-changes.sh:128: dest=/home/builder/husky-nura-remote-change-set-20261210T114336Z/remote-snapshots/omamobile/device/panther/NOTES.md
+++ generate-husky-nura-remote-changes.sh:129: dirname /home/builder/husky-nura-remote-change-set-20261210T114336Z/remote-snapshots/omamobile/device/panther/NOTES.md
++ generate-husky-nura-remote-changes.sh:129: parent=/home/builder/husky-nura-remote-change-set-20261210T114336Z/remote-snapshots/omamobile/device/panther
++ generate-husky-nura-remote-changes.sh:130: mkdir -p /home/builder/husky-nura-remote-change-set-20261210T114336Z/remote-snapshots/omamobile/device/panther
++ generate-husky-nura-remote-changes.sh:132: log 'Reading derekross/omamobile@cbd411b37724dd2cb7f6c12674baa1451c2bb8f4:device/panther/NOTES.md'
+++ generate-husky-nura-remote-changes.sh:19: date -u +%FT%TZ
++ generate-husky-nura-remote-changes.sh:19: printf '[%s] %s\n' 2026-12-10T11:44:12Z 'Reading derekross/omamobile@cbd411b37724dd2cb7f6c12674baa1451c2bb8f4:device/panther/NOTES.md'
+[2026-12-10T11:44:12Z] Reading derekross/omamobile@cbd411b37724dd2cb7f6c12674baa1451c2bb8f4:device/panther/NOTES.md
++ generate-husky-nura-remote-changes.sh:133: gh api -H 'Accept: application/vnd.github.raw' 'repos/derekross/omamobile/contents/device/panther/NOTES.md?ref=cbd411b37724dd2cb7f6c12674baa1451c2bb8f4'
++ generate-husky-nura-remote-changes.sh:137: [[ -s /home/builder/husky-nura-remote-change-set-20261210T114336Z/remote-snapshots/omamobile/device/panther/NOTES.md ]]
++ generate-husky-nura-remote-changes.sh:140: python3 -c 'import pathlib,sys; sys.exit(0 if b"\0" in pathlib.Path(sys.argv[1]).read_bytes() else 1)' /home/builder/husky-nura-remote-change-set-20261210T114336Z/remote-snapshots/omamobile/device/panther/NOTES.md
++ generate-husky-nura-remote-changes.sh:120: IFS=
++ generate-husky-nura-remote-changes.sh:120: read -r rel
++ generate-husky-nura-remote-changes.sh:121: [[ -n device/panther/device.conf ]]
++ generate-husky-nura-remote-changes.sh:122: case "$rel" in
++ generate-husky-nura-remote-changes.sh:128: dest=/home/builder/husky-nura-remote-change-set-20261210T114336Z/remote-snapshots/omamobile/device/panther/device.conf
+++ generate-husky-nura-remote-changes.sh:129: dirname /home/builder/husky-nura-remote-change-set-20261210T114336Z/remote-snapshots/omamobile/device/panther/device.conf
++ generate-husky-nura-remote-changes.sh:129: parent=/home/builder/husky-nura-remote-change-set-20261210T114336Z/remote-snapshots/omamobile/device/panther
++ generate-husky-nura-remote-changes.sh:130: mkdir -p /home/builder/husky-nura-remote-change-set-20261210T114336Z/remote-snapshots/omamobile/device/panther
++ generate-husky-nura-remote-changes.sh:132: log 'Reading derekross/omamobile@cbd411b37724dd2cb7f6c12674baa1451c2bb8f4:device/panther/device.conf'
+++ generate-husky-nura-remote-changes.sh:19: date -u +%FT%TZ
++ generate-husky-nura-remote-changes.sh:19: printf '[%s] %s\n' 2026-12-10T11:44:12Z 'Reading derekross/omamobile@cbd411b37724dd2cb7f6c12674baa1451c2bb8f4:device/panther/device.conf'
+[2026-12-10T11:44:12Z] Reading derekross/omamobile@cbd411b37724dd2cb7f6c12674baa1451c2bb8f4:device/panther/device.conf
++ generate-husky-nura-remote-changes.sh:133: gh api -H 'Accept: application/vnd.github.raw' 'repos/derekross/omamobile/contents/device/panther/device.conf?ref=cbd411b37724dd2cb7f6c12674baa1451c2bb8f4'
++ generate-husky-nura-remote-changes.sh:137: [[ -s /home/builder/husky-nura-remote-change-set-20261210T114336Z/remote-snapshots/omamobile/device/panther/device.conf ]]
++ generate-husky-nura-remote-changes.sh:140: python3 -c 'import pathlib,sys; sys.exit(0 if b"\0" in pathlib.Path(sys.argv[1]).read_bytes() else 1)' /home/builder/husky-nura-remote-change-set-20261210T114336Z/remote-snapshots/omamobile/device/panther/device.conf
++ generate-husky-nura-remote-changes.sh:120: IFS=
++ generate-husky-nura-remote-changes.sh:120: read -r rel
++ generate-husky-nura-remote-changes.sh:121: [[ -n device/r8q/NOTES.md ]]
++ generate-husky-nura-remote-changes.sh:122: case "$rel" in
++ generate-husky-nura-remote-changes.sh:128: dest=/home/builder/husky-nura-remote-change-set-20261210T114336Z/remote-snapshots/omamobile/device/r8q/NOTES.md
+++ generate-husky-nura-remote-changes.sh:129: dirname /home/builder/husky-nura-remote-change-set-20261210T114336Z/remote-snapshots/omamobile/device/r8q/NOTES.md
++ generate-husky-nura-remote-changes.sh:129: parent=/home/builder/husky-nura-remote-change-set-20261210T114336Z/remote-snapshots/omamobile/device/r8q
++ generate-husky-nura-remote-changes.sh:130: mkdir -p /home/builder/husky-nura-remote-change-set-20261210T114336Z/remote-snapshots/omamobile/device/r8q
++ generate-husky-nura-remote-changes.sh:132: log 'Reading derekross/omamobile@cbd411b37724dd2cb7f6c12674baa1451c2bb8f4:device/r8q/NOTES.md'
+++ generate-husky-nura-remote-changes.sh:19: date -u +%FT%TZ
++ generate-husky-nura-remote-changes.sh:19: printf '[%s] %s\n' 2026-12-10T11:44:13Z 'Reading derekross/omamobile@cbd411b37724dd2cb7f6c12674baa1451c2bb8f4:device/r8q/NOTES.md'
+[2026-12-10T11:44:13Z] Reading derekross/omamobile@cbd411b37724dd2cb7f6c12674baa1451c2bb8f4:device/r8q/NOTES.md
++ generate-husky-nura-remote-changes.sh:133: gh api -H 'Accept: application/vnd.github.raw' 'repos/derekross/omamobile/contents/device/r8q/NOTES.md?ref=cbd411b37724dd2cb7f6c12674baa1451c2bb8f4'
++ generate-husky-nura-remote-changes.sh:137: [[ -s /home/builder/husky-nura-remote-change-set-20261210T114336Z/remote-snapshots/omamobile/device/r8q/NOTES.md ]]
++ generate-husky-nura-remote-changes.sh:140: python3 -c 'import pathlib,sys; sys.exit(0 if b"\0" in pathlib.Path(sys.argv[1]).read_bytes() else 1)' /home/builder/husky-nura-remote-change-set-20261210T114336Z/remote-snapshots/omamobile/device/r8q/NOTES.md
++ generate-husky-nura-remote-changes.sh:120: IFS=
++ generate-husky-nura-remote-changes.sh:120: read -r rel
++ generate-husky-nura-remote-changes.sh:121: [[ -n device/r8q/device.conf ]]
++ generate-husky-nura-remote-changes.sh:122: case "$rel" in
++ generate-husky-nura-remote-changes.sh:128: dest=/home/builder/husky-nura-remote-change-set-20261210T114336Z/remote-snapshots/omamobile/device/r8q/device.conf
+++ generate-husky-nura-remote-changes.sh:129: dirname /home/builder/husky-nura-remote-change-set-20261210T114336Z/remote-snapshots/omamobile/device/r8q/device.conf
++ generate-husky-nura-remote-changes.sh:129: parent=/home/builder/husky-nura-remote-change-set-20261210T114336Z/remote-snapshots/omamobile/device/r8q
++ generate-husky-nura-remote-changes.sh:130: mkdir -p /home/builder/husky-nura-remote-change-set-20261210T114336Z/remote-snapshots/omamobile/device/r8q
++ generate-husky-nura-remote-changes.sh:132: log 'Reading derekross/omamobile@cbd411b37724dd2cb7f6c12674baa1451c2bb8f4:device/r8q/device.conf'
+++ generate-husky-nura-remote-changes.sh:19: date -u +%FT%TZ
++ generate-husky-nura-remote-changes.sh:19: printf '[%s] %s\n' 2026-12-10T11:44:13Z 'Reading derekross/omamobile@cbd411b37724dd2cb7f6c12674baa1451c2bb8f4:device/r8q/device.conf'
+[2026-12-10T11:44:13Z] Reading derekross/omamobile@cbd411b37724dd2cb7f6c12674baa1451c2bb8f4:device/r8q/device.conf
++ generate-husky-nura-remote-changes.sh:133: gh api -H 'Accept: application/vnd.github.raw' 'repos/derekross/omamobile/contents/device/r8q/device.conf?ref=cbd411b37724dd2cb7f6c12674baa1451c2bb8f4'
++ generate-husky-nura-remote-changes.sh:137: [[ -s /home/builder/husky-nura-remote-change-set-20261210T114336Z/remote-snapshots/omamobile/device/r8q/device.conf ]]
++ generate-husky-nura-remote-changes.sh:140: python3 -c 'import pathlib,sys; sys.exit(0 if b"\0" in pathlib.Path(sys.argv[1]).read_bytes() else 1)' /home/builder/husky-nura-remote-change-set-20261210T114336Z/remote-snapshots/omamobile/device/r8q/device.conf
++ generate-husky-nura-remote-changes.sh:120: IFS=
++ generate-husky-nura-remote-changes.sh:120: read -r rel
++ generate-husky-nura-remote-changes.sh:121: [[ -n device/raven/NOTES.md ]]
++ generate-husky-nura-remote-changes.sh:122: case "$rel" in
++ generate-husky-nura-remote-changes.sh:128: dest=/home/builder/husky-nura-remote-change-set-20261210T114336Z/remote-snapshots/omamobile/device/raven/NOTES.md
+++ generate-husky-nura-remote-changes.sh:129: dirname /home/builder/husky-nura-remote-change-set-20261210T114336Z/remote-snapshots/omamobile/device/raven/NOTES.md
++ generate-husky-nura-remote-changes.sh:129: parent=/home/builder/husky-nura-remote-change-set-20261210T114336Z/remote-snapshots/omamobile/device/raven
++ generate-husky-nura-remote-changes.sh:130: mkdir -p /home/builder/husky-nura-remote-change-set-20261210T114336Z/remote-snapshots/omamobile/device/raven
++ generate-husky-nura-remote-changes.sh:132: log 'Reading derekross/omamobile@cbd411b37724dd2cb7f6c12674baa1451c2bb8f4:device/raven/NOTES.md'
+++ generate-husky-nura-remote-changes.sh:19: date -u +%FT%TZ
++ generate-husky-nura-remote-changes.sh:19: printf '[%s] %s\n' 2026-12-10T11:44:14Z 'Reading derekross/omamobile@cbd411b37724dd2cb7f6c12674baa1451c2bb8f4:device/raven/NOTES.md'
+[2026-12-10T11:44:14Z] Reading derekross/omamobile@cbd411b37724dd2cb7f6c12674baa1451c2bb8f4:device/raven/NOTES.md
++ generate-husky-nura-remote-changes.sh:133: gh api -H 'Accept: application/vnd.github.raw' 'repos/derekross/omamobile/contents/device/raven/NOTES.md?ref=cbd411b37724dd2cb7f6c12674baa1451c2bb8f4'
++ generate-husky-nura-remote-changes.sh:137: [[ -s /home/builder/husky-nura-remote-change-set-20261210T114336Z/remote-snapshots/omamobile/device/raven/NOTES.md ]]
++ generate-husky-nura-remote-changes.sh:140: python3 -c 'import pathlib,sys; sys.exit(0 if b"\0" in pathlib.Path(sys.argv[1]).read_bytes() else 1)' /home/builder/husky-nura-remote-change-set-20261210T114336Z/remote-snapshots/omamobile/device/raven/NOTES.md
++ generate-husky-nura-remote-changes.sh:120: IFS=
++ generate-husky-nura-remote-changes.sh:120: read -r rel
++ generate-husky-nura-remote-changes.sh:121: [[ -n device/raven/device.conf ]]
++ generate-husky-nura-remote-changes.sh:122: case "$rel" in
++ generate-husky-nura-remote-changes.sh:128: dest=/home/builder/husky-nura-remote-change-set-20261210T114336Z/remote-snapshots/omamobile/device/raven/device.conf
+++ generate-husky-nura-remote-changes.sh:129: dirname /home/builder/husky-nura-remote-change-set-20261210T114336Z/remote-snapshots/omamobile/device/raven/device.conf
++ generate-husky-nura-remote-changes.sh:129: parent=/home/builder/husky-nura-remote-change-set-20261210T114336Z/remote-snapshots/omamobile/device/raven
++ generate-husky-nura-remote-changes.sh:130: mkdir -p /home/builder/husky-nura-remote-change-set-20261210T114336Z/remote-snapshots/omamobile/device/raven
++ generate-husky-nura-remote-changes.sh:132: log 'Reading derekross/omamobile@cbd411b37724dd2cb7f6c12674baa1451c2bb8f4:device/raven/device.conf'
+++ generate-husky-nura-remote-changes.sh:19: date -u +%FT%TZ
++ generate-husky-nura-remote-changes.sh:19: printf '[%s] %s\n' 2026-12-10T11:44:14Z 'Reading derekross/omamobile@cbd411b37724dd2cb7f6c12674baa1451c2bb8f4:device/raven/device.conf'
+[2026-12-10T11:44:14Z] Reading derekross/omamobile@cbd411b37724dd2cb7f6c12674baa1451c2bb8f4:device/raven/device.conf
++ generate-husky-nura-remote-changes.sh:133: gh api -H 'Accept: application/vnd.github.raw' 'repos/derekross/omamobile/contents/device/raven/device.conf?ref=cbd411b37724dd2cb7f6c12674baa1451c2bb8f4'
++ generate-husky-nura-remote-changes.sh:137: [[ -s /home/builder/husky-nura-remote-change-set-20261210T114336Z/remote-snapshots/omamobile/device/raven/device.conf ]]
++ generate-husky-nura-remote-changes.sh:140: python3 -c 'import pathlib,sys; sys.exit(0 if b"\0" in pathlib.Path(sys.argv[1]).read_bytes() else 1)' /home/builder/husky-nura-remote-change-set-20261210T114336Z/remote-snapshots/omamobile/device/raven/device.conf
++ generate-husky-nura-remote-changes.sh:120: IFS=
++ generate-husky-nura-remote-changes.sh:120: read -r rel
++ generate-husky-nura-remote-changes.sh:121: [[ -n device/spacewar/NOTES.md ]]
++ generate-husky-nura-remote-changes.sh:122: case "$rel" in
++ generate-husky-nura-remote-changes.sh:128: dest=/home/builder/husky-nura-remote-change-set-20261210T114336Z/remote-snapshots/omamobile/device/spacewar/NOTES.md
+++ generate-husky-nura-remote-changes.sh:129: dirname /home/builder/husky-nura-remote-change-set-20261210T114336Z/remote-snapshots/omamobile/device/spacewar/NOTES.md
++ generate-husky-nura-remote-changes.sh:129: parent=/home/builder/husky-nura-remote-change-set-20261210T114336Z/remote-snapshots/omamobile/device/spacewar
++ generate-husky-nura-remote-changes.sh:130: mkdir -p /home/builder/husky-nura-remote-change-set-20261210T114336Z/remote-snapshots/omamobile/device/spacewar
++ generate-husky-nura-remote-changes.sh:132: log 'Reading derekross/omamobile@cbd411b37724dd2cb7f6c12674baa1451c2bb8f4:device/spacewar/NOTES.md'
+++ generate-husky-nura-remote-changes.sh:19: date -u +%FT%TZ
++ generate-husky-nura-remote-changes.sh:19: printf '[%s] %s\n' 2026-12-10T11:44:15Z 'Reading derekross/omamobile@cbd411b37724dd2cb7f6c12674baa1451c2bb8f4:device/spacewar/NOTES.md'
+[2026-12-10T11:44:15Z] Reading derekross/omamobile@cbd411b37724dd2cb7f6c12674baa1451c2bb8f4:device/spacewar/NOTES.md
++ generate-husky-nura-remote-changes.sh:133: gh api -H 'Accept: application/vnd.github.raw' 'repos/derekross/omamobile/contents/device/spacewar/NOTES.md?ref=cbd411b37724dd2cb7f6c12674baa1451c2bb8f4'
++ generate-husky-nura-remote-changes.sh:137: [[ -s /home/builder/husky-nura-remote-change-set-20261210T114336Z/remote-snapshots/omamobile/device/spacewar/NOTES.md ]]
++ generate-husky-nura-remote-changes.sh:140: python3 -c 'import pathlib,sys; sys.exit(0 if b"\0" in pathlib.Path(sys.argv[1]).read_bytes() else 1)' /home/builder/husky-nura-remote-change-set-20261210T114336Z/remote-snapshots/omamobile/device/spacewar/NOTES.md
++ generate-husky-nura-remote-changes.sh:120: IFS=
++ generate-husky-nura-remote-changes.sh:120: read -r rel
++ generate-husky-nura-remote-changes.sh:121: [[ -n device/tegu/NOTES.md ]]
++ generate-husky-nura-remote-changes.sh:122: case "$rel" in
++ generate-husky-nura-remote-changes.sh:128: dest=/home/builder/husky-nura-remote-change-set-20261210T114336Z/remote-snapshots/omamobile/device/tegu/NOTES.md
+++ generate-husky-nura-remote-changes.sh:129: dirname /home/builder/husky-nura-remote-change-set-20261210T114336Z/remote-snapshots/omamobile/device/tegu/NOTES.md
++ generate-husky-nura-remote-changes.sh:129: parent=/home/builder/husky-nura-remote-change-set-20261210T114336Z/remote-snapshots/omamobile/device/tegu
++ generate-husky-nura-remote-changes.sh:130: mkdir -p /home/builder/husky-nura-remote-change-set-20261210T114336Z/remote-snapshots/omamobile/device/tegu
++ generate-husky-nura-remote-changes.sh:132: log 'Reading derekross/omamobile@cbd411b37724dd2cb7f6c12674baa1451c2bb8f4:device/tegu/NOTES.md'
+++ generate-husky-nura-remote-changes.sh:19: date -u +%FT%TZ
++ generate-husky-nura-remote-changes.sh:19: printf '[%s] %s\n' 2026-12-10T11:44:15Z 'Reading derekross/omamobile@cbd411b37724dd2cb7f6c12674baa1451c2bb8f4:device/tegu/NOTES.md'
+[2026-12-10T11:44:15Z] Reading derekross/omamobile@cbd411b37724dd2cb7f6c12674baa1451c2bb8f4:device/tegu/NOTES.md
++ generate-husky-nura-remote-changes.sh:133: gh api -H 'Accept: application/vnd.github.raw' 'repos/derekross/omamobile/contents/device/tegu/NOTES.md?ref=cbd411b37724dd2cb7f6c12674baa1451c2bb8f4'
++ generate-husky-nura-remote-changes.sh:137: [[ -s /home/builder/husky-nura-remote-change-set-20261210T114336Z/remote-snapshots/omamobile/device/tegu/NOTES.md ]]
++ generate-husky-nura-remote-changes.sh:140: python3 -c 'import pathlib,sys; sys.exit(0 if b"\0" in pathlib.Path(sys.argv[1]).read_bytes() else 1)' /home/builder/husky-nura-remote-change-set-20261210T114336Z/remote-snapshots/omamobile/device/tegu/NOTES.md
++ generate-husky-nura-remote-changes.sh:120: IFS=
++ generate-husky-nura-remote-changes.sh:120: read -r rel
++ generate-husky-nura-remote-changes.sh:121: [[ -n device/tegu/device.conf ]]
++ generate-husky-nura-remote-changes.sh:122: case "$rel" in
++ generate-husky-nura-remote-changes.sh:128: dest=/home/builder/husky-nura-remote-change-set-20261210T114336Z/remote-snapshots/omamobile/device/tegu/device.conf
+++ generate-husky-nura-remote-changes.sh:129: dirname /home/builder/husky-nura-remote-change-set-20261210T114336Z/remote-snapshots/omamobile/device/tegu/device.conf
++ generate-husky-nura-remote-changes.sh:129: parent=/home/builder/husky-nura-remote-change-set-20261210T114336Z/remote-snapshots/omamobile/device/tegu
++ generate-husky-nura-remote-changes.sh:130: mkdir -p /home/builder/husky-nura-remote-change-set-20261210T114336Z/remote-snapshots/omamobile/device/tegu
++ generate-husky-nura-remote-changes.sh:132: log 'Reading derekross/omamobile@cbd411b37724dd2cb7f6c12674baa1451c2bb8f4:device/tegu/device.conf'
+++ generate-husky-nura-remote-changes.sh:19: date -u +%FT%TZ
++ generate-husky-nura-remote-changes.sh:19: printf '[%s] %s\n' 2026-12-10T11:44:16Z 'Reading derekross/omamobile@cbd411b37724dd2cb7f6c12674baa1451c2bb8f4:device/tegu/device.conf'
+[2026-12-10T11:44:16Z] Reading derekross/omamobile@cbd411b37724dd2cb7f6c12674baa1451c2bb8f4:device/tegu/device.conf
++ generate-husky-nura-remote-changes.sh:133: gh api -H 'Accept: application/vnd.github.raw' 'repos/derekross/omamobile/contents/device/tegu/device.conf?ref=cbd411b37724dd2cb7f6c12674baa1451c2bb8f4'
++ generate-husky-nura-remote-changes.sh:137: [[ -s /home/builder/husky-nura-remote-change-set-20261210T114336Z/remote-snapshots/omamobile/device/tegu/device.conf ]]
++ generate-husky-nura-remote-changes.sh:140: python3 -c 'import pathlib,sys; sys.exit(0 if b"\0" in pathlib.Path(sys.argv[1]).read_bytes() else 1)' /home/builder/husky-nura-remote-change-set-20261210T114336Z/remote-snapshots/omamobile/device/tegu/device.conf
++ generate-husky-nura-remote-changes.sh:120: IFS=
++ generate-husky-nura-remote-changes.sh:120: read -r rel
++ generate-husky-nura-remote-changes.sh:121: [[ -n docs/RELEASES.md ]]
++ generate-husky-nura-remote-changes.sh:122: case "$rel" in
++ generate-husky-nura-remote-changes.sh:128: dest=/home/builder/husky-nura-remote-change-set-20261210T114336Z/remote-snapshots/omamobile/docs/RELEASES.md
+++ generate-husky-nura-remote-changes.sh:129: dirname /home/builder/husky-nura-remote-change-set-20261210T114336Z/remote-snapshots/omamobile/docs/RELEASES.md
++ generate-husky-nura-remote-changes.sh:129: parent=/home/builder/husky-nura-remote-change-set-20261210T114336Z/remote-snapshots/omamobile/docs
++ generate-husky-nura-remote-changes.sh:130: mkdir -p /home/builder/husky-nura-remote-change-set-20261210T114336Z/remote-snapshots/omamobile/docs
++ generate-husky-nura-remote-changes.sh:132: log 'Reading derekross/omamobile@cbd411b37724dd2cb7f6c12674baa1451c2bb8f4:docs/RELEASES.md'
+++ generate-husky-nura-remote-changes.sh:19: date -u +%FT%TZ
++ generate-husky-nura-remote-changes.sh:19: printf '[%s] %s\n' 2026-12-10T11:44:17Z 'Reading derekross/omamobile@cbd411b37724dd2cb7f6c12674baa1451c2bb8f4:docs/RELEASES.md'
+[2026-12-10T11:44:17Z] Reading derekross/omamobile@cbd411b37724dd2cb7f6c12674baa1451c2bb8f4:docs/RELEASES.md
++ generate-husky-nura-remote-changes.sh:133: gh api -H 'Accept: application/vnd.github.raw' 'repos/derekross/omamobile/contents/docs/RELEASES.md?ref=cbd411b37724dd2cb7f6c12674baa1451c2bb8f4'
++ generate-husky-nura-remote-changes.sh:137: [[ -s /home/builder/husky-nura-remote-change-set-20261210T114336Z/remote-snapshots/omamobile/docs/RELEASES.md ]]
++ generate-husky-nura-remote-changes.sh:140: python3 -c 'import pathlib,sys; sys.exit(0 if b"\0" in pathlib.Path(sys.argv[1]).read_bytes() else 1)' /home/builder/husky-nura-remote-change-set-20261210T114336Z/remote-snapshots/omamobile/docs/RELEASES.md
++ generate-husky-nura-remote-changes.sh:120: IFS=
++ generate-husky-nura-remote-changes.sh:120: read -r rel
++ generate-husky-nura-remote-changes.sh:121: [[ -n initramfs/init ]]
++ generate-husky-nura-remote-changes.sh:122: case "$rel" in
++ generate-husky-nura-remote-changes.sh:128: dest=/home/builder/husky-nura-remote-change-set-20261210T114336Z/remote-snapshots/omamobile/initramfs/init
+++ generate-husky-nura-remote-changes.sh:129: dirname /home/builder/husky-nura-remote-change-set-20261210T114336Z/remote-snapshots/omamobile/initramfs/init
++ generate-husky-nura-remote-changes.sh:129: parent=/home/builder/husky-nura-remote-change-set-20261210T114336Z/remote-snapshots/omamobile/initramfs
++ generate-husky-nura-remote-changes.sh:130: mkdir -p /home/builder/husky-nura-remote-change-set-20261210T114336Z/remote-snapshots/omamobile/initramfs
++ generate-husky-nura-remote-changes.sh:132: log 'Reading derekross/omamobile@cbd411b37724dd2cb7f6c12674baa1451c2bb8f4:initramfs/init'
+++ generate-husky-nura-remote-changes.sh:19: date -u +%FT%TZ
++ generate-husky-nura-remote-changes.sh:19: printf '[%s] %s\n' 2026-12-10T11:44:17Z 'Reading derekross/omamobile@cbd411b37724dd2cb7f6c12674baa1451c2bb8f4:initramfs/init'
+[2026-12-10T11:44:17Z] Reading derekross/omamobile@cbd411b37724dd2cb7f6c12674baa1451c2bb8f4:initramfs/init
++ generate-husky-nura-remote-changes.sh:133: gh api -H 'Accept: application/vnd.github.raw' 'repos/derekross/omamobile/contents/initramfs/init?ref=cbd411b37724dd2cb7f6c12674baa1451c2bb8f4'
++ generate-husky-nura-remote-changes.sh:137: [[ -s /home/builder/husky-nura-remote-change-set-20261210T114336Z/remote-snapshots/omamobile/initramfs/init ]]
++ generate-husky-nura-remote-changes.sh:140: python3 -c 'import pathlib,sys; sys.exit(0 if b"\0" in pathlib.Path(sys.argv[1]).read_bytes() else 1)' /home/builder/husky-nura-remote-change-set-20261210T114336Z/remote-snapshots/omamobile/initramfs/init
++ generate-husky-nura-remote-changes.sh:120: IFS=
++ generate-husky-nura-remote-changes.sh:120: read -r rel
++ generate-husky-nura-remote-changes.sh:149: fetch_snapshot mikethi/pmos-linux-postmarketos-zumapro d837ea0e2f0d849fb02258ea29d25aae775c8821 /home/builder/husky-nura-remote-change-set-20261210T114336Z/nura-selected-paths.txt /home/builder/husky-nura-remote-change-set-20261210T114336Z/remote-snapshots/nura
++ generate-husky-nura-remote-changes.sh:117: local repo=mikethi/pmos-linux-postmarketos-zumapro sha=d837ea0e2f0d849fb02258ea29d25aae775c8821 list=/home/builder/husky-nura-remote-change-set-20261210T114336Z/nura-selected-paths.txt destroot=/home/builder/husky-nura-remote-change-set-20261210T114336Z/remote-snapshots/nura
++ generate-husky-nura-remote-changes.sh:118: local rel dest parent
++ generate-husky-nura-remote-changes.sh:120: IFS=
++ generate-husky-nura-remote-changes.sh:120: read -r rel
++ generate-husky-nura-remote-changes.sh:121: [[ -n config-postmarketos-zumapro.aarch64 ]]
++ generate-husky-nura-remote-changes.sh:122: case "$rel" in
++ generate-husky-nura-remote-changes.sh:128: dest=/home/builder/husky-nura-remote-change-set-20261210T114336Z/remote-snapshots/nura/config-postmarketos-zumapro.aarch64
+++ generate-husky-nura-remote-changes.sh:129: dirname /home/builder/husky-nura-remote-change-set-20261210T114336Z/remote-snapshots/nura/config-postmarketos-zumapro.aarch64
++ generate-husky-nura-remote-changes.sh:129: parent=/home/builder/husky-nura-remote-change-set-20261210T114336Z/remote-snapshots/nura
++ generate-husky-nura-remote-changes.sh:130: mkdir -p /home/builder/husky-nura-remote-change-set-20261210T114336Z/remote-snapshots/nura
++ generate-husky-nura-remote-changes.sh:132: log 'Reading mikethi/pmos-linux-postmarketos-zumapro@d837ea0e2f0d849fb02258ea29d25aae775c8821:config-postmarketos-zumapro.aarch64'
+++ generate-husky-nura-remote-changes.sh:19: date -u +%FT%TZ
++ generate-husky-nura-remote-changes.sh:19: printf '[%s] %s\n' 2026-12-10T11:44:18Z 'Reading mikethi/pmos-linux-postmarketos-zumapro@d837ea0e2f0d849fb02258ea29d25aae775c8821:config-postmarketos-zumapro.aarch64'
+[2026-12-10T11:44:18Z] Reading mikethi/pmos-linux-postmarketos-zumapro@d837ea0e2f0d849fb02258ea29d25aae775c8821:config-postmarketos-zumapro.aarch64
++ generate-husky-nura-remote-changes.sh:133: gh api -H 'Accept: application/vnd.github.raw' 'repos/mikethi/pmos-linux-postmarketos-zumapro/contents/config-postmarketos-zumapro.aarch64?ref=d837ea0e2f0d849fb02258ea29d25aae775c8821'
++ generate-husky-nura-remote-changes.sh:137: [[ -s /home/builder/husky-nura-remote-change-set-20261210T114336Z/remote-snapshots/nura/config-postmarketos-zumapro.aarch64 ]]
++ generate-husky-nura-remote-changes.sh:140: python3 -c 'import pathlib,sys; sys.exit(0 if b"\0" in pathlib.Path(sys.argv[1]).read_bytes() else 1)' /home/builder/husky-nura-remote-change-set-20261210T114336Z/remote-snapshots/nura/config-postmarketos-zumapro.aarch64
++ generate-husky-nura-remote-changes.sh:120: IFS=
++ generate-husky-nura-remote-changes.sh:120: read -r rel
++ generate-husky-nura-remote-changes.sh:121: [[ -n husky.dts ]]
++ generate-husky-nura-remote-changes.sh:122: case "$rel" in
++ generate-husky-nura-remote-changes.sh:128: dest=/home/builder/husky-nura-remote-change-set-20261210T114336Z/remote-snapshots/nura/husky.dts
+++ generate-husky-nura-remote-changes.sh:129: dirname /home/builder/husky-nura-remote-change-set-20261210T114336Z/remote-snapshots/nura/husky.dts
++ generate-husky-nura-remote-changes.sh:129: parent=/home/builder/husky-nura-remote-change-set-20261210T114336Z/remote-snapshots/nura
++ generate-husky-nura-remote-changes.sh:130: mkdir -p /home/builder/husky-nura-remote-change-set-20261210T114336Z/remote-snapshots/nura
++ generate-husky-nura-remote-changes.sh:132: log 'Reading mikethi/pmos-linux-postmarketos-zumapro@d837ea0e2f0d849fb02258ea29d25aae775c8821:husky.dts'
+++ generate-husky-nura-remote-changes.sh:19: date -u +%FT%TZ
++ generate-husky-nura-remote-changes.sh:19: printf '[%s] %s\n' 2026-12-10T11:44:19Z 'Reading mikethi/pmos-linux-postmarketos-zumapro@d837ea0e2f0d849fb02258ea29d25aae775c8821:husky.dts'
+[2026-12-10T11:44:19Z] Reading mikethi/pmos-linux-postmarketos-zumapro@d837ea0e2f0d849fb02258ea29d25aae775c8821:husky.dts
++ generate-husky-nura-remote-changes.sh:133: gh api -H 'Accept: application/vnd.github.raw' 'repos/mikethi/pmos-linux-postmarketos-zumapro/contents/husky.dts?ref=d837ea0e2f0d849fb02258ea29d25aae775c8821'
++ generate-husky-nura-remote-changes.sh:137: [[ -s /home/builder/husky-nura-remote-change-set-20261210T114336Z/remote-snapshots/nura/husky.dts ]]
++ generate-husky-nura-remote-changes.sh:140: python3 -c 'import pathlib,sys; sys.exit(0 if b"\0" in pathlib.Path(sys.argv[1]).read_bytes() else 1)' /home/builder/husky-nura-remote-change-set-20261210T114336Z/remote-snapshots/nura/husky.dts
++ generate-husky-nura-remote-changes.sh:120: IFS=
++ generate-husky-nura-remote-changes.sh:120: read -r rel
++ generate-husky-nura-remote-changes.sh:154: cd /home/builder/husky-nura-remote-change-set-20261210T114336Z/remote-snapshots
++ generate-husky-nura-remote-changes.sh:156: sort -z
++ generate-husky-nura-remote-changes.sh:155: find omamobile nura -type f -print0
++ generate-husky-nura-remote-changes.sh:157: xargs -0 -r sha256sum
++ generate-husky-nura-remote-changes.sh:162: rg -n -i 'UFS_RW|UFS_RW_LUNS|androidboot\.slot_suffix|/proc/bootconfig|/proc/cmdline|blockdev|/sys/block/sd|/dev/sd|switch_root|run-init|userdata|boot_b|init_boot_b|vendor_boot_b|vendor_kernel_boot_b|dtbo_b' /home/builder/husky-nura-remote-change-set-20261210T114336Z/remote-snapshots/omamobile /home/builder/husky-nura-remote-change-set-20261210T114336Z/remote-snapshots/nura
++ generate-husky-nura-remote-changes.sh:167: rg -n -i 'APKBUILD|source=|_commit|_branch|zumapro-google-caimito|CONFIG_.*UFS|EXYNOS.*UFS|ufs@|FOPLP|soc_compatible|reserved-memory|kvm-arm|CONFIG_KVM|root=' /home/builder/husky-nura-remote-change-set-20261210T114336Z/remote-snapshots/nura
++ generate-husky-nura-remote-changes.sh:172: rg -n -i 'storage-guard|ufs|husky|zuma|GS301|GS201|initramfs|deviceinfo|SOC_IDS|SOC_COMPATIBLE|BOOT_IMAGES' /home/builder/husky-nura-remote-change-set-20261210T114336Z/remote-snapshots/omamobile /home/builder/husky-nura-remote-change-set-20261210T114336Z/remote-snapshots/nura
++ generate-husky-nura-remote-changes.sh:179: cat
++ generate-husky-nura-remote-changes.sh:290: rustc --edition=2021 -D warnings /home/builder/husky-nura-remote-change-set-20261210T114336Z/tools/source-audit.rs -o /home/builder/husky-nura-remote-change-set-20261210T114336Z/tools/source-audit
++ generate-husky-nura-remote-changes.sh:294: /home/builder/husky-nura-remote-change-set-20261210T114336Z/tools/source-audit /home/builder/husky-nura-remote-change-set-20261210T114336Z/remote-snapshots /home/builder/husky-nura-remote-change-set-20261210T114336Z/reports/rust-source-audit.txt
++ generate-husky-nura-remote-changes.sh:300: cat
++ generate-husky-nura-remote-changes.sh:396: chmod 700 /home/builder/husky-nura-remote-change-set-20261210T114336Z/changes/ufs-guard.sh
++ generate-husky-nura-remote-changes.sh:399: cat
++ generate-husky-nura-remote-changes.sh:468: chmod 700 /home/builder/husky-nura-remote-change-set-20261210T114336Z/changes/test-ufs-guard.sh
++ generate-husky-nura-remote-changes.sh:469: bash -n /home/builder/husky-nura-remote-change-set-20261210T114336Z/changes/test-ufs-guard.sh
++ generate-husky-nura-remote-changes.sh:470: sh -n /home/builder/husky-nura-remote-change-set-20261210T114336Z/changes/ufs-guard.sh
++ generate-husky-nura-remote-changes.sh:471: /home/builder/husky-nura-remote-change-set-20261210T114336Z/changes/test-ufs-guard.sh
++ generate-husky-nura-remote-changes.sh:471: tee /home/builder/husky-nura-remote-change-set-20261210T114336Z/reports/guard-test-results.txt
+[1/4] Initial read-only pass
+nura-ufs-guard: /tmp/tmp.IPGIUvx3v4/dev/sda verified read-only
+nura-ufs-guard: /tmp/tmp.IPGIUvx3v4/dev/sdb verified read-only
+nura-ufs-guard: /tmp/tmp.IPGIUvx3v4/dev/sda1 verified read-only
+nura-ufs-guard: /tmp/tmp.IPGIUvx3v4/dev/sda2 verified read-only
+nura-ufs-guard: all discovered SCSI disks and partitions are read-only
+[2/4] Verify all mocked disks and partitions
+nura-ufs-guard: /tmp/tmp.IPGIUvx3v4/dev/sda verified read-only
+nura-ufs-guard: /tmp/tmp.IPGIUvx3v4/dev/sdb verified read-only
+nura-ufs-guard: /tmp/tmp.IPGIUvx3v4/dev/sda1 verified read-only
+nura-ufs-guard: /tmp/tmp.IPGIUvx3v4/dev/sda2 verified read-only
+nura-ufs-guard: all discovered SCSI disks and partitions are read-only
+[3/4] Verify failed blockdev operation is detected
+nura-ufs-guard: FAILED to request read-only state for /tmp/tmp.IPGIUvx3v4/dev/sda
+nura-ufs-guard: FAILED to request read-only state for /tmp/tmp.IPGIUvx3v4/dev/sdb
+nura-ufs-guard: FAILED to request read-only state for /tmp/tmp.IPGIUvx3v4/dev/sda1
+nura-ufs-guard: FAILED to request read-only state for /tmp/tmp.IPGIUvx3v4/dev/sda2
+nura-ufs-guard: guard failed; do not mount persistent root or hand over
+[4/4] Verify writable state is rejected
+nura-ufs-guard: /tmp/tmp.IPGIUvx3v4/dev/sda is not read-only (ro=0)
+nura-ufs-guard: /tmp/tmp.IPGIUvx3v4/dev/sdb verified read-only
+nura-ufs-guard: /tmp/tmp.IPGIUvx3v4/dev/sda1 verified read-only
+nura-ufs-guard: /tmp/tmp.IPGIUvx3v4/dev/sda2 verified read-only
+nura-ufs-guard: guard failed; do not mount persistent root or hand over
+PASS: simulated read-only guard tests
++ generate-husky-nura-remote-changes.sh:474: cat
++ generate-husky-nura-remote-changes.sh:524: cat
++ generate-husky-nura-remote-changes.sh:543: echo '# Remote-source reconciliation'
++ generate-husky-nura-remote-changes.sh:544: echo
++ generate-husky-nura-remote-changes.sh:545: echo 'Generated: 20261210T114336Z'
++ generate-husky-nura-remote-changes.sh:546: echo
++ generate-husky-nura-remote-changes.sh:547: echo '## Pinned repositories'
++ generate-husky-nura-remote-changes.sh:548: printf -- '- Omamobile: `%s` branch `%s`, commit `%s`\n' derekross/omamobile main cbd411b37724dd2cb7f6c12674baa1451c2bb8f4
++ generate-husky-nura-remote-changes.sh:550: printf -- '- Nura: `%s` branch `%s`, commit `%s`\n' mikethi/pmos-linux-postmarketos-zumapro edge d837ea0e2f0d849fb02258ea29d25aae775c8821
++ generate-husky-nura-remote-changes.sh:552: echo
++ generate-husky-nura-remote-changes.sh:553: echo '## Retrieved source inventory'
++ generate-husky-nura-remote-changes.sh:554: printf -- '- Omamobile selected files: %s\n' 75
++ generate-husky-nura-remote-changes.sh:555: printf -- '- Nura selected files: %s\n' 2
++ generate-husky-nura-remote-changes.sh:556: echo
++ generate-husky-nura-remote-changes.sh:557: echo '## Analysis outputs'
+++ generate-husky-nura-remote-changes.sh:558: reports/storage-guard-rg.txt
+/home/builder/generate-husky-nura-remote-changes.sh: line 558: reports/storage-guard-rg.txt: No such file or directory
++ generate-husky-nura-remote-changes.sh:558: echo '- '
+++ generate-husky-nura-remote-changes.sh:559: reports/nura-kernel-dts-rg.txt
+/home/builder/generate-husky-nura-remote-changes.sh: line 559: reports/nura-kernel-dts-rg.txt: No such file or directory
++ generate-husky-nura-remote-changes.sh:559: echo '- '
+++ generate-husky-nura-remote-changes.sh:560: reports/cross-repository-rg.txt
+/home/builder/generate-husky-nura-remote-changes.sh: line 560: reports/cross-repository-rg.txt: No such file or directory
++ generate-husky-nura-remote-changes.sh:560: echo '- '
+++ generate-husky-nura-remote-changes.sh:561: reports/rust-source-audit.txt
+/home/builder/generate-husky-nura-remote-changes.sh: line 561: reports/rust-source-audit.txt: No such file or directory
++ generate-husky-nura-remote-changes.sh:561: echo '- '
++ generate-husky-nura-remote-changes.sh:562: echo
++ generate-husky-nura-remote-changes.sh:563: echo '## Generated change files'
+++ generate-husky-nura-remote-changes.sh:564: changes/ufs-guard.sh
+/home/builder/generate-husky-nura-remote-changes.sh: line 564: changes/ufs-guard.sh: No such file or directory
++ generate-husky-nura-remote-changes.sh:564: echo '- '
+++ generate-husky-nura-remote-changes.sh:565: changes/test-ufs-guard.sh
+/home/builder/generate-husky-nura-remote-changes.sh: line 565: changes/test-ufs-guard.sh: No such file or directory
++ generate-husky-nura-remote-changes.sh:565: echo '- '
+++ generate-husky-nura-remote-changes.sh:566: changes/INTEGRATION-REVIEW.md
+/home/builder/generate-husky-nura-remote-changes.sh: line 566: changes/INTEGRATION-REVIEW.md: No such file or directory
++ generate-husky-nura-remote-changes.sh:566: echo '- '
++ generate-husky-nura-remote-changes.sh:567: echo
++ generate-husky-nura-remote-changes.sh:568: echo '## Change boundary'
++ generate-husky-nura-remote-changes.sh:569: echo 'The generated guard is all-read-only. It does not enable writes.'
++ generate-husky-nura-remote-changes.sh:570: echo 'No existing Nura file was overwritten or patched.'
++ generate-husky-nura-remote-changes.sh:571: echo 'No remote repository was modified.'
++ generate-husky-nura-remote-changes.sh:572: echo 'No clone, checkout, fetch, commit, or push was performed.'
++ generate-husky-nura-remote-changes.sh:573: echo
++ generate-husky-nura-remote-changes.sh:574: echo '## Test classification'
++ generate-husky-nura-remote-changes.sh:575: echo '- Simulated guard tests: executed by this script.'
++ generate-husky-nura-remote-changes.sh:576: echo '- Nura initramfs integration: not performed.'
++ generate-husky-nura-remote-changes.sh:577: echo '- Physical Husky validation: not performed.'
++ generate-husky-nura-remote-changes.sh:578: echo '- UFS controller initialization: not tested.'
++ generate-husky-nura-remote-changes.sh:582: for f in "$REPORT"/*.md "$CHANGES"/*.md
++ generate-husky-nura-remote-changes.sh:583: [[ -f /home/builder/husky-nura-remote-change-set-20261210T114336Z/reports/RECONCILIATION.md ]]
++ generate-husky-nura-remote-changes.sh:584: sed -i 's/[[:space:]]\+$//' /home/builder/husky-nura-remote-change-set-20261210T114336Z/reports/RECONCILIATION.md
++ generate-husky-nura-remote-changes.sh:585: sed -i -e :a -e '/^\n*$/{$d;N;ba' -e '}' /home/builder/husky-nura-remote-change-set-20261210T114336Z/reports/RECONCILIATION.md
++ generate-husky-nura-remote-changes.sh:582: for f in "$REPORT"/*.md "$CHANGES"/*.md
++ generate-husky-nura-remote-changes.sh:583: [[ -f /home/builder/husky-nura-remote-change-set-20261210T114336Z/changes/INTEGRATION-REVIEW.md ]]
++ generate-husky-nura-remote-changes.sh:584: sed -i 's/[[:space:]]\+$//' /home/builder/husky-nura-remote-change-set-20261210T114336Z/changes/INTEGRATION-REVIEW.md
++ generate-husky-nura-remote-changes.sh:585: sed -i -e :a -e '/^\n*$/{$d;N;ba' -e '}' /home/builder/husky-nura-remote-change-set-20261210T114336Z/changes/INTEGRATION-REVIEW.md
++ generate-husky-nura-remote-changes.sh:582: for f in "$REPORT"/*.md "$CHANGES"/*.md
++ generate-husky-nura-remote-changes.sh:583: [[ -f /home/builder/husky-nura-remote-change-set-20261210T114336Z/changes/README.md ]]
++ generate-husky-nura-remote-changes.sh:584: sed -i 's/[[:space:]]\+$//' /home/builder/husky-nura-remote-change-set-20261210T114336Z/changes/README.md
++ generate-husky-nura-remote-changes.sh:585: sed -i -e :a -e '/^\n*$/{$d;N;ba' -e '}' /home/builder/husky-nura-remote-change-set-20261210T114336Z/changes/README.md
++ generate-husky-nura-remote-changes.sh:590: cd /home/builder/husky-nura-remote-change-set-20261210T114336Z
++ generate-husky-nura-remote-changes.sh:591: find source-revisions.tsv source-file-sha256.txt omamobile-selected-paths.txt nura-selected-paths.txt reports changes tools -type f -print0
++ generate-husky-nura-remote-changes.sh:594: sort -z
++ generate-husky-nura-remote-changes.sh:595: xargs -0 -r sha256sum
++ generate-husky-nura-remote-changes.sh:598: log 'GENERATION COMPLETE'
+++ generate-husky-nura-remote-changes.sh:19: date -u +%FT%TZ
++ generate-husky-nura-remote-changes.sh:19: printf '[%s] %s\n' 2026-12-10T11:44:47Z 'GENERATION COMPLETE'
+[2026-12-10T11:44:47Z] GENERATION COMPLETE
++ generate-husky-nura-remote-changes.sh:599: log 'Remote snapshots: /home/builder/husky-nura-remote-change-set-20261210T114336Z/remote-snapshots'
+++ generate-husky-nura-remote-changes.sh:19: date -u +%FT%TZ
++ generate-husky-nura-remote-changes.sh:19: printf '[%s] %s\n' 2026-12-10T11:44:47Z 'Remote snapshots: /home/builder/husky-nura-remote-change-set-20261210T114336Z/remote-snapshots'
+[2026-12-10T11:44:47Z] Remote snapshots: /home/builder/husky-nura-remote-change-set-20261210T114336Z/remote-snapshots
++ generate-husky-nura-remote-changes.sh:600: log 'Reconciliation report: /home/builder/husky-nura-remote-change-set-20261210T114336Z/reports/RECONCILIATION.md'
+++ generate-husky-nura-remote-changes.sh:19: date -u +%FT%TZ
++ generate-husky-nura-remote-changes.sh:19: printf '[%s] %s\n' 2026-12-10T11:44:47Z 'Reconciliation report: /home/builder/husky-nura-remote-change-set-20261210T114336Z/reports/RECONCILIATION.md'
+[2026-12-10T11:44:47Z] Reconciliation report: /home/builder/husky-nura-remote-change-set-20261210T114336Z/reports/RECONCILIATION.md
++ generate-husky-nura-remote-changes.sh:601: log 'Generated changes: /home/builder/husky-nura-remote-change-set-20261210T114336Z/changes'
+++ generate-husky-nura-remote-changes.sh:19: date -u +%FT%TZ
++ generate-husky-nura-remote-changes.sh:19: printf '[%s] %s\n' 2026-12-10T11:44:47Z 'Generated changes: /home/builder/husky-nura-remote-change-set-20261210T114336Z/changes'
+[2026-12-10T11:44:47Z] Generated changes: /home/builder/husky-nura-remote-change-set-20261210T114336Z/changes
++ generate-husky-nura-remote-changes.sh:602: log 'Rust source audit: /home/builder/husky-nura-remote-change-set-20261210T114336Z/reports/rust-source-audit.txt'
+++ generate-husky-nura-remote-changes.sh:19: date -u +%FT%TZ
++ generate-husky-nura-remote-changes.sh:19: printf '[%s] %s\n' 2026-12-10T11:44:47Z 'Rust source audit: /home/builder/husky-nura-remote-change-set-20261210T114336Z/reports/rust-source-audit.txt'
+[2026-12-10T11:44:47Z] Rust source audit: /home/builder/husky-nura-remote-change-set-20261210T114336Z/reports/rust-source-audit.txt
++ generate-husky-nura-remote-changes.sh:603: log 'rg storage audit: /home/builder/husky-nura-remote-change-set-20261210T114336Z/reports/storage-guard-rg.txt'
+++ generate-husky-nura-remote-changes.sh:19: date -u +%FT%TZ
++ generate-husky-nura-remote-changes.sh:19: printf '[%s] %s\n' 2026-12-10T11:44:47Z 'rg storage audit: /home/builder/husky-nura-remote-change-set-20261210T114336Z/reports/storage-guard-rg.txt'
+[2026-12-10T11:44:47Z] rg storage audit: /home/builder/husky-nura-remote-change-set-20261210T114336Z/reports/storage-guard-rg.txt
++ generate-husky-nura-remote-changes.sh:604: log 'Test results: /home/builder/husky-nura-remote-change-set-20261210T114336Z/reports/guard-test-results.txt'
+++ generate-husky-nura-remote-changes.sh:19: date -u +%FT%TZ
++ generate-husky-nura-remote-changes.sh:19: printf '[%s] %s\n' 2026-12-10T11:44:47Z 'Test results: /home/builder/husky-nura-remote-change-set-20261210T114336Z/reports/guard-test-results.txt'
+[2026-12-10T11:44:47Z] Test results: /home/builder/husky-nura-remote-change-set-20261210T114336Z/reports/guard-test-results.txt
++ generate-husky-nura-remote-changes.sh:605: log 'Artifact hashes: /home/builder/husky-nura-remote-change-set-20261210T114336Z/generated-artifact-sha256.txt'
+++ generate-husky-nura-remote-changes.sh:19: date -u +%FT%TZ
++ generate-husky-nura-remote-changes.sh:19: printf '[%s] %s\n' 2026-12-10T11:44:47Z 'Artifact hashes: /home/builder/husky-nura-remote-change-set-20261210T114336Z/generated-artifact-sha256.txt'
+[2026-12-10T11:44:47Z] Artifact hashes: /home/builder/husky-nura-remote-change-set-20261210T114336Z/generated-artifact-sha256.txt
++ generate-husky-nura-remote-changes.sh:606: log 'Execution log: /home/builder/husky-nura-remote-change-set-20261210T114336Z/execution-20261210T114336Z.txt'
+++ generate-husky-nura-remote-changes.sh:19: date -u +%FT%TZ
++ generate-husky-nura-remote-changes.sh:19: printf '[%s] %s\n' 2026-12-10T11:44:47Z 'Execution log: /home/builder/husky-nura-remote-change-set-20261210T114336Z/execution-20261210T114336Z.txt'
+[2026-12-10T11:44:47Z] Execution log: /home/builder/husky-nura-remote-change-set-20261210T114336Z/execution-20261210T114336Z.txt
++ generate-husky-nura-remote-changes.sh:607: log 'No repository was cloned, modified, committed, or pushed.'
+++ generate-husky-nura-remote-changes.sh:19: date -u +%FT%TZ
++ generate-husky-nura-remote-changes.sh:19: printf '[%s] %s\n' 2026-12-10T11:44:47Z 'No repository was cloned, modified, committed, or pushed.'
+[2026-12-10T11:44:47Z] No repository was cloned, modified, committed, or pushed.
